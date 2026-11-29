@@ -19,6 +19,7 @@ import { content as howToMakeALiveWallpaper } from "./how-to-make-a-live-wallpap
 import { content as jsonToCode } from "./json-to-code";
 import { content as howToRecordYourScreen } from "./how-to-record-your-screen";
 import { content as howToRemoveBackgroundFromImage } from "./how-to-remove-background-from-image";
+import { content as howToRemoveAnsiCodesFromTerminalOutput } from "./how-to-remove-ansi-codes-from-terminal-output";
 import { content as howToTransferFiles } from "./how-to-transfer-files";
 import { content as howToTransferFilesWithQrCodes } from "./how-to-transfer-files-with-qr-codes";
 import { content as howToUpscaleImages } from "./how-to-upscale-images";
@@ -59,6 +60,7 @@ export const blogContent: Record<string, BlogContent> = {
   "how-to-make-memes": howToMakeMemes,
   "how-to-record-your-screen": howToRecordYourScreen,
   "how-to-remove-background-from-image": howToRemoveBackgroundFromImage,
+  "how-to-remove-ansi-codes-from-terminal-output": howToRemoveAnsiCodesFromTerminalOutput,
   "how-to-transfer-files": howToTransferFiles,
   "how-to-transfer-files-with-qr-codes": howToTransferFilesWithQrCodes,
   "how-to-upscale-images": howToUpscaleImages,
