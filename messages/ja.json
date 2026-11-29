@@ -40567,6 +40567,10 @@
     "how-to-merge-pdf-files": {
       "title": "PDF を無料でオンライン結合する方法——複数の PDF を1つにまとめる（2026ガイド）",
       "description": "オンラインで無料の PDF 結合を解説：複数の PDF を1つの文書に結合、結合前のページ順序変更、スキャン書類・領収書・銀行明細の結合、Windows・Mac・iPhone・Android 対応。透かしなし、登録不要、サイズ制限なし、アップロードなし——すべてブラウザ内で完結。"
+    },
+    "how-to-remove-ansi-codes-from-terminal-output": {
+      "title": "ターミナル出力から ANSI エスケープシーケンスを削除する方法",
+      "description": "コピーしたターミナルのテキストに [31m や [0m のゴミが混ざっていませんか？ANSI エスケープシーケンスの発生源、バグ報告や AI プロンプトを壊す理由、ブラウザでプレーンテキストに整える方法を解説します。"
     }
   },
   "promoBanner": {

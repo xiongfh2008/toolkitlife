@@ -40323,6 +40323,10 @@
     "how-to-merge-pdf-files": {
       "title": "Cómo combinar archivos PDF online gratis — unir varios PDF en uno (guía 2026)",
       "description": "Aprende a combinar PDF online gratis: unir varios PDF en un solo documento, reordenar páginas antes de combinar, fusionar documentos escaneados, recibos o extractos en Windows, Mac, iPhone y Android. Sin marca de agua, sin registro, sin límites de tamaño y sin subidas — todo en tu navegador."
+    },
+    "how-to-remove-ansi-codes-from-terminal-output": {
+      "title": "Cómo eliminar los códigos ANSI de la salida del terminal (texto limpio)",
+      "description": "¿El texto copiado del terminal viene lleno de basura tipo [31m y [0m? De dónde salen las secuencias de escape ANSI, por qué rompen reportes de bug y prompts de IA, y cómo convertirlas a texto plano en tu navegador."
     }
   },
   "promoBanner": {

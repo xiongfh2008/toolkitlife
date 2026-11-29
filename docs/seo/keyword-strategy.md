@@ -71,7 +71,9 @@
 2. how-to-convert-heic-to-jpg → /tools/heic
 3. how-to-transfer-files-with-qr-codes → /tools/qr-file-transfer
 
-未实施（内容计划）：How to Remove ANSI Codes from Terminal Output（claude-code-text-formatter）、How to Generate Rust Structs from JSON（json-to-rust 已有 json-to-code 覆盖，优先级低）、address-generator 教程（需先确认搜索意图价值）。
+未实施（内容计划）：How to Generate Rust Structs from JSON（json-to-rust 已有 json-to-code 覆盖，优先级低）、address-generator 教程（需先确认搜索意图价值）。
+
+已实施（2026-11-29）：新增第 4 篇 how-to-remove-ansi-codes-from-terminal-output（主词 remove ANSI codes from terminal output；长尾：ANSI escape code remover / clean Claude Code output / strip ANSI color codes / remove line numbers from terminal output）→ claude-code-text-formatter 工具页内链，六语言正文+FAQ，走 blogIndexSignals 索引策略。
 
 ## 6. 多语言 SEO
 

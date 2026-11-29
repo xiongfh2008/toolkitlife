@@ -40563,6 +40563,10 @@
     "how-to-merge-pdf-files": {
       "title": "무료 온라인 PDF 병합 방법 — 여러 PDF를 하나로 합치기 (2026 가이드)",
       "description": "온라인에서 무료로 PDF를 병합하는 법: 여러 PDF 파일을 하나의 문서로 결합, 병합 전 페이지 순서 변경, 스캔 문서·영수증·은행 명세서 병합, Windows·Mac·iPhone·Android 지원. 워터마크 없음, 가입 없음, 크기 제한 없음, 업로드 없음 — 모두 브라우저에서 처리."
+    },
+    "how-to-remove-ansi-codes-from-terminal-output": {
+      "title": "터미널 출력에서 ANSI 이스케이프 코드 제거하는 방법",
+      "description": "복사한 터미널 텍스트에 [31m, [0m 찌꺼기가 섞여 있나요? ANSI 이스케이프 시퀀스의 출처, 버그 리포트와 AI 프롬프트를 망치는 이유, 브라우저에서 일반 텍스트로 정리하는 방법을 설명합니다."
     }
   },
   "promoBanner": {

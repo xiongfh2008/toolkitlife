@@ -247,6 +247,16 @@ export const blogPostsMeta: BlogPostMeta[] = [
       { title: "How to Create a Strong Password", href: "/blog/how-to-create-a-strong-password" },
     ],
   },
+  {
+    slug: "how-to-remove-ansi-codes-from-terminal-output",
+    author: "ToolkitLife Team",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    tags: ["Terminal", "Developer", "Claude Code", "ANSI", "Tutorial"],
+    relatedArticles: [
+      { title: "How to Convert JSON to TypeScript, Go, Java & More", href: "/blog/json-to-code" },
+    ],
+  },
 ];
 
 export function getPostMeta(slug: string): BlogPostMeta {
