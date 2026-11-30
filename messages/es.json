@@ -9512,7 +9512,8 @@
       "labels": {
         "input": "Entrada",
         "style": "Estilo",
-        "output": "Salida"
+        "output": "Salida",
+        "unicodeNote": "Nota: Unicode solo tiene variantes estilizadas para letras latinas y algunos dígitos. El texto en chino, japonés, coreano u otros alfabetos no tiene equivalente decorativo en Unicode y se mantiene sin cambios."
       },
       "placeholders": {
         "input": "Escribe o pega tu texto aquí"
