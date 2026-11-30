@@ -17,16 +17,19 @@ const STYLES = [
   { key: "doubleStruck", map: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ" },
   { key: "circled", map: "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ" },
   { key: "squared", map: "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉" },
-];
+  // Mathematical alphanumeric symbols live outside the BMP: most style maps
+  // contain surrogate pairs, so they must be split by code point — indexing
+  // the raw string by UTF-16 unit would take half of each character.
+].map((style) => ({ ...style, chars: Array.from(style.map) }));
 
 const BASE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-function convert(text: string, map: string) {
+function convert(text: string, chars: string[]) {
   return text
     .split("")
     .map((char) => {
       const index = BASE.indexOf(char);
-      return index >= 0 ? map[index] : char;
+      return index >= 0 ? chars[index] : char;
     })
     .join("");
 }
@@ -40,7 +43,7 @@ export default function FancyTextGeneratorPage() {
     () =>
       STYLES.map((style) => ({
         key: style.key,
-        text: convert(input, style.map),
+        text: convert(input, style.chars),
       })),
     [input]
   );
