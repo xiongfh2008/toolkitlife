@@ -9547,7 +9547,8 @@
       "labels": {
         "input": "Input",
         "style": "Style",
-        "output": "Output"
+        "output": "Output",
+        "unicodeNote": "Note: Unicode only has styled variants for Latin letters and some digits. Text in Chinese, Japanese, Korean or other scripts has no fancy Unicode equivalent and is left unchanged."
       },
       "placeholders": {
         "input": "Enter or paste your text here"

@@ -9517,7 +9517,8 @@
       "labels": {
         "input": "输入",
         "style": "样式",
-        "output": "输出"
+        "output": "输出",
+        "unicodeNote": "说明：Unicode 仅提供拉丁字母和部分数字的样式变体。中文、日文、韩文等文字没有对应的花体变体，将原样保留。"
       },
       "placeholders": {
         "input": "在此输入或粘贴文本"
