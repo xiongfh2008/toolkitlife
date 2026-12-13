@@ -29,3 +29,7 @@ Static cross-check on phase 2: 393 unique English titles and 393 unique English 
 ## Phase 3 — acceptance hardening
 
 Updated the underlying homepage FAQ strings in all nine message files instead of positional runtime substitutions. Replaced generic English priority FAQ prompts with 20 specific questions, corrected single-wave SVG limitation and guides, and removed an unused redirect-checker description key. Live checker now excludes script/style/comment payloads from HTML link checks, tests H1 and exact canonical/hreflang sets, and checks all 20 English priority routes plus sample unpublished routes. Added locale-less category redirect. No ranking claims, actual crawl/indexing and preview verification pending. Run the live checker against a local production build, because Vercel preview may deliberately send noindex.
+
+## Phase 4 — release gate
+
+Added a read-only GitHub Actions PR workflow using Node 24, npm ci, static SEO consistency, mock Address regression, production build, TypeScript validation, and local production HTTP/HTML checks. Real Address remains disabled and no production credentials or deployment commands are used. The live checker now also verifies selected 308 redirects, robots sitemap declaration, OAI-SearchBot rules and disabled Address availability when the flag is explicitly false. The workflow is a test gate, not a production release. A passing run is required before recommending merge; browser interaction and genuine GSC/GA4 verification remain separate.

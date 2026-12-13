@@ -71,6 +71,28 @@ for (const slug of ["heic","image-file-size","image-compressor","image-dpi","dom
   const links = await page("/en/tools/" + slug);
   assert([...links].some(link => link.startsWith("/en/categories/")), slug + " missing category breadcrumb");
 }
+// Check real redirects without following them; the destination must be local.
+for (const [from, to] of [
+  ["/tools", "/en/tools"],
+  ["/categories/image-tools", "/en/categories/image-tools"],
+  ["/tools/address-generator", "/en/tools/address-generator"],
+  ["/en/tools/image-format-converter", "/en/tools/convert"],
+]) {
+  const response = await fetch(base + from, { redirect: "manual", signal: AbortSignal.timeout(30000) });
+  const location = response.headers.get("location");
+  assert(response.status === 308 && !!location && new URL(location, base).href === base + to, from + " permanent redirect");
+  await response.body?.cancel();
+}
+const robots = await fetch(base + "/robots.txt", { signal: AbortSignal.timeout(30000) });
+const robotsText = await robots.text();
+assert(robots.ok && /Sitemap:\s*https:\/\/toolkitlife\.com\/sitemap\.xml/i.test(robotsText), "robots sitemap declaration");
+const searchBotGroup = robotsText.split(/\r?\n\s*\r?\n/).find(group => /User-agent:\s*OAI-SearchBot\s*$/im.test(group));
+assert(!!searchBotGroup && /^Allow:\s*\/\s*$/im.test(searchBotGroup) && !/^Disallow:\s*\/\s*$/im.test(searchBotGroup), "OAI-SearchBot rules");
+if (process.env.ADDRESS_REAL_ENABLED === "false") {
+  const availability = await fetch(base + "/api/address-generator/availability", { signal: AbortSignal.timeout(30000) });
+  const data = await availability.json();
+  assert(availability.ok && data.enabled === false && Array.isArray(data.countries) && data.countries.length === 0, "real address must remain disabled");
+}
 const sitemap = await fetch(base + "/sitemap.xml", { signal: AbortSignal.timeout(30000) });
 const xml = await sitemap.text();
 assert(sitemap.ok, "sitemap status");
