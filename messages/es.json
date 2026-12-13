@@ -80,11 +80,11 @@
       "items": [
         {
           "question": "¿ToolkitLife es gratis?",
-          "answer": "Sí. Las 379 herramientas son completamente gratis, sin registro, sin suscripción y sin límites de uso. El procesamiento ocurre en tu dispositivo, así que no hay costes de servidor que trasladar."
+          "answer": "ToolkitLife ofrece herramientas gratuitas sin registro. Algunas funciones de servidor pueden tener límites de uso o disponibilidad."
         },
         {
           "question": "¿Se suben mis archivos a un servidor?",
-          "answer": "No. Cada herramienta funciona enteramente en tu navegador usando JavaScript y WebAssembly. Los archivos, textos e imágenes se procesan localmente y nunca se envían a ningún servidor."
+          "answer": "Muchas herramientas de imagen y documentos procesan archivos localmente. Algunas utilizan API del servidor o servicios externos; consulta la política de privacidad."
         },
         {
           "question": "¿Necesito crear una cuenta?",
@@ -12910,7 +12910,7 @@
         },
         {
           "question": "¿Puedo generar varias capas de ondas?",
-          "answer": "Sí, se admiten ondas en capas."
+          "answer": "No. El generador crea un trazado SVG a la vez. Exporta los trazados por separado y combínalos en un editor SVG."
         }
       ],
       "relatedTools": [

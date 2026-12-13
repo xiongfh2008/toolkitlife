@@ -267,6 +267,25 @@ console.log("\n[10] tool directory coverage");
   ok(msgSlugs.length + " directory tools across " + counts.size + " categories");
 }
 
+console.log("\n[11] priority content and localized homepage FAQ");
+{
+  const copySource = fs.readFileSync(path.join(root, "src/data/directory-copy.ts"), "utf8");
+  const copy = JSON.parse(copySource.match(/const COPY = (\{[\s\S]*\});\nexport function/)[1]);
+  for (const loc of LOCALES) {
+    const messages = load(loc);
+    const expected = copy[loc] ?? copy.en;
+    if (messages.home.faq.items[0].answer !== expected.free || messages.home.faq.items[1].answer !== expected.privacy) fail(loc + ": stale homepage FAQ");
+  }
+  const csv = fs.readFileSync(path.join(root, "docs/seo-priority-keywords.csv"), "utf8");
+  const prioritySlugs = [...csv.matchAll(/https:\/\/toolkitlife\.com\/en\/tools\/([a-z0-9-]+)/g)].map(m=>m[1]);
+  if (prioritySlugs.length !== 20 || new Set(prioritySlugs).size !== 20) fail("priority keyword list must contain 20 unique tools");
+  for (const slug of prioritySlugs) {
+    const faqs = en.tools[slug]?.faqs ?? [];
+    if (!toolRouteExists(slug) || !faqs.length || faqs.some(f=>f.question === "What should I know before using this tool?")) fail("missing specific FAQ: " + slug);
+  }
+  ok("priority tool FAQ and 9 homepage locale messages checked");
+}
+
 console.log("\n─────────────────────────────");
 if (failures) {
   console.error(`✗ ${failures} problem(s) found.`);

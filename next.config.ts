@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       // (/llms.txt, /sitemap.xml, /api/*…) are NOT matched here and keep
       // working untouched. See docs/seo-audit-baseline.md §3.4.
       { source: "/tools/:path*", destination: "/en/tools/:path*", permanent: true },
+      { source: "/categories/:path*", destination: "/en/categories/:path*", permanent: true },
       { source: "/blog/:path*", destination: "/en/blog/:path*", permanent: true },
       { source: "/about", destination: "/en/about", permanent: true },
       { source: "/privacy", destination: "/en/privacy", permanent: true },

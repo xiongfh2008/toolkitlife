@@ -37,9 +37,7 @@ export default async function HomePage({
   const messages = await getMessages({ locale });
   const t = await getTranslations({ locale, namespace: "home" });
   const copy = directoryCopy(locale);
-  const originalFaq = t.raw("faq.items") as { question: string; answer: string }[];
-  // The first two FAQs describe price and local processing in all locales.
-  const faqItems = originalFaq.map((item, i) => i === 0 ? { ...item, answer: copy.free } : i === 1 ? { ...item, answer: copy.privacy } : item);
+  const faqItems = t.raw("faq.items") as { question: string; answer: string }[];
 
   const faqSchema = {
     "@context": "https://schema.org",

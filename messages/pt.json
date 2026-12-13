@@ -79,11 +79,11 @@
       "items": [
         {
           "question": "Is ToolkitLife free?",
-          "answer": "Yes. All 379 tools are completely free with no signup, no subscription and no usage limits. Processing happens on your device, so there are no server costs to pass on."
+          "answer": "ToolkitLife offers free online tools without requiring an account. Some server-backed tools may have usage or availability limits."
         },
         {
           "question": "Are my files uploaded to a server?",
-          "answer": "No. Every tool runs entirely in your browser using JavaScript and WebAssembly. Files, text and images are processed locally and never sent to any server."
+          "answer": "Many image and document tools process files locally in your browser. Some networking and other tools use server APIs or external services; see the privacy policy."
         },
         {
           "question": "Do I need to create an account?",
@@ -12827,7 +12827,7 @@
         },
         {
           "question": "Can I generate multiple wave layers?",
-          "answer": "Yes, layered waves are supported."
+          "answer": "No. The generator creates one SVG path at a time. Export separate paths if you want to combine several waves in an SVG editor."
         }
       ],
       "relatedTools": [

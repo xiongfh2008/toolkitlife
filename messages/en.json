@@ -79,11 +79,11 @@
       "items": [
         {
           "question": "Is ToolkitLife free?",
-          "answer": "Yes. All 379 tools are completely free with no signup, no subscription and no usage limits. Processing happens on your device, so there are no server costs to pass on."
+          "answer": "ToolkitLife offers free online tools without requiring an account. Some server-backed tools may have usage or availability limits."
         },
         {
           "question": "Are my files uploaded to a server?",
-          "answer": "No. Every tool runs entirely in your browser using JavaScript and WebAssembly. Files, text and images are processed locally and never sent to any server."
+          "answer": "Many image and document tools process files locally in your browser. Some networking and other tools use server APIs or external services; see the privacy policy."
         },
         {
           "question": "Do I need to create an account?",
@@ -3186,7 +3186,7 @@
           "answer": "No. External proxies may report a final URL and HTTP status, but the tool does not display intermediate hops or guarantee target status accuracy. Use curl -IL for a more detailed check."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "What are the limitations of a proxy-based redirect check?",
           "answer": "Use a public URL without secrets in its query string. A proxy may block requests or omit the target status and destination. For an exact redirect chain and response headers, use an HTTP debugger or curl -IL."
         }
       ],
@@ -3234,8 +3234,7 @@
           }
         ]
       },
-      "description": "Check where a URL actually ends up. Enter a link and the tool follows redirects through a server-side proxy, then shows the final destination URL and its HTTP status code. It reports the end result of the redirect — useful for verifying that old URLs land on the right page — but it does not display the intermediate hops; use a server-side tool like curl -IL if you need the full chain.",
-      "desc": "Check a URL's reported final destination and HTTP status using external proxies. Does not show the full redirect chain; results depend on the proxy."
+      "description": "Check a URL's reported final destination and HTTP status using external proxies. Does not show the full redirect chain; results depend on the proxy."
     },
     "is-it-down": {
       "metadata": {
@@ -3383,7 +3382,7 @@
           "answer": "The tool queries rdap.org, which routes to each registry's official RDAP service. Failures usually mean the TLD doesn't support RDAP, the registry rate-limited the request, or the domain name is invalid. Most newer gTLDs work; some country-code TLDs do not."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Does the registration date tell me how old a website is?",
           "answer": "Enter a domain such as example.com rather than a full URL. Registration dates can be missing or reflect a later registration event. Domain age is not a measure of website trust or the age of its content."
         }
       ],
@@ -4092,7 +4091,7 @@
           "answer": "No. All analysis happens locally in your browser. Your content never leaves your device."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How is keyword density calculated?",
           "answer": "If a word occurs 5 times in a 250-word text, its density is 2%. Compare repeated words and revise unnatural phrasing; there is no ideal SEO percentage. This tool counts tokens, not search-engine ranking signals."
         }
       ],
@@ -4538,7 +4537,7 @@
           "answer": "No. The tool uses the standard JSON parser which does not allow comments. If your JSON contains comments (JSONC), you will need to remove them before pasting. Consider using a JSONC-aware editor for commented files."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Does JSON validation check my data schema?",
           "answer": "Use formatting to inspect API responses and minifying to reduce whitespace. Validation checks JSON syntax, not whether the data matches a JSON Schema or business requirements."
         }
       ],
@@ -9661,7 +9660,7 @@
           "answer": "You can select multiple images, compress them and download results individually or as a ZIP. Available memory limits practical batch size."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How should I choose compression settings for product photos?",
           "answer": "For product photos, compare JPEG or WebP output at different quality levels. For transparent graphics, check the chosen output format and transparency settings. Already optimized files may not become smaller."
         }
       ],
@@ -9802,7 +9801,7 @@
           "answer": "Enlarging an image interpolates new pixels, so the result can look softer or blurry. For best quality, resize images that are already at least as large as the target dimensions."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Does enlarging an image recover detail?",
           "answer": "Enter a width such as 1200 pixels and preserve aspect ratio if you want to avoid stretching. PNG output may be larger than the original JPEG, and upscaling cannot recover lost detail."
         }
       ],
@@ -11492,7 +11491,7 @@
           "answer": "Yes, 16x16, 32x32, 96x96 and more are supported."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "What makes an icon readable at small sizes?",
           "answer": "Start with a simple, high-contrast mark and preview it at a small size. Use the available PNG or SVG downloads; check your site's icon requirements before publishing."
         }
       ],
@@ -12097,7 +12096,7 @@
           "answer": "Yes, it generates a ready-to-use data URL."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How much larger is Base64 than the original image?",
           "answer": "A Base64 data URL can be used in an image src attribute. Encoding generally increases the binary payload size by roughly one third, plus the data URL prefix; use ordinary image files for large assets."
         }
       ],
@@ -12301,7 +12300,7 @@
           "answer": "Yes. Since conversion happens in the browser, it can handle large JSON arrays. However, very large files (>50 MB) may be slow due to browser memory limits."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How should I prepare JSON for spreadsheet export?",
           "answer": "For [{\"name\":\"Ada\",\"age\":30}], the headers are name and age. Flatten nested objects before conversion. Treat untrusted spreadsheet cells beginning with formula characters as potentially unsafe."
         }
       ],
@@ -12402,7 +12401,7 @@
           "answer": "Decoding happens locally. Prefer dummy tokens rather than exposing live credentials in any online page."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Does decoding a JWT prove it is authentic?",
           "answer": "Use a dummy token for debugging. Decoding a JWT does not prove it is authentic, authorized or safe. The tool reads the header, payload and expiry timestamp without verifying the signature."
         }
       ],
@@ -12803,7 +12802,7 @@
           "answer": "Yes. Including Sitemap: https://example.com/sitemap.xml helps search engines find your sitemap and index your website better."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Does robots.txt protect private pages?",
           "answer": "Add crawler rules and a sitemap URL, then review the generated text before publishing it at /robots.txt. Robots.txt controls crawling, not access to private data or guaranteed removal from search results."
         }
       ],
@@ -12900,7 +12899,7 @@
           "answer": "Yes, downloading the SVG and copying the code are both supported."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How can I reproduce the same blob shape?",
           "answer": "Keep the same seed and parameters to reproduce a shape, or change the seed for another variation. Use the SVG as a scalable decorative background or design element."
         }
       ],
@@ -12942,18 +12941,18 @@
           {
             "title": "How to use",
             "items": [
-              "Open the tool in your browser",
-              "Follow the instructions on the screen",
-              "Get your result and download it for use"
+              "Adjust size and complexity.",
+              "Choose a fill color and seed; preview the shape.",
+              "Copy the SVG code or download the SVG."
             ]
           },
           {
             "title": "Key features",
             "items": [
-              "Completely free to use",
-              "No registration or login required",
-              "Data is processed locally to protect your privacy",
-              "Supports multiple formats and options"
+              "Seed-based shape generation",
+              "Adjustable fill color",
+              "Scalable SVG output",
+              "Browser-based generation"
             ]
           }
         ]
@@ -12994,10 +12993,10 @@
         },
         {
           "question": "Can I generate multiple wave layers?",
-          "answer": "Yes, layered waves are supported."
+          "answer": "No. The generator creates one SVG path at a time. Export separate paths if you want to combine several waves in an SVG editor."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How do amplitude and frequency change the wave?",
           "answer": "Adjust the frequency to change the number of waves and amplitude to change their height. Export the SVG and use it as a decorative graphic on a website."
         }
       ],
@@ -13045,18 +13044,18 @@
           {
             "title": "How to use",
             "items": [
-              "Open the tool in your browser",
-              "Follow the instructions on the screen",
-              "Get your result and download it for use"
+              "Choose sine, sawtooth or square.",
+              "Adjust amplitude, frequency, phase, stroke color and width.",
+              "Copy the SVG code or download the SVG file."
             ]
           },
           {
             "title": "Key features",
             "items": [
-              "Completely free to use",
-              "No registration or login required",
-              "Data is processed locally to protect your privacy",
-              "Supports multiple formats and options"
+              "One stroke path per export",
+              "Editable SVG output",
+              "No registration required",
+              "Browser-based generation"
             ]
           }
         ]
@@ -13198,7 +13197,7 @@
           "answer": "Timestamps are always based on UTC. The converted date is displayed in both your local timezone and UTC for easy reference."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "What is Unix timestamp zero?",
           "answer": "Unix timestamp 0 represents 1970-01-01 00:00:00 UTC. Select seconds or milliseconds explicitly; a mismatch can produce a very different date. Local time depends on your device timezone."
         }
       ],
@@ -23162,7 +23161,7 @@
           "answer": "No. Compression happens entirely in your browser using pdf-lib and PDF.js, so your files always stay on your device."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Can compression remove selectable text or links?",
           "answer": "Use lower quality or DPI for scanned pages when smaller size matters more than sharpness. All pages are rasterized, so selectable text, links and form fields may be lost. Output can be larger than the original."
         }
       ],
@@ -24074,7 +24073,7 @@
           "answer": "No. The entire merge process runs in your browser using pdf-lib, and your files never leave your device."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "What happens to digital signatures when PDFs are merged?",
           "answer": "Add the files in the order you want, adjust the sequence, then merge and download the result. Review the resulting document; a merged PDF is a new file and does not preserve original digital signatures."
         }
       ],
@@ -35287,7 +35286,7 @@
           "answer": "The converter is built and tested for .heic files — the format iPhone cameras produce. Some .heif or renamed files may fail; re-export the photo from your gallery app first and try again."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Which format should I choose for sharing HEIC photos?",
           "answer": "Choose JPG for sharing a photo on websites that do not accept HEIC, or PNG for lossless encoding of the decoded image. This tool converts one HEIC file at a time; JPG conversion is lossy."
         }
       ],
@@ -35830,7 +35829,7 @@
           "answer": "Yes, when the long side exceeds 3000 pixels. All output is re-encoded as PNG; the original image file and metadata are not preserved."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "How does 300 DPI relate to print size?",
           "answer": "At 300 DPI, a 1200 × 1800 pixel image corresponds to a nominal 4 × 6 inch print. Changing metadata does not create image detail. The tool redraws the image, caps the long side at 3000 pixels, and exports PNG."
         }
       ],
@@ -35920,7 +35919,7 @@
           "answer": "No. Compression runs entirely in your browser with canvas — the file never leaves your device."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Will my image fit a 100KB upload limit?",
           "answer": "For a form with a 100KB limit, select 100KB and compare the actual output size before submitting. The tool tries to get close to or below your target, but cannot guarantee it. It outputs JPG and may reduce large image dimensions."
         }
       ],
@@ -39608,7 +39607,7 @@
           "answer": "No. All conversion runs locally in your browser — nothing is sent, stored, or logged."
         },
         {
-          "question": "What should I know before using this tool?",
+          "question": "Can inferred TypeScript types replace an API contract?",
           "answer": "Paste a sample API response such as {\"id\":1,\"name\":\"Ada\"} to generate a model. Review inferred types against the API contract, because one sample cannot establish every possible field or value."
         }
       ],

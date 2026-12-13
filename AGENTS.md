@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project Overview
 
-ToolkitLife — a free, browser-based tools & calculators website. Next.js 16 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS 4, and next-intl for i18n. ~393 tools across 9 locales (6 published) (`en`, `zh`, `ja`, `ko`, `ru`). All tool processing runs client-side; no accounts, no server-side storage.
+ToolkitLife — a free, browser-based tools & calculators website. Next.js 16 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS 4, and next-intl for i18n. ~393 tools across 9 locales (6 published: `en`, `zh`, `ja`, `ko`, `ru`, `es`). Many tools process files client-side; some use server APIs or external services. No user account is required.
 
 ## Common Commands
 
@@ -14,6 +14,7 @@ npm run build      # production build
 npm run lint       # eslint
 npx tsc --noEmit   # type check
 npm run check:seo  # sitemap/llms/routes/internal-links consistency checks
+npm run check:seo:live -- http://localhost:3000 # HTML checks against running production build
 npm run llms       # regenerate public/llms.txt + llms-full.txt from messages/en.json
 npm run test:address  # address-generator adapter tests (mock upstream contract)
 ```
@@ -36,9 +37,9 @@ npm run test:address  # address-generator adapter tests (mock upstream contract)
 ## Key Conventions
 
 - **JSON-LD must use plain `<script>`** (not `next/script`) so it's server-rendered and visible to crawlers.
-- **Schema URLs must include the locale prefix**: `https://www.toolkitlife.com/${locale}/tools/${slug}`.
+- **Schema URLs must include the locale prefix**: `https://toolkitlife.com/${locale}/tools/${slug}`.
 - **hreflang objects need `"x-default"` quoted** — bare `x-default:` is invalid TS.
-- **Adding a new tool** = add its messages block under `tools.{slug}` in all 5 locale files; sitemap picks it up automatically from `en.json`.
+- **Adding a new tool** = add its messages block under `tools.{slug}` in all 9 locale files; sitemap picks it up automatically from `en.json`.
 - **Adding a blog post** = add entry to `src/data/blog-posts.ts` (drives sitemap + RSS) + localized content in `messages/*.json` + a page under `src/app/[locale]/blog/`.
 - Copy strings ("370+ tools") are duplicated across `messages/*.json` and README — keep them in sync.
-- All tools run fully client-side. Keep large vendor bundles lazy-loaded on tool pages only.
+- Keep large vendor bundles lazy-loaded on tool pages only. Describe local and server-backed processing accurately.
