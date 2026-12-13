@@ -432,7 +432,7 @@
       },
       "jwt-decoder": {
         "name": "JWT 解码器",
-        "description": "解码 JSON Web Token，即时查看头部、载荷与过期状态。",
+        "description": "在浏览器中解码 JWT 的头部和载荷，查看 exp 到期时间；不验证签名或令牌真实性。",
         "category": "开发者",
         "icon": "⚿"
       },
@@ -2058,7 +2058,7 @@
       },
       "image-dpi": {
         "name": "图片 DPI 修改",
-        "description": "重写 PNG 图片的 DPI 元数据（如 300 DPI）用于打印，不改变像素。",
+        "description": "在浏览器中设置 PNG 的打印 DPI（如 300 DPI）。输出重新编码为 PNG，长边超过 3000 像素的图片会等比缩小。",
         "category": "图片",
         "icon": "📏"
       },
@@ -11739,7 +11739,7 @@
     "jwt-decoder": {
       "metadata": {
         "title": "JWT 解码器",
-        "description": "解码和检查 JSON Web Token（JWT），支持签名验证",
+        "description": "在浏览器中解码 JWT 的头部和载荷，查看 exp 到期时间；不验证签名或令牌真实性。",
         "category": "开发者"
       },
       "keywords": [
@@ -11759,7 +11759,7 @@
         },
         {
           "question": "如何解码 JWT？",
-          "answer": "将 JWT 粘贴到输入字段中。工具会自动解码并以可读格式显示头部和载荷部分。它还会检查令牌是否已过期。"
+          "answer": "粘贴 JWT 后可查看头部、载荷及存在时的 exp 到期时间。此工具不验证签名或声明有效性。"
         },
         {
           "question": "这个工具可以验证 JWT 签名吗？",
@@ -11775,7 +11775,7 @@
         },
         {
           "question": "解码 JWT 安全吗？",
-          "answer": "是的。此工具在浏览器中本地解码 JWT。不会向任何服务器发送数据。但是，不要在客户端 JWT 中存储敏感信息，因为任何人都可以解码它们。"
+          "answer": "请优先使用测试令牌，不要在在线工具中粘贴真实凭据。"
         }
       ],
       "relatedTools": [
@@ -11809,14 +11809,14 @@
         "intro": {
           "title": "什么是 JWT 解码器？",
           "paragraphs": [
-            "JWT 解码器是一个免费的在线工具，用于解码和检查 JSON Web 令牌。它将 JWT 解码为头部和载荷部分，以可读格式显示，并检查过期状态。所有解码都在浏览器中进行。"
+            "粘贴 JWT，查看解码的头部、载荷和到期时间。解码不等于签名验证或授权。"
           ]
         },
         "sections": [
           {
             "title": "如何解码 JWT",
             "paragraphs": [
-              "将 JWT 粘贴到输入字段中。工具会自动解码并以 JSON 格式显示头部和载荷。它还显示令牌是否已过期。"
+              "粘贴 JWT，查看解码的头部、载荷和到期时间。解码不等于签名验证或授权。"
             ]
           },
           {
@@ -35693,10 +35693,10 @@
     "image-dpi": {
       "metadata": {
         "title": "图片 DPI 修改 - 在线重写 PNG DPI",
-        "description": "重写 PNG 图片的 DPI 元数据（如 300 DPI）用于打印，不改变像素。免费，浏览器内运行。"
+        "description": "在浏览器中设置 PNG 的打印 DPI（如 300 DPI）。输出重新编码为 PNG，长边超过 3000 像素的图片会等比缩小。"
       },
       "title": "图片 DPI 修改",
-      "description": "重写 PNG 图片的 DPI 元数据（如 300 DPI），让打印软件按正确尺寸输出——像素保持不变。",
+      "description": "在浏览器中设置 PNG 的打印 DPI（如 300 DPI）。输出重新编码为 PNG，长边超过 3000 像素的图片会等比缩小。",
       "category": "图片",
       "keywords": [
         "修改图片dpi",
@@ -35709,11 +35709,11 @@
       "faqs": [
         {
           "question": "什么是 DPI，这个工具改的是什么？",
-          "answer": "DPI（每英寸点数）是打印元数据，告诉软件图片按多大尺寸打印。本工具只重写这部分的元数据。"
+          "answer": "DPI 是表示打印尺寸的元数据。本工具将图片绘制到画布，导出 PNG 并写入 pHYs DPI 元数据。"
         },
         {
           "question": "会重新缩放或压缩我的图片吗？",
-          "answer": "不会——像素数据原样复制，只重写存储 DPI 值的 pHYs 元数据块。"
+          "answer": "长边超过 3000 像素时会等比缩小。所有输出均重新编码为 PNG，不保证保留原文件及其元数据。"
         }
       ],
       "relatedTools": [

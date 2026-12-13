@@ -13,6 +13,7 @@ import "../globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import GtagTracker from "@/components/GtagTracker";
+import { directoryCopy } from "@/data/directory-copy";
 
 // Freshness signal for the WebSite schema: the latest blog post update date.
 const SITE_LAST_UPDATED = blogPostsMeta.reduce(
@@ -132,7 +133,7 @@ export default async function LocaleLayout({
     localeSwitcher: messages.localeSwitcher,
     notFound: messages.notFound,
   };
-  const siteT = await getTranslations({ locale, namespace: "metadata" });
+  const siteCopy = directoryCopy(locale);
 
   return (
     <html
@@ -205,6 +206,20 @@ export default async function LocaleLayout({
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-JL8M403PXS');
+          // Track only an allowlisted AI referral label and the canonical tool path.
+          // GA4 already records ordinary page views and campaign attribution.
+          (function(){
+            try {
+              var sources = {'chatgpt.com':'chatgpt','www.chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','www.perplexity.ai':'perplexity','gemini.google.com':'gemini','claude.ai':'claude','www.claude.ai':'claude','copilot.microsoft.com':'copilot'};
+              var campaign = new URLSearchParams(location.search).get('utm_source') || '';
+              var ref = document.referrer ? new URL(document.referrer).hostname : '';
+              var source = Object.prototype.hasOwnProperty.call(sources, campaign.toLowerCase()) ? sources[campaign.toLowerCase()] : Object.prototype.hasOwnProperty.call(sources, ref.toLowerCase()) ? sources[ref.toLowerCase()] : '';
+              if (source) {
+                var landing = /^\\/(en|zh|ja|ko|ru|es|de|fr|pt)(?:\\/(?:tools|categories)\\/[a-z0-9-]+)?\\/?$/.test(location.pathname) ? location.pathname : 'other';
+                gtag('event', 'ai_referral', {ai_source: source, landing_route: landing});
+              }
+            } catch(e) {}
+          })();
         `}
       </Script>
 
@@ -230,7 +245,7 @@ export default async function LocaleLayout({
                 "@type": "WebSite",
                 name: "ToolkitLife",
                 url: "https://toolkitlife.com",
-                description: siteT("description"),
+                description: siteCopy.description,
                 inLanguage: locale,
                 dateModified: SITE_LAST_UPDATED,
                 potentialAction: {

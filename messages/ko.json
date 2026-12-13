@@ -432,7 +432,7 @@
       },
       "jwt-decoder": {
         "name": "JWT 디코더",
-        "description": "JSON Web Token을 디코딩합니다. 헤더, 페이로드, 만료 상태를 즉시 확인합니다.",
+        "description": "브라우저에서 JWT 헤더와 페이로드를 디코딩하고 exp 만료 시간을 표시합니다. 서명이나 진위는 검증하지 않습니다.",
         "category": "개발자",
         "icon": "⚿"
       },
@@ -2058,7 +2058,7 @@
       },
       "image-dpi": {
         "name": "이미지 DPI 변경",
-        "description": "PNG 이미지의 DPI 메타데이터를 변경합니다(예: 300 DPI). 픽셀은 그대로.",
+        "description": "브라우저에서 PNG의 인쇄 DPI(예: 300 DPI)를 설정합니다. PNG로 다시 인코딩하며 긴 변이 3000픽셀을 넘으면 축소합니다.",
         "category": "이미지",
         "icon": "📏"
       },
@@ -11765,7 +11765,7 @@
     "jwt-decoder": {
       "metadata": {
         "title": "JWT 디코더",
-        "description": "JSON Web Token(JWT)을 디코딩하고 검사, 서명 검증 지원",
+        "description": "브라우저에서 JWT 헤더와 페이로드를 디코딩하고 exp 만료 시간을 표시합니다. 서명이나 진위는 검증하지 않습니다.",
         "category": "개발자"
       },
       "keywords": [
@@ -11785,7 +11785,7 @@
         },
         {
           "question": "이 도구는 무료입니까?",
-          "answer": "네, 이 도구는 완전히 무료이며 등록이나 로그인이 필요 없습니다."
+          "answer": "JWT를 붙여 넣으면 헤더, 페이로드 및 exp가 있을 때 만료 시간을 표시합니다. 서명이나 클레임은 검증하지 않습니다."
         },
         {
           "question": "내 데이터는 안전한가요?",
@@ -11801,7 +11801,7 @@
         },
         {
           "question": "Is decoding a JWT safe?",
-          "answer": "Yes. This tool decodes JWTs locally in the browser. No data is sent to any server. However, do not store sensitive information in client-side JWTs, because anyone can decode them."
+          "answer": "온라인 도구에는 실제 인증 정보 대신 테스트 토큰을 사용하세요."
         }
       ],
       "relatedTools": [
@@ -11839,15 +11839,14 @@
         "intro": {
           "title": "JWT 디코더란?",
           "paragraphs": [
-            "JWT 디코더은(는) Decode and inspect JSON Web Tokens (JWT) with signature verification 무료 온라인 도구입니다.",
-            "모든 처리는 브라우저에서 이루어지며, 데이터가 서버로 전송되지 않습니다."
+            "JWT를 붙여 넣고 헤더, 페이로드 및 만료 시간을 확인하세요. 디코딩은 서명 검증이나 권한 확인이 아닙니다."
           ]
         },
         "sections": [
           {
             "title": "사용 방법",
             "paragraphs": [
-              "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload in JSON format. It also shows whether the token has expired."
+              "JWT를 붙여 넣고 헤더, 페이로드 및 만료 시간을 확인하세요. 디코딩은 서명 검증이나 권한 확인이 아닙니다."
             ]
           },
           {
@@ -35904,10 +35903,10 @@
     "image-dpi": {
       "metadata": {
         "title": "이미지 DPI 변경 - 온라인 PNG DPI 수정",
-        "description": "PNG 이미지의 DPI 메타데이터를 변경합니다(예: 300 DPI). 픽셀은 그대로. 무료, 브라우저에서 실행."
+        "description": "브라우저에서 PNG의 인쇄 DPI(예: 300 DPI)를 설정합니다. PNG로 다시 인코딩하며 긴 변이 3000픽셀을 넘으면 축소합니다."
       },
       "title": "이미지 DPI 변경",
-      "description": "PNG 이미지의 DPI 메타데이터를 변경(예: 300 DPI)하여 인쇄 소프트웨어가 올바른 크기로 출력하도록 합니다 — 픽셀은 그대로입니다.",
+      "description": "브라우저에서 PNG의 인쇄 DPI(예: 300 DPI)를 설정합니다. PNG로 다시 인코딩하며 긴 변이 3000픽셀을 넘으면 축소합니다.",
       "category": "이미지",
       "keywords": [
         "이미지 dpi 변경",
@@ -35920,11 +35919,11 @@
       "faqs": [
         {
           "question": "DPI란 무엇이며 이 도구는 무엇을 바꾸나요?",
-          "answer": "DPI(인치당 도트 수)는 인쇄 메타데이터로, 소프트웨어에 인쇄 크기를 알려줍니다. 이 도구는 그 메타데이터만 다시 씁니다."
+          "answer": "DPI는 인쇄 크기를 나타내는 메타데이터입니다. 이미지를 그려 PNG로 변환한 뒤 pHYs에 DPI를 기록합니다."
         },
         {
           "question": "이미지 크기가 조정되거나 다시 압축되나요?",
-          "answer": "아니요 — 픽셀 데이터는 그대로 복사되고 DPI 값을 저장하는 pHYs 메타데이터 청크만 다시 작성됩니다."
+          "answer": "긴 변이 3000픽셀을 넘으면 축소합니다. 모든 출력은 PNG로 다시 인코딩되며 원본 메타데이터 보존은 보장하지 않습니다."
         }
       ],
       "relatedTools": [

@@ -433,7 +433,7 @@
       },
       "jwt-decoder": {
         "name": "Decodificador JWT",
-        "description": "Decodifica JSON Web Tokens. Ve el encabezado, el payload y el estado de expiración al instante.",
+        "description": "Decodifica la cabecera y el payload de JWT en tu navegador y consulta la fecha exp. No verifica firmas ni la autenticidad del token.",
         "category": "Desarrollador",
         "icon": "⚿"
       },
@@ -2059,7 +2059,7 @@
       },
       "image-dpi": {
         "name": "Cambiador de DPI de imagen",
-        "description": "Reescribe los metadatos de DPI de una imagen PNG (p. ej., 300 DPI) para impresión sin cambiar los píxeles.",
+        "description": "Configura el DPI de impresión de PNG, por ejemplo 300 DPI, en tu navegador. Se recodifica como PNG y se reducen imágenes cuyo lado mayor supera 3000 píxeles.",
         "category": "Imagen",
         "icon": "📏"
       },
@@ -12291,7 +12291,7 @@
     "jwt-decoder": {
       "metadata": {
         "title": "Decodificador JWT",
-        "description": "Decodifica e inspecciona JSON Web Tokens (JWT), con soporte para verificación de firma",
+        "description": "Decodifica la cabecera y el payload de JWT en tu navegador y consulta la fecha exp. No verifica firmas ni la autenticidad del token.",
         "category": "Desarrollo"
       },
       "keywords": [
@@ -12311,7 +12311,7 @@
         },
         {
           "question": "¿Cómo decodifico un JWT?",
-          "answer": "Pega el JWT en el campo de entrada. La herramienta lo decodifica automáticamente y muestra las partes del header y del payload en un formato legible. También comprueba si el token ha expirado."
+          "answer": "Pega un JWT para ver la cabecera, el payload y la fecha exp si existe. No verifica firmas ni valida las declaraciones."
         },
         {
           "question": "¿Puede esta herramienta verificar firmas JWT?",
@@ -12327,7 +12327,7 @@
         },
         {
           "question": "¿Es seguro decodificar un JWT?",
-          "answer": "Sí. Esta herramienta decodifica JWT localmente en el navegador. No se envía ningún dato a ningún servidor. Sin embargo, no almacenes información sensible en JWT del lado del cliente, porque cualquiera puede decodificarlos."
+          "answer": "Utiliza tokens de prueba en lugar de credenciales reales en herramientas online."
         }
       ],
       "relatedTools": [
@@ -12361,14 +12361,14 @@
         "intro": {
           "title": "¿Qué es un decodificador JWT?",
           "paragraphs": [
-            "Un decodificador JWT es una herramienta online gratuita para decodificar e inspeccionar JSON Web Tokens. Decodifica un JWT en sus partes de header y payload, las muestra en un formato legible y comprueba el estado de expiración. Toda la decodificación ocurre en el navegador."
+            "Pega un JWT y revisa la cabecera, el payload y la fecha de expiración. Decodificar no equivale a verificar la firma ni autorizar."
           ]
         },
         "sections": [
           {
             "title": "Cómo decodificar un JWT",
             "paragraphs": [
-              "Pega el JWT en el campo de entrada. La herramienta lo decodifica automáticamente y muestra el header y el payload en formato JSON. También indica si el token ha expirado."
+              "Pega un JWT y revisa la cabecera, el payload y la fecha de expiración. Decodificar no equivale a verificar la firma ni autorizar."
             ]
           },
           {
@@ -35664,10 +35664,10 @@
     "image-dpi": {
       "metadata": {
         "title": "Cambiador de DPI de imagen - Reescribir el DPI de un PNG online",
-        "description": "Reescribe los metadatos de DPI de una imagen PNG (p. ej. 300 DPI) para impresión sin cambiar los píxeles. Gratis, funciona en tu navegador."
+        "description": "Configura el DPI de impresión de PNG, por ejemplo 300 DPI, en tu navegador. Se recodifica como PNG y se reducen imágenes cuyo lado mayor supera 3000 píxeles."
       },
       "title": "Cambiador de DPI de imagen",
-      "description": "Reescribe los metadatos de DPI de una imagen PNG (p. ej. 300 DPI) para que el software de impresión la dimensione correctamente: los píxeles quedan intactos.",
+      "description": "Configura el DPI de impresión de PNG, por ejemplo 300 DPI, en tu navegador. Se recodifica como PNG y se reducen imágenes cuyo lado mayor supera 3000 píxeles.",
       "category": "Imagen",
       "keywords": [
         "cambiar dpi de imagen",
@@ -35680,11 +35680,11 @@
       "faqs": [
         {
           "question": "¿Qué es el DPI y qué cambia esta herramienta?",
-          "answer": "El DPI (puntos por pulgada) es un metadato de impresión que indica al software qué tamaño debe tener la imagen impresa. Esta herramienta reescribe solo ese bloque de metadatos."
+          "answer": "El DPI es un metadato de tamaño de impresión. La herramienta vuelve a dibujar la imagen, codifica el PNG y escribe el DPI en pHYs."
         },
         {
           "question": "¿Redimensiona o recomprime mi imagen?",
-          "answer": "No: los datos de píxeles se copian tal cual. Solo se reescribe el bloque de metadatos pHYs que almacena el valor de DPI."
+          "answer": "Si el lado mayor supera 3000 píxeles, se reduce. La salida se recodifica como PNG; no se garantiza conservar los metadatos originales."
         }
       ],
       "relatedTools": [

@@ -10,15 +10,15 @@
 
 Every tool runs in your browser — the files you process never leave your device. (A few networking tools relay requests through our server API; see the [Privacy Policy](https://www.toolkitlife.com/en/privacy).)
 
-> 🔒 **Privacy-first:** your files never leave your device — processing happens locally via Canvas, WebAssembly and modern Web APIs. No signup, no accounts, no limits, no tracking.
+> 🔒 **Privacy-first:** your files never leave your device — processing happens locally via Canvas, WebAssembly and modern Web APIs. No signup or account required. Some server-backed tools have usage limits. Standard analytics are disclosed in the privacy policy.
 
-**Available in 9 languages:** [English](https://www.toolkitlife.com/en) · [中文](https://www.toolkitlife.com/zh) · [日本語](https://www.toolkitlife.com/ja) · [한국어](https://www.toolkitlife.com/ko) · [Русский](https://www.toolkitlife.com/ru) · [Español](https://www.toolkitlife.com/es) · [Deutsch](https://www.toolkitlife.com/de) · [Français](https://www.toolkitlife.com/fr) · [Português](https://www.toolkitlife.com/pt)
+**Six published languages (German, French and Portuguese are untranslated previews):** [English](https://www.toolkitlife.com/en) · [中文](https://www.toolkitlife.com/zh) · [日本語](https://www.toolkitlife.com/ja) · [한국어](https://www.toolkitlife.com/ko) · [Русский](https://www.toolkitlife.com/ru) · [Español](https://www.toolkitlife.com/es) · [Deutsch](https://www.toolkitlife.com/de) · [Français](https://www.toolkitlife.com/fr) · [Português](https://www.toolkitlife.com/pt)
 
 ## Why ToolkitLife?
 
 - **Client-side file processing** — the files you process stay on your device, never on a server
 - **No signup** — open a tool and use it, no account or email required
-- **No limits** — no daily quotas, paywalls or watermarks
+- **Free access** — individual tools may have technical or usage limits
 - **393 tools, 17 categories** — one site instead of 50 bookmarked utilities
 - **Works everywhere** — desktop and mobile browsers, no installation
 

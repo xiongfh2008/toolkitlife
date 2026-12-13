@@ -330,7 +330,7 @@
       },
       "image-compressor": {
         "name": "Image Compressor",
-        "description": "Compress images by up to 90% with adjustable quality. No upload, runs in your browser.",
+        "description": "Compress images in your browser with quality and resize controls. Batch processing and ZIP download.",
         "category": "Design",
         "icon": "📦"
       },
@@ -432,7 +432,7 @@
       },
       "jwt-decoder": {
         "name": "JWT Decoder",
-        "description": "Decode JSON Web Tokens. View header, payload, and expiration status instantly.",
+        "description": "Decode JWT header and payload and view the expiration timestamp. No signature verification.",
         "category": "Developer",
         "icon": "⚿"
       },
@@ -450,13 +450,13 @@
       },
       "svg-blob-generator": {
         "name": "SVG Blob Generator",
-        "description": "Generate organic SVG blob shapes with custom gradient colors. Free and instant.",
+        "description": "Generate organic SVG blob shapes with adjustable size, complexity, color and seed.",
         "category": "Design",
         "icon": "●"
       },
       "svg-wave-generator": {
         "name": "SVG Wave Generator",
-        "description": "Generate layered SVG wave section dividers with custom colors and complexity.",
+        "description": "Generate sine, sawtooth or square SVG waves with adjustable stroke and frequency.",
         "category": "Design",
         "icon": "∿"
       },
@@ -522,7 +522,7 @@
       },
       "json-to-csv": {
         "name": "JSON to CSV Converter",
-        "description": "Convert between JSON and CSV formats. Bidirectional with download support.",
+        "description": "Convert flat JSON objects or arrays to CSV, with copy and download support.",
         "category": "Developer",
         "icon": "⇄"
       },
@@ -1146,7 +1146,7 @@
       },
       "compress-pdf": {
         "name": "Compress PDF",
-        "description": "Reduce PDF file size by lowering image quality. Runs locally, no upload required.",
+        "description": "Rasterize PDF pages at selected JPEG quality and DPI. Compare size and readability before downloading.",
         "category": "Utility",
         "icon": "🗜️"
       },
@@ -2058,7 +2058,7 @@
       },
       "image-dpi": {
         "name": "Image DPI Changer",
-        "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels.",
+        "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.",
         "category": "Image",
         "icon": "📏"
       },
@@ -3137,8 +3137,8 @@
     },
     "redirect-checker": {
       "metadata": {
-        "title": "Redirect Checker — Final URL & Status Code",
-        "description": "Enter a URL and see where it lands after redirects: the final destination URL and its HTTP status code. Shows the end result only — not the hop-by-hop chain.",
+        "title": "Redirect Checker - Final URL and HTTP Status",
+        "description": "Check a URL's reported final destination and HTTP status using external proxies. Does not show the full redirect chain; results depend on the proxy.",
         "category": "Tracking"
       },
       "keywords": [
@@ -3183,7 +3183,11 @@
         },
         {
           "question": "Does this show the full redirect chain?",
-          "answer": "No. The proxy follows every hop server-side and returns only the final URL and its status code. If you need each intermediate hop (e.g. 301 → 302 → 200), use a server-side tool such as curl -IL or an HTTP debugger."
+          "answer": "No. External proxies may report a final URL and HTTP status, but the tool does not display intermediate hops or guarantee target status accuracy. Use curl -IL for a more detailed check."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Use a public URL without secrets in its query string. A proxy may block requests or omit the target status and destination. For an exact redirect chain and response headers, use an HTTP debugger or curl -IL."
         }
       ],
       "relatedTools": [
@@ -3218,8 +3222,8 @@
               "Enter the URL and click Check. The tool fetches the URL through a proxy and compares the final URL with the original."
             ],
             "items": [
-              "If the final URL differs, the page is being redirected.",
-              "The status code tells you if the page is healthy (200) or moved (301/302)."
+              "If the proxy reports a different final URL, the URL may redirect.",
+              "A proxy may omit target metadata or fail; use a direct HTTP debugger when verifying an important redirect."
             ]
           },
           {
@@ -3230,7 +3234,8 @@
           }
         ]
       },
-      "description": "Check where a URL actually ends up. Enter a link and the tool follows redirects through a server-side proxy, then shows the final destination URL and its HTTP status code. It reports the end result of the redirect — useful for verifying that old URLs land on the right page — but it does not display the intermediate hops; use a server-side tool like curl -IL if you need the full chain."
+      "description": "Check where a URL actually ends up. Enter a link and the tool follows redirects through a server-side proxy, then shows the final destination URL and its HTTP status code. It reports the end result of the redirect — useful for verifying that old URLs land on the right page — but it does not display the intermediate hops; use a server-side tool like curl -IL if you need the full chain.",
+      "desc": "Check a URL's reported final destination and HTTP status using external proxies. Does not show the full redirect chain; results depend on the proxy."
     },
     "is-it-down": {
       "metadata": {
@@ -3324,8 +3329,8 @@
     },
     "domain-age": {
       "metadata": {
-        "title": "Domain Age Checker — RDAP Registration Lookup",
-        "description": "Look up a domain's registration, expiry and update dates through public RDAP records and see its age at a glance. Data availability depends on each registry.",
+        "title": "Domain Age Checker - RDAP Registration Date Lookup",
+        "description": "Check a domain's age and available registration, expiry and update dates from public RDAP records. Coverage depends on the registry.",
         "category": "Domain"
       },
       "keywords": [
@@ -3376,6 +3381,10 @@
         {
           "question": "Why did my lookup fail?",
           "answer": "The tool queries rdap.org, which routes to each registry's official RDAP service. Failures usually mean the TLD doesn't support RDAP, the registry rate-limited the request, or the domain name is invalid. Most newer gTLDs work; some country-code TLDs do not."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Enter a domain such as example.com rather than a full URL. Registration dates can be missing or reflect a later registration event. Domain age is not a measure of website trust or the age of its content."
         }
       ],
       "relatedTools": [
@@ -4014,8 +4023,8 @@
     },
     "keyword-density": {
       "metadata": {
-        "title": "Keyword Density Checker — Word Frequency Tool",
-        "description": "Count word frequencies and density percentages in your text — fully in your browser. A writing QA metric for spotting over-optimization, not a ranking factor.",
+        "title": "Keyword Density Checker - Word Frequency and Percentage",
+        "description": "Analyze word counts and keyword density percentages in text locally. Useful for editing and spotting repetition, not predicting search rankings.",
         "category": "Marketing"
       },
       "keywords": [
@@ -4081,6 +4090,10 @@
         {
           "question": "Is my content sent to a server?",
           "answer": "No. All analysis happens locally in your browser. Your content never leaves your device."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "If a word occurs 5 times in a 250-word text, its density is 2%. Compare repeated words and revise unnatural phrasing; there is no ideal SEO percentage. This tool counts tokens, not search-engine ranking signals."
         }
       ],
       "relatedTools": [
@@ -4461,8 +4474,8 @@
     },
     "json-formatter": {
       "metadata": {
-        "title": "JSON Formatter",
-        "description": "Prettify, minify, and validate JSON with syntax highlighting",
+        "title": "Free JSON Formatter and Validator - Format JSON Online",
+        "description": "Format, minify or validate JSON with syntax highlighting in your browser. Paste JSON and inspect errors without uploading files.",
         "category": "Developer"
       },
       "keywords": [
@@ -4523,6 +4536,10 @@
         {
           "question": "Does the formatter support JSON with comments?",
           "answer": "No. The tool uses the standard JSON parser which does not allow comments. If your JSON contains comments (JSONC), you will need to remove them before pasting. Consider using a JSONC-aware editor for commented files."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Use formatting to inspect API responses and minifying to reduce whitespace. Validation checks JSON syntax, not whether the data matches a JSON Schema or business requirements."
         }
       ],
       "relatedTools": [
@@ -9608,8 +9625,8 @@
     },
     "image-compressor": {
       "metadata": {
-        "title": "Image Compressor",
-        "description": "Compress images by up to 90% with adjustable quality. No upload, runs in your browser.",
+        "title": "Free Online Image Compressor - Batch Image Compression",
+        "description": "Compress images in your browser with quality and resize controls. Supports batch processing and ZIP download. Actual size savings depend on the image.",
         "category": "Design"
       },
       "keywords": [
@@ -9633,7 +9650,7 @@
         },
         {
           "question": "How much can I reduce the file size?",
-          "answer": "Photos typically compress 50% to 90% as JPEG, WebP, or AVIF. PNG and GIF files gain the most from the color-count and dithering controls, which can shrink them dramatically."
+          "answer": "Savings depend on image content, output format, quality and resize settings. Already optimized files may stay the same size or become larger."
         },
         {
           "question": "What do the Colors and Dithering options do?",
@@ -9641,7 +9658,11 @@
         },
         {
           "question": "Can I compress multiple images at once?",
-          "answer": "Yes. Upload as many images as you like, compress them all at once, and download the results individually or as a single ZIP archive."
+          "answer": "You can select multiple images, compress them and download results individually or as a ZIP. Available memory limits practical batch size."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "For product photos, compare JPEG or WebP output at different quality levels. For transparent graphics, check the chosen output format and transparency settings. Already optimized files may not become smaller."
         }
       ],
       "relatedTools": [
@@ -9666,7 +9687,7 @@
         "intro": {
           "title": "What Is the Image Compressor?",
           "paragraphs": [
-            "The Image Compressor shrinks image file sizes by up to 90%. It supports JPEG, PNG, WebP, GIF, AVIF, and SVG, with batch upload, color-count and dithering controls, resizing, and ZIP download. PNG files are compressed with the oxipng quantizer, GIF with gifsicle, AVIF with libavif, and SVG with svgo.",
+            "The Image Compressor supports JPEG, PNG, WebP, GIF, AVIF and SVG, with batch upload, adjustable quality, colors, dithering, resizing and ZIP download. Compare output size and quality; savings vary by file.",
             "All compression happens in your browser — the WebAssembly engines run in a background worker so the page stays responsive, nothing is uploaded, and your images never leave your device."
           ]
         },
@@ -9749,8 +9770,8 @@
     },
     "image-resizer": {
       "metadata": {
-        "title": "Image Resizer",
-        "description": "Resize images with social media presets for Instagram, YouTube, Facebook, and more.",
+        "title": "Free Image Resizer - Resize Images by Pixels or Percentage",
+        "description": "Resize images by width, height, percentage or social media preset in your browser. Download the resized image as PNG.",
         "category": "Design"
       },
       "keywords": [
@@ -9779,6 +9800,10 @@
         {
           "question": "Will enlarging a small image make it blurry?",
           "answer": "Enlarging an image interpolates new pixels, so the result can look softer or blurry. For best quality, resize images that are already at least as large as the target dimensions."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Enter a width such as 1200 pixels and preserve aspect ratio if you want to avoid stretching. PNG output may be larger than the original JPEG, and upscaling cannot recover lost detail."
         }
       ],
       "relatedTools": [
@@ -11431,8 +11456,8 @@
     },
     "favicon-generator": {
       "metadata": {
-        "title": "Favicon Generator",
-        "description": "Generate favicons in multiple sizes from an image",
+        "title": "Free Favicon Generator - Create PNG and SVG Icons",
+        "description": "Generate a favicon from text, emoji or an image, choose the size and download available PNG or SVG output in your browser.",
         "category": "Design"
       },
       "keywords": [
@@ -11465,6 +11490,10 @@
         {
           "question": "Can I generate multiple sizes?",
           "answer": "Yes, 16x16, 32x32, 96x96 and more are supported."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Start with a simple, high-contrast mark and preview it at a small size. Use the available PNG or SVG downloads; check your site's icon requirements before publishing."
         }
       ],
       "relatedTools": [
@@ -12032,8 +12061,8 @@
     },
     "image-to-base64": {
       "metadata": {
-        "title": "Image to Base64",
-        "description": "Convert images to Base64 data URLs",
+        "title": "Image to Base64 Converter - Data URL Generator",
+        "description": "Convert images to Base64 data URLs in your browser for HTML, CSS or other text-based use. No file upload.",
         "category": "Developer"
       },
       "keywords": [
@@ -12066,6 +12095,10 @@
         {
           "question": "Can I use the generated code directly?",
           "answer": "Yes, it generates a ready-to-use data URL."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "A Base64 data URL can be used in an image src attribute. Encoding generally increases the binary payload size by roughly one third, plus the data URL prefix; use ordinary image files for large assets."
         }
       ],
       "relatedTools": [
@@ -12228,8 +12261,8 @@
     },
     "json-to-csv": {
       "metadata": {
-        "title": "JSON to CSV",
-        "description": "Convert JSON arrays to CSV format",
+        "title": "JSON to CSV Converter - Export JSON to CSV Online",
+        "description": "Convert flat JSON objects or arrays into CSV in your browser. Copy or download the result; review nested values before export.",
         "category": "Developer"
       },
       "keywords": [
@@ -12253,11 +12286,11 @@
         },
         {
           "question": "Can it handle nested JSON?",
-          "answer": "The current version supports flat objects. Nested objects are converted to string representations. For deeply nested JSON, it is recommended to flatten the data before converting."
+          "answer": "Flatten nested objects first. The current converter turns nested values into JavaScript strings rather than expanding nested columns."
         },
         {
           "question": "Can the CSV output be opened in spreadsheet software?",
-          "answer": "Yes. The generated CSV is in standard format and can be opened in Excel, Google Sheets, LibreOffice Calc and any other spreadsheet software."
+          "answer": "Review the CSV before opening it in spreadsheet software, especially if data is untrusted or column names contain commas or quotes. Formula-like values may be interpreted by spreadsheet software."
         },
         {
           "question": "Is my JSON data sent to a server?",
@@ -12266,6 +12299,10 @@
         {
           "question": "Can I convert large JSON files?",
           "answer": "Yes. Since conversion happens in the browser, it can handle large JSON arrays. However, very large files (>50 MB) may be slow due to browser memory limits."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "For [{\"name\":\"Ada\",\"age\":30}], the headers are name and age. Flatten nested objects before conversion. Treat untrusted spreadsheet cells beginning with formula characters as potentially unsafe."
         }
       ],
       "relatedTools": [
@@ -12325,8 +12362,8 @@
     },
     "jwt-decoder": {
       "metadata": {
-        "title": "JWT Decoder",
-        "description": "Decode and inspect JSON Web Tokens (JWT), with signature verification support",
+        "title": "JWT Decoder Online - Inspect Header, Payload and Expiry",
+        "description": "Decode JWT header and payload in your browser and view the exp timestamp. Does not verify signatures or validate token authenticity.",
         "category": "Developer"
       },
       "keywords": [
@@ -12346,7 +12383,7 @@
         },
         {
           "question": "How do I decode a JWT?",
-          "answer": "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload parts in a readable format. It also checks whether the token has expired."
+          "answer": "Paste a JWT to decode its header and payload and display its exp timestamp when present. The tool does not verify signatures or validate claims."
         },
         {
           "question": "Can this tool verify JWT signatures?",
@@ -12362,7 +12399,11 @@
         },
         {
           "question": "Is decoding a JWT safe?",
-          "answer": "Yes. This tool decodes JWTs locally in the browser. No data is sent to any server. However, do not store sensitive information in client-side JWTs, because anyone can decode them."
+          "answer": "Decoding happens locally. Prefer dummy tokens rather than exposing live credentials in any online page."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Use a dummy token for debugging. Decoding a JWT does not prove it is authentic, authorized or safe. The tool reads the header, payload and expiry timestamp without verifying the signature."
         }
       ],
       "relatedTools": [
@@ -12396,14 +12437,14 @@
         "intro": {
           "title": "What is a JWT Decoder?",
           "paragraphs": [
-            "A JWT decoder is a free online tool for decoding and inspecting JSON Web Tokens. It decodes a JWT into its header and payload parts, displays them in a readable format and checks the expiration status. All decoding happens in the browser."
+            "Decode the header and payload of a three-part JWT and display its expiration timestamp when present. Decoding is not signature verification or authorization."
           ]
         },
         "sections": [
           {
             "title": "How to decode a JWT",
             "paragraphs": [
-              "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload in JSON format. It also shows whether the token has expired."
+              "Paste a JWT into the input field and inspect its header, payload and displayed expiration timestamp. The signature is not verified."
             ]
           },
           {
@@ -12722,8 +12763,8 @@
     },
     "robots-txt-generator": {
       "metadata": {
-        "title": "Robots.txt Generator",
-        "description": "Generate a robots.txt file for your website",
+        "title": "Free Robots.txt Generator - Crawler Rules and Sitemap",
+        "description": "Build robots.txt with User-agent, Allow, Disallow and Sitemap directives. Copy the output for your website. No account required.",
         "category": "Developer"
       },
       "keywords": [
@@ -12760,6 +12801,10 @@
         {
           "question": "Should I include a Sitemap directive?",
           "answer": "Yes. Including Sitemap: https://example.com/sitemap.xml helps search engines find your sitemap and index your website better."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Add crawler rules and a sitemap URL, then review the generated text before publishing it at /robots.txt. Robots.txt controls crawling, not access to private data or guaranteed removal from search results."
         }
       ],
       "relatedTools": [
@@ -12819,8 +12864,8 @@
     },
     "svg-blob-generator": {
       "metadata": {
-        "title": "SVG Blob Generator",
-        "description": "Generate organic SVG blob shapes",
+        "title": "SVG Blob Generator - Create Organic SVG Shapes",
+        "description": "Create organic SVG blob shapes with adjustable complexity, size, color and seed. Preview and download SVG in your browser.",
         "category": "Design"
       },
       "keywords": [
@@ -12853,6 +12898,10 @@
         {
           "question": "Can I download the SVG file?",
           "answer": "Yes, downloading the SVG and copying the code are both supported."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Keep the same seed and parameters to reproduce a shape, or change the seed for another variation. Use the SVG as a scalable decorative background or design element."
         }
       ],
       "relatedTools": [
@@ -12912,8 +12961,8 @@
     },
     "svg-wave-generator": {
       "metadata": {
-        "title": "SVG Wave Generator",
-        "description": "Generate SVG wave patterns for backgrounds and dividers",
+        "title": "SVG Wave Generator - Custom Wave Paths and SVG Download",
+        "description": "Create sine, sawtooth or square SVG waves with adjustable amplitude, frequency, phase, color and stroke width. Download SVG.",
         "category": "Design"
       },
       "keywords": [
@@ -12933,7 +12982,7 @@
         },
         {
           "question": "Can I customize the colors?",
-          "answer": "Yes, custom colors and gradients are supported."
+          "answer": "You can customize the stroke color and width; the current tool does not provide a gradient editor."
         },
         {
           "question": "Is the tool free?",
@@ -12946,6 +12995,10 @@
         {
           "question": "Can I generate multiple wave layers?",
           "answer": "Yes, layered waves are supported."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Adjust the frequency to change the number of waves and amplitude to change their height. Export the SVG and use it as a decorative graphic on a website."
         }
       ],
       "relatedTools": [
@@ -13105,8 +13158,8 @@
     },
     "timestamp-converter": {
       "metadata": {
-        "title": "Timestamp Converter",
-        "description": "Convert between Unix timestamps and human-readable dates",
+        "title": "Unix Timestamp Converter - Epoch Seconds and Milliseconds",
+        "description": "Convert Unix timestamps in seconds or milliseconds to dates and back. Check local time and UTC in your browser.",
         "category": "Developer"
       },
       "keywords": [
@@ -13143,6 +13196,10 @@
         {
           "question": "How are timezones handled?",
           "answer": "Timestamps are always based on UTC. The converted date is displayed in both your local timezone and UTC for easy reference."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Unix timestamp 0 represents 1970-01-01 00:00:00 UTC. Select seconds or milliseconds explicitly; a mismatch can produce a very different date. Local time depends on your device timezone."
         }
       ],
       "relatedTools": [
@@ -23069,12 +23126,12 @@
     },
     "compress-pdf": {
       "metadata": {
-        "title": "Compress PDF - Free Online Tool",
-        "description": "Compress PDF file size online for free. Reduce PDFs in your browser by lowering image quality — no upload, no registration.",
+        "title": "Compress PDF Online - Adjust JPEG Quality and DPI",
+        "description": "Rebuild a PDF with rasterized pages at selected quality and DPI in your browser. Text becomes non-selectable; size reduction is not guaranteed.",
         "category": "Utility"
       },
-      "title": "Compress PDF",
-      "description": "Compress PDF file size online for free. Reduce PDFs in your browser by lowering image quality — no upload, no registration.",
+      "title": "Compress PDF Online",
+      "description": "Rebuild a PDF with rasterized pages at selected quality and DPI in your browser. Text becomes non-selectable; size reduction is not guaranteed.",
       "category": "Utility",
       "keywords": [
         "compress pdf",
@@ -23088,7 +23145,7 @@
         "steps": [
           "Upload your PDF file.",
           "Adjust the JPEG quality and output DPI.",
-          "Click \"Compress PDF\" and download the smaller file."
+          "Click Compress PDF, compare the actual output size, and download if suitable."
         ]
       },
       "faqs": [
@@ -23103,6 +23160,10 @@
         {
           "question": "Are PDFs uploaded to a server?",
           "answer": "No. Compression happens entirely in your browser using pdf-lib and PDF.js, so your files always stay on your device."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Use lower quality or DPI for scanned pages when smaller size matters more than sharpness. All pages are rasterized, so selectable text, links and form fields may be lost. Output can be larger than the original."
         }
       ],
       "relatedTools": [
@@ -23977,11 +24038,11 @@
     },
     "merge-pdf": {
       "metadata": {
-        "title": "Merge PDF - Free Online Tool",
-        "description": "Combine multiple PDF files online for free. Reorder and merge PDFs in your browser — no upload, no registration.",
+        "title": "Merge PDF Online Free - Combine PDF Files in Browser",
+        "description": "Combine multiple PDF files, reorder them and download one PDF. Browser-based file processing with no account required.",
         "category": "Utility"
       },
-      "title": "Merge PDF",
+      "title": "Merge PDF Online",
       "description": "Combine multiple PDF files online for free. Reorder and merge PDFs in your browser — no upload, no registration.",
       "category": "Utility",
       "keywords": [
@@ -24011,6 +24072,10 @@
         {
           "question": "Are my files uploaded to a server?",
           "answer": "No. The entire merge process runs in your browser using pdf-lib, and your files never leave your device."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Add the files in the order you want, adjust the sequence, then merge and download the result. Review the resulting document; a merged PDF is a new file and does not preserve original digital signatures."
         }
       ],
       "relatedTools": [
@@ -35188,11 +35253,11 @@
     },
     "heic": {
       "metadata": {
-        "title": "HEIC to JPG Converter - Convert iPhone Photos Online",
-        "description": "Free online HEIC converter: turn iPhone photos into JPG or PNG right in your browser. No upload, private and instant."
+        "title": "HEIC to JPG Converter - Free Online iPhone Photo Converter",
+        "description": "Convert a HEIC photo to JPG or PNG in your browser. Free, no account or file upload. One photo at a time."
       },
-      "title": "HEIC to JPG/PNG",
-      "description": "Convert iPhone and iPad HEIC photos to JPG or PNG — free, right in your browser. No upload, no quality loss beyond the chosen format.",
+      "title": "HEIC to JPG / PNG Converter",
+      "description": "Convert one HEIC photo to JPG or PNG in your browser. No file upload. JPG conversion is lossy.",
       "category": "Image",
       "keywords": [
         "heic to jpg",
@@ -35211,7 +35276,7 @@
         },
         {
           "question": "Which format should I pick?",
-          "answer": "JPG is smaller and universally supported; PNG is lossless and keeps transparency where available."
+          "answer": "JPG is widely supported and uses lossy compression. PNG uses lossless encoding of the decoded image but does not recover detail lost in the original."
         },
         {
           "question": "Can I convert multiple photos at once?",
@@ -35220,6 +35285,10 @@
         {
           "question": "Does it support HEIF files?",
           "answer": "The converter is built and tested for .heic files — the format iPhone cameras produce. Some .heif or renamed files may fail; re-export the photo from your gallery app first and try again."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Choose JPG for sharing a photo on websites that do not accept HEIC, or PNG for lossless encoding of the decoded image. This tool converts one HEIC file at a time; JPG conversion is lossy."
         }
       ],
       "relatedTools": [
@@ -35737,11 +35806,11 @@
     },
     "image-dpi": {
       "metadata": {
-        "title": "Image DPI Changer - Rewrite PNG DPI Online",
-        "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels. Free, runs in your browser."
+        "title": "Change Image DPI Online - PNG DPI Changer",
+        "description": "Set PNG print DPI in your browser, such as 300 DPI. Images over 3000px on the long side are resized; output is re-encoded as PNG."
       },
       "title": "Image DPI Changer",
-      "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) so print software sizes it correctly — the pixels stay untouched.",
+      "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.",
       "category": "Image",
       "keywords": [
         "change image dpi",
@@ -35754,11 +35823,15 @@
       "faqs": [
         {
           "question": "What is DPI and what does this tool change?",
-          "answer": "DPI (dots per inch) is print metadata that tells software how large to print an image. This tool rewrites only that metadata chunk."
+          "answer": "DPI is print metadata. This tool redraws the image into a PNG and writes its pHYs DPI metadata."
         },
         {
           "question": "Does it resize or recompress my image?",
-          "answer": "No — the pixel data is copied as-is. Only the pHYs metadata chunk that stores the DPI value is rewritten."
+          "answer": "Yes, when the long side exceeds 3000 pixels. All output is re-encoded as PNG; the original image file and metadata are not preserved."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "At 300 DPI, a 1200 × 1800 pixel image corresponds to a nominal 4 × 6 inch print. Changing metadata does not create image detail. The tool redraws the image, caps the long side at 3000 pixels, and exports PNG."
         }
       ],
       "relatedTools": [
@@ -35786,14 +35859,31 @@
       "labels": {
         "dpi": "DPI",
         "note": "metadata only, pixels unchanged"
+      },
+      "guide": {
+        "whatIs": {
+          "title": "How image DPI affects printing",
+          "body": [
+            "DPI metadata describes the nominal print size. For example, 1200 pixels at 300 DPI corresponds to 4 inches.",
+            "The tool re-encodes the image as PNG, limits the long side to 3000 pixels and writes the requested DPI metadata."
+          ]
+        },
+        "howTo": {
+          "title": "How to change image DPI",
+          "items": [
+            "Select an image.",
+            "Enter the desired DPI, for example 300.",
+            "Download the PNG and check the print settings."
+          ]
+        }
       }
     },
     "image-file-size": {
       "metadata": {
-        "title": "Image File Size Reducer - Compress Image to Target KB",
-        "description": "Compress an image to a target file size — 50KB, 100KB, 200KB or any custom KB value — without cropping. Images over 3000px on the long side are scaled down. Free, in-browser, no upload."
+        "title": "Compress Image to Target KB - 50KB, 100KB, 200KB",
+        "description": "Reduce an image to a target size such as 50KB, 100KB or 200KB. JPG output; images over 3000px on the long side are resized. Results vary."
       },
-      "title": "Image File Size",
+      "title": "Compress Image to Target KB",
       "description": "Set a target size in KB — 50, 100, 200 or any value — and the tool recompresses your image to get as close as possible. Dimensions are preserved unless the long side exceeds 3000px, which is scaled down. Accepts PNG, JPG and WebP input and outputs JPG; everything runs locally in your browser.",
       "category": "Image",
       "keywords": [
@@ -35828,6 +35918,10 @@
         {
           "question": "Is my image uploaded to a server?",
           "answer": "No. Compression runs entirely in your browser with canvas — the file never leaves your device."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "For a form with a 100KB limit, select 100KB and compare the actual output size before submitting. The tool tries to get close to or below your target, but cannot guarantee it. It outputs JPG and may reduce large image dimensions."
         }
       ],
       "relatedTools": [
@@ -39480,8 +39574,8 @@
     },
     "json-to-typescript": {
       "metadata": {
-        "title": "JSON to TypeScript",
-        "description": "Convert JSON objects and arrays to TypeScript interfaces online. Nested named types, optional and nullable fields, instant output.",
+        "title": "JSON to TypeScript Converter - Generate Interfaces",
+        "description": "Generate TypeScript interfaces from JSON objects and arrays, including nested types and optional fields. Runs in your browser.",
         "category": "Developer"
       },
       "keywords": [
@@ -39512,6 +39606,10 @@
         {
           "question": "Is my JSON uploaded to a server?",
           "answer": "No. All conversion runs locally in your browser — nothing is sent, stored, or logged."
+        },
+        {
+          "question": "What should I know before using this tool?",
+          "answer": "Paste a sample API response such as {\"id\":1,\"name\":\"Ada\"} to generate a model. Review inferred types against the API contract, because one sample cannot establish every possible field or value."
         }
       ],
       "relatedTools": [

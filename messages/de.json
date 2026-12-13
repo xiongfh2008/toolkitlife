@@ -432,7 +432,7 @@
       },
       "jwt-decoder": {
         "name": "JWT Decoder",
-        "description": "Decode JSON Web Tokens. View header, payload, and expiration status instantly.",
+        "description": "Decode JWT header and payload in your browser and view the exp timestamp. Does not verify signatures or validate token authenticity.",
         "category": "Developer",
         "icon": "⚿"
       },
@@ -2058,7 +2058,7 @@
       },
       "image-dpi": {
         "name": "Image DPI Changer",
-        "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels.",
+        "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.",
         "category": "Image",
         "icon": "📏"
       },
@@ -12208,7 +12208,7 @@
     "jwt-decoder": {
       "metadata": {
         "title": "JWT Decoder",
-        "description": "Decode and inspect JSON Web Tokens (JWT), with signature verification support",
+        "description": "Decode JWT header and payload in your browser and view the exp timestamp. Does not verify signatures or validate token authenticity.",
         "category": "Developer"
       },
       "keywords": [
@@ -12228,7 +12228,7 @@
         },
         {
           "question": "How do I decode a JWT?",
-          "answer": "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload parts in a readable format. It also checks whether the token has expired."
+          "answer": "Paste a JWT to view its header, payload and exp timestamp when present. The tool does not verify signatures or validate claims."
         },
         {
           "question": "Can this tool verify JWT signatures?",
@@ -12244,7 +12244,7 @@
         },
         {
           "question": "Is decoding a JWT safe?",
-          "answer": "Yes. This tool decodes JWTs locally in the browser. No data is sent to any server. However, do not store sensitive information in client-side JWTs, because anyone can decode them."
+          "answer": "Use dummy tokens rather than exposing live credentials in online tools."
         }
       ],
       "relatedTools": [
@@ -12278,14 +12278,14 @@
         "intro": {
           "title": "What is a JWT Decoder?",
           "paragraphs": [
-            "A JWT decoder is a free online tool for decoding and inspecting JSON Web Tokens. It decodes a JWT into its header and payload parts, displays them in a readable format and checks the expiration status. All decoding happens in the browser."
+            "Paste a JWT and inspect its header, payload and expiry timestamp. Decoding is not signature verification or authorization."
           ]
         },
         "sections": [
           {
             "title": "How to decode a JWT",
             "paragraphs": [
-              "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload in JSON format. It also shows whether the token has expired."
+              "Paste a JWT and inspect its header, payload and expiry timestamp. Decoding is not signature verification or authorization."
             ]
           },
           {
@@ -35601,10 +35601,10 @@
     "image-dpi": {
       "metadata": {
         "title": "Image DPI Changer - Rewrite PNG DPI Online",
-        "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels. Free, runs in your browser."
+        "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized."
       },
       "title": "Image DPI Changer",
-      "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) so print software sizes it correctly — the pixels stay untouched.",
+      "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.",
       "category": "Image",
       "keywords": [
         "change image dpi",
@@ -35617,11 +35617,11 @@
       "faqs": [
         {
           "question": "What is DPI and what does this tool change?",
-          "answer": "DPI (dots per inch) is print metadata that tells software how large to print an image. This tool rewrites only that metadata chunk."
+          "answer": "DPI is print metadata. This tool redraws the image into a PNG and writes its pHYs DPI metadata."
         },
         {
           "question": "Does it resize or recompress my image?",
-          "answer": "No — the pixel data is copied as-is. Only the pHYs metadata chunk that stores the DPI value is rewritten."
+          "answer": "The long side is reduced if it exceeds 3000 pixels. All output is re-encoded as PNG; the original metadata is not guaranteed to be preserved."
         }
       ],
       "relatedTools": [
