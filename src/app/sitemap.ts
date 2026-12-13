@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { blogPostsMeta } from "@/data/blog-posts";
 import { publishedLocales } from "@/i18n/routing";
 import { blogBodyLocales } from "@/lib/blog-locales";
+import { CATEGORY_KEYS, categoryHref } from "@/data/tool-directory";
 
 // Only published locales belong in the sitemap; de/fr/pt routes serve English
 // fallback until their message files are translated.
@@ -46,7 +47,7 @@ const REDIRECTED_TOOL_SLUGS = new Set([
   "digital-signature-creator",
 ]);
 
-const staticPaths = ["", "/about", "/privacy", "/terms"];
+const staticPaths = ["", "/about", "/privacy", "/terms", "/tools"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://toolkitlife.com";
@@ -62,6 +63,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: path === "" ? "weekly" : "yearly",
         priority: path === "" ? 1 : 0.5,
       });
+    }
+
+    for (const key of CATEGORY_KEYS) {
+      entries.push({ url: `${prefix}${categoryHref(key)}`, changeFrequency: "weekly", priority: 0.8 });
     }
 
     entries.push({

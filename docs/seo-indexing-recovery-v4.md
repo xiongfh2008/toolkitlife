@@ -1,0 +1,21 @@
+# Indexing recovery — phase 1
+
+## Evidence
+GSC export dated 2026-12-14: 8 clicks, 39 impressions over the last three months; 1 indexed and 2,512 not indexed as of December 7; 2,493 discovered but not indexed. The main sitemap reported 2,492 discovered URLs. The links report showed zero, which is not proof that no links exist. The cause of Google's crawl scheduling is not yet confirmed.
+
+Source audit at f9ca0b46fc0c46cda0e5b2b759524a4142abb720: all 393 home.tools entries match actual tool routes. HomeClient uses a 24-item progressive reveal and scene tabs; most links are not available without interaction. Nav All Tools led to home; breadcrumb category pointed to a hash fragment. This is a confirmed crawlability weakness, not a proven sole cause of indexing failure.
+
+## Changes
+- Server-rendered /{locale}/tools and /{locale}/categories/{category} routes. Nine categories reuse scene data plus 17 explicit fallback assignments. All 393 tools remain accessible; no tool URLs are changed.
+- Six published locales have localized category/intro copy and canonical/hreflang; three unpublished locales remain noindex.
+- Home navigation, metadata, H1 and visible price/privacy FAQ; matching FAQ JSON-LD. Localized directory links. Tool breadcrumbs now target real pages.
+- Sitemap gains 60 indexable directory/category URLs (6 x 10), without splitting the existing sitemap.
+- Existing SEO checker extended; new HTTP HTML checker for local/preview verification.
+
+## Before merge
+Run npm ci, npm run check:seo, npx tsc --noEmit, npm run build, npm run test:address, and npm run check:seo:live -- http://localhost:3000 against a running production build. Check mobile layout and language switching. Check preview before production. Do not enable Address mode.
+
+## Follow-up
+GSC crawl stats, verified Googlebot/OAI-SearchBot logs, Vercel protection settings, real URL inspection, old subdomains and live canonical redirects remain to be verified by an authorized operator. Request indexing for a small sample only after deployment; measure actual indexing and impressions, not HTTP 200. No guarantee of ranking or AI citations. Prioritize existing HEIC, image size, domain age, redirect checker, PDF and developer tools; verify actual capabilities and keyword metrics before creating new pages. Keep current sitemap until data warrants splitting. No paid AI tracking or artificial backlinks.
+
+No production deployment, GSC manipulation, Address changes, or new individual tool pages in this phase.

@@ -43,7 +43,7 @@ function decodeIcon(str: string): string {
   );
 }
 
-export default function HomePage() {
+export default function HomePage({ heading, tagline }: { heading: string; tagline: string }) {
   const t = useTranslations("home");
   const toolsRecord = t.raw("tools") as Record<string, Omit<Tool, "href">>;
 
@@ -228,12 +228,10 @@ export default function HomePage() {
       <div className="mb-14 text-center">
         {/* SEO title — kept as a visible heading for crawlers and users */}
         <h1 className="mb-3 font-display text-4xl font-semibold text-zinc-100 sm:text-5xl">
-          {t("title")}
+          {heading}
         </h1>
         <p className="mx-auto max-w-lg text-lg text-zinc-400 leading-relaxed">
-          {t("subtitle")}
-          <br />
-          <span className="text-zinc-500">{t("noSignup")}</span>
+          {tagline}
         </p>
         <div className="relative mx-auto mt-8 max-w-2xl">
           <input

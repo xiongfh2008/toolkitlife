@@ -77,7 +77,7 @@ ok(`${msgSlugs.length} message slugs, ${routeSlugs.length} routes, ${REDIRECTED_
 
 console.log("\n[2/9] sitemap simulation");
 let sitemapUrls = 0;
-const staticPaths = ["", "/about", "/privacy", "/terms"];
+const staticPaths = ["", "/about", "/privacy", "/terms", "/tools"];
 for (const loc of PUBLISHED) {
   for (const p of staticPaths) {
     if (!fs.existsSync(path.join(root, "src", "app", "[locale]", p === "" ? "page.tsx" : `${p}/page.tsx`))) {
@@ -85,6 +85,7 @@ for (const loc of PUBLISHED) {
     }
     sitemapUrls++;
   }
+  sitemapUrls += 9; // directory category routes
   sitemapUrls++; // /blog index
   for (const slug of Object.keys(en.blogPosts ?? {})) {
     if (!blogRouteExists(slug)) fail(`sitemap blog slug has no page: /${loc}/blog/${slug}`);
@@ -238,6 +239,32 @@ console.log("\n[9/9] blog language availability ↔ indexability policy");
   }
   const sixLocalePosts = blogSlugsAll.filter((s) => blogBodyLocalesFromSource(s).size === 6).length;
   ok(`${blogDirs.length} pages on the shared policy; ${indexedBlogUrls} indexable blog locale URLs, ${fallbackSkipped} English-fallback locales excluded from sitemap; ${sixLocalePosts} posts fully localized in 6 locales`);
+}
+
+console.log("\n[10] tool directory coverage");
+{
+  const directory = fs.readFileSync(path.join(root, "src/data/tool-directory.ts"), "utf8");
+  const sceneSource = fs.readFileSync(path.join(root, "src/data/scene-of-slug.ts"), "utf8");
+  const categoryBlock = directory.match(/CATEGORY_PATHS = (\{[\s\S]*?\}) as const/)?.[1];
+  const extrasBlock = directory.match(/UNCURATED_CATEGORY[^=]*= (\{[\s\S]*?\});/)?.[1];
+  const categoryPaths = JSON.parse(categoryBlock ?? "{}");
+  const extras = JSON.parse(extrasBlock ?? "{}");
+  const scenes = Object.fromEntries([...sceneSource.matchAll(/"([a-z0-9-]+)": "([a-z]+)"/g)].map(m => [m[1], m[2]]));
+  if (Object.keys(categoryPaths).length !== 9) fail("unexpected category count");
+  const counts = new Map();
+  for (const slug of msgSlugs) {
+    const key = scenes[slug] ?? extras[slug];
+    if (!Object.hasOwn(categoryPaths, key)) fail("unmapped tool " + slug);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  for (const slug of Object.keys(extras)) if (!en.home.tools[slug] || scenes[slug]) fail("stale directory fallback " + slug);
+  for (const key of Object.keys(categoryPaths)) if (!counts.get(key)) fail("empty directory category " + key);
+  for (const loc of PUBLISHED) {
+    const local = load(loc);
+    for (const slug of msgSlugs) if (!local.home.tools[slug]?.name || !local.home.tools[slug]?.description) fail(loc + ": missing directory translation " + slug);
+  }
+  if (!fs.existsSync(path.join(root, "src/app/[locale]/categories/[category]/page.tsx"))) fail("missing category route");
+  ok(msgSlugs.length + " directory tools across " + counts.size + " categories");
 }
 
 console.log("\n─────────────────────────────");
