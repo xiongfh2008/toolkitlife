@@ -32,10 +32,21 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-      - name: Install locked dependencies
-        run: npm ci
       - name: Static SEO consistency
         run: npm run check:seo
+      - name: Install locked dependencies
+        id: install
+        run: npm ci --no-audit --no-fund
+      - name: Diagnose inconsistent lockfile (failure only)
+        if: failure() && steps.install.outcome == 'failure'
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          # Diagnostic only: print npm-generated changes for review.
+          # Do not commit, deploy or mark the failed install as successful.
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          git diff --stat -- package-lock.json
+          git diff -- package-lock.json
       - name: Address contract regression (mock)
         run: npm run test:address
       - name: Build production application
