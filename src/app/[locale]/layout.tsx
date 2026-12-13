@@ -215,7 +215,7 @@ export default async function LocaleLayout({
               var ref = document.referrer ? new URL(document.referrer).hostname : '';
               var source = Object.prototype.hasOwnProperty.call(sources, campaign.toLowerCase()) ? sources[campaign.toLowerCase()] : Object.prototype.hasOwnProperty.call(sources, ref.toLowerCase()) ? sources[ref.toLowerCase()] : '';
               if (source) {
-                var landing = /^\\/(en|zh|ja|ko|ru|es|de|fr|pt)(?:\\/(?:tools|categories)\\/[a-z0-9-]+)?\\/?$/.test(location.pathname) ? location.pathname : 'other';
+                var landing = /^\\/(en|zh|ja|ko|ru|es|de|fr|pt)(?:\\/tools(?:\\/[a-z0-9-]+)?|\\/categories\\/[a-z0-9-]+)?\\/?$/.test(location.pathname) ? location.pathname : 'other';
                 gtag('event', 'ai_referral', {ai_source: source, landing_route: landing});
               }
             } catch(e) {}

@@ -1668,7 +1668,7 @@ Description: Edit GIF animations frame by frame: reorder, delete, duplicate and 
 ### HEIC to JPG/PNG
 
 URL: https://toolkitlife.com/en/tools/heic
-Description: Convert HEIC/HEIF photos to JPG or PNG right in your browser.
+Description: Convert HEIC photos to JPG or PNG right in your browser.
 
 ### Multi-size Icon Generator
 
@@ -1718,7 +1718,7 @@ Description: Set PNG print DPI, such as 300 DPI, in your browser. Output is re-e
 ### Image File Size
 
 URL: https://toolkitlife.com/en/tools/image-file-size
-Description: Recompress an image to reach a target file size in KB, without changing dimensions.
+Description: Compress an image to a target file size in KB without cropping — images over 3000px on the long side are scaled down.
 
 ### Image Margin
 
