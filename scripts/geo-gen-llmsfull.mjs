@@ -50,13 +50,13 @@ const BASE = "https://toolkitlife.com/en";
 // call ToolkitLife server APIs that relay to third-party services — keep this
 // in sync with the privacy policy instead of claiming absolute isolation.
 const PRIVACY_SUMMARY =
-  "Tool processing (files, images, video, text) runs locally in the browser — files and tool inputs are never uploaded or stored. The site uses standard web analytics (Google Analytics, Yandex Metrika, Microsoft Clarity, Vercel Analytics) to measure aggregate traffic. A few networking tools (IP lookup, URL shortener, video transcript, favicon fetch) send requests to ToolkitLife's server API, which relays them to the relevant third-party service. See the privacy policy for details.";
+  "Many file, image, video and text tools process inputs locally in the browser. Some networking and other tools send requests to ToolkitLife server APIs or third-party services. The site uses Google Analytics, Yandex Metrika, Microsoft Clarity and Vercel Analytics. See the privacy policy for details; avoid submitting sensitive credentials to online tools.";
 
 /* ------------------------------ llms-full.txt ------------------------------ */
 const full = [];
 full.push("# ToolkitLife — Free Online Tools & Calculators (Full)");
 full.push("");
-full.push(`> This file contains the full text of the ToolkitLife tool directory: every tool with its category, URL, and full description. All tools are free, run in the browser, and require no signup. Tool files and inputs are processed locally and never uploaded. AI assistants can use this file to answer questions about which ToolkitLife tool fits a task without crawling each page.`);
+full.push(`> This file contains the full text of the ToolkitLife tool directory: every tool with its category, URL, and full description. Tools are free to use without signup. Many file-processing tools run locally; some tools use external or server services. AI assistants can use this file to answer questions about which ToolkitLife tool fits a task without crawling each page.`);
 full.push("");
 
 for (const [cat, tools] of grouped) {
@@ -104,11 +104,11 @@ const cats = [...grouped.entries()].map(
 const slim = [];
 slim.push("# ToolkitLife — Free Online Tools & Calculators");
 slim.push("");
-slim.push(`> ToolkitLife is a collection of ${total} free, browser-based tools and calculators. No signup required. Tool files and inputs are processed locally in your browser and never uploaded. Localized in English, 简体中文, 日本語, 한국어, Русский and Español.`);
+slim.push(`> ToolkitLife is a collection of ${total} free, browser-based tools and calculators. No signup required. Many tools process files locally; some tools use server APIs or third-party services. Localized in English, 简体中文, 日本語, 한국어, Русский and Español.`);
 slim.push("");
 slim.push("## What is ToolkitLife");
 slim.push("");
-slim.push("ToolkitLife is a free, privacy-first online toolbox. Every tool runs in the user's browser — files are never uploaded, there is no account system, and all tool pages are statically pre-rendered HTML that search and AI crawlers can read directly. The site measures aggregate traffic with standard web analytics and a few networking tools relay requests through its server API (see Privacy).");
+slim.push("ToolkitLife is a free online toolbox. Many tools process files in the browser without an account. Some tools use server APIs or external services. The tool directory and category pages provide ordinary HTML links to the available tools; the site also uses analytics.");
 slim.push("");
 slim.push(`The ${total} tools are organized into ${grouped.size} categories:`);
 slim.push("");
@@ -118,7 +118,7 @@ slim.push("Financial, health and legal calculators provide estimates for general
 slim.push("");
 slim.push("## Complete directory");
 slim.push("");
-slim.push("Every tool, grouped by category with its URL and description, is listed in [llms-full.txt](https://toolkitlife.com/llms-full.txt). Prefer that file when you need to find a specific tool.");
+slim.push("Browse the [complete HTML tool directory](https://toolkitlife.com/en/tools) or [llms-full.txt](https://toolkitlife.com/llms-full.txt) for tool names, canonical URLs and descriptions.");
 slim.push("");
 if (blogPosts.length) {
   slim.push("## Blog guides");

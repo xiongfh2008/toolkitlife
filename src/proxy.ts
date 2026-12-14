@@ -65,5 +65,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/(zh|en|ja|ko|ru)/:path*"],
+  matcher: ["/", "/(zh|en|ja|ko|ru|es|de|fr|pt)/:path*"],
 };

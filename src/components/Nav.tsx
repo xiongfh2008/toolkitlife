@@ -32,7 +32,7 @@ export default function Nav() {
             <Link href="/blog" className={linkClass}>
               {t("blog")}
             </Link>
-            <Link href="/" className={linkClass}>
+            <Link href="/tools" className={linkClass}>
               {t("allTools")} &rarr;
             </Link>
           </div>
@@ -74,7 +74,7 @@ export default function Nav() {
               {t("blog")}
             </Link>
             <Link
-              href="/"
+              href="/tools"
               onClick={() => setMenuOpen(false)}
               className="rounded-lg px-3 py-3 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
             >

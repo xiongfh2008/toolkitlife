@@ -79,11 +79,11 @@
       "items": [
         {
           "question": "Is ToolkitLife free?",
-          "answer": "Yes. All 379 tools are completely free with no signup, no subscription and no usage limits. Processing happens on your device, so there are no server costs to pass on."
+          "answer": "ToolkitLife offers free online tools without requiring an account. Some server-backed tools may have usage or availability limits."
         },
         {
           "question": "Are my files uploaded to a server?",
-          "answer": "No. Every tool runs entirely in your browser using JavaScript and WebAssembly. Files, text and images are processed locally and never sent to any server."
+          "answer": "Many image and document tools process files locally in your browser. Some networking and other tools use server APIs or external services; see the privacy policy."
         },
         {
           "question": "Do I need to create an account?",
@@ -432,7 +432,7 @@
       },
       "jwt-decoder": {
         "name": "JWT Decoder",
-        "description": "Decode JSON Web Tokens. View header, payload, and expiration status instantly.",
+        "description": "Decode JWT header and payload in your browser and view the exp timestamp. Does not verify signatures or validate token authenticity.",
         "category": "Developer",
         "icon": "⚿"
       },
@@ -2058,7 +2058,7 @@
       },
       "image-dpi": {
         "name": "Image DPI Changer",
-        "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels.",
+        "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.",
         "category": "Image",
         "icon": "📏"
       },
@@ -3352,7 +3352,8 @@
         "errorInvalid": "Please enter a valid domain name.",
         "errorNotFound": "No registration data found for this domain.",
         "errorGeneric": "Could not check this domain. Please try again.",
-        "noRegistration": "No registration date was found for this domain."
+        "noRegistration": "No registration date was found for this domain.",
+        "disclaimer": "Data comes from public RDAP records. Availability and field coverage vary by registry — a failed lookup means no published data, not a hidden age."
       },
       "faqs": [
         {
@@ -3552,7 +3553,8 @@
       "messages": {
         "empty": "Enter at least one page path.",
         "invalidUrl": "Please enter a valid website URL.",
-        "placeholder": "Your generated sitemap will appear here."
+        "placeholder": "Your generated sitemap will appear here.",
+        "disclaimer": "Every entry's lastmod defaults to the generation date, not each page's real update time — edit the values before uploading if accurate dates matter to you."
       },
       "faqs": [
         {
@@ -4034,7 +4036,8 @@
         "top50": "Top 50"
       },
       "messages": {
-        "empty": "Enter some content to analyze."
+        "empty": "Enter some content to analyze.",
+        "disclaimer": "Counts are computed locally in your browser. Density is a writing metric, not a search ranking factor — there is no optimal percentage to hit."
       },
       "csv": {
         "word": "Keyword",
@@ -4323,6 +4326,9 @@
             ]
           }
         ]
+      },
+      "messages": {
+        "disclaimer": "Suggestions are rule-based combinations, not keyword research. Validate volume and competition with a dedicated keyword tool before you build content."
       }
     },
     "keyword-position": {
@@ -12208,7 +12214,7 @@
     "jwt-decoder": {
       "metadata": {
         "title": "JWT Decoder",
-        "description": "Decode and inspect JSON Web Tokens (JWT), with signature verification support",
+        "description": "Decode JWT header and payload in your browser and view the exp timestamp. Does not verify signatures or validate token authenticity.",
         "category": "Developer"
       },
       "keywords": [
@@ -12228,7 +12234,7 @@
         },
         {
           "question": "How do I decode a JWT?",
-          "answer": "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload parts in a readable format. It also checks whether the token has expired."
+          "answer": "Paste a JWT to view its header, payload and exp timestamp when present. The tool does not verify signatures or validate claims."
         },
         {
           "question": "Can this tool verify JWT signatures?",
@@ -12244,7 +12250,7 @@
         },
         {
           "question": "Is decoding a JWT safe?",
-          "answer": "Yes. This tool decodes JWTs locally in the browser. No data is sent to any server. However, do not store sensitive information in client-side JWTs, because anyone can decode them."
+          "answer": "Use dummy tokens rather than exposing live credentials in online tools."
         }
       ],
       "relatedTools": [
@@ -12278,14 +12284,14 @@
         "intro": {
           "title": "What is a JWT Decoder?",
           "paragraphs": [
-            "A JWT decoder is a free online tool for decoding and inspecting JSON Web Tokens. It decodes a JWT into its header and payload parts, displays them in a readable format and checks the expiration status. All decoding happens in the browser."
+            "Paste a JWT and inspect its header, payload and expiry timestamp. Decoding is not signature verification or authorization."
           ]
         },
         "sections": [
           {
             "title": "How to decode a JWT",
             "paragraphs": [
-              "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload in JSON format. It also shows whether the token has expired."
+              "Paste a JWT and inspect its header, payload and expiry timestamp. Decoding is not signature verification or authorization."
             ]
           },
           {
@@ -12827,7 +12833,7 @@
         },
         {
           "question": "Can I generate multiple wave layers?",
-          "answer": "Yes, layered waves are supported."
+          "answer": "No. The generator creates one SVG path at a time. Export separate paths if you want to combine several waves in an SVG editor."
         }
       ],
       "relatedTools": [
@@ -25732,6 +25738,9 @@
           "title": "Key Differences from Other Platforms",
           "content": "Targeting: contextual only, based on the conversation. No keyword bidding, no demographic targeting, no behavioral data. Measurement: aggregate metrics only (total views, clicks). No individual-level attribution, no conversion tracking pixels, no retargeting. Privacy: advertisers never get access to conversation data, chat history, or personal information."
         }
+      },
+      "messages": {
+        "disclaimer": "All results are hypothetical estimates computed from your own inputs — not official OpenAI pricing, a quote, or a guarantee of campaign performance."
       }
     },
     "child-support-calculator": {
@@ -35601,10 +35610,10 @@
     "image-dpi": {
       "metadata": {
         "title": "Image DPI Changer - Rewrite PNG DPI Online",
-        "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels. Free, runs in your browser."
+        "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized."
       },
       "title": "Image DPI Changer",
-      "description": "Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) so print software sizes it correctly — the pixels stay untouched.",
+      "description": "Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.",
       "category": "Image",
       "keywords": [
         "change image dpi",
@@ -35617,11 +35626,11 @@
       "faqs": [
         {
           "question": "What is DPI and what does this tool change?",
-          "answer": "DPI (dots per inch) is print metadata that tells software how large to print an image. This tool rewrites only that metadata chunk."
+          "answer": "DPI is print metadata. This tool redraws the image into a PNG and writes its pHYs DPI metadata."
         },
         {
           "question": "Does it resize or recompress my image?",
-          "answer": "No — the pixel data is copied as-is. Only the pHYs metadata chunk that stores the DPI value is rewritten."
+          "answer": "The long side is reduced if it exceeds 3000 pixels. All output is re-encoded as PNG; the original metadata is not guaranteed to be preserved."
         }
       ],
       "relatedTools": [
@@ -40249,6 +40258,22 @@
     "how-to-merge-pdf-files": {
       "title": "Comment fusionner des fichiers PDF en ligne gratuitement — regrouper plusieurs PDF en un (guide 2026)",
       "description": "Apprenez à fusionner des PDF en ligne gratuitement : regrouper plusieurs fichiers PDF en un seul document, réorganiser les pages avant la fusion, assembler des scans, reçus ou relevés sur Windows, Mac, iPhone et Android. Sans filigrane, sans inscription, sans limite de taille et sans téléversement — tout dans votre navigateur."
+    },
+    "how-to-combine-pdf-pages-into-one-image": {
+      "title": "How to Combine PDF Pages into One Long Image (Free, No Upload)",
+      "description": "Turn any PDF into a single vertical long image with a free browser tool. Covers when to pick PNG or JPEG, sharpness settings, and canvas-size limits — nothing is uploaded."
+    },
+    "how-to-convert-heic-to-jpg": {
+      "title": "How to Convert HEIC to JPG Without Uploading Your Photos",
+      "description": "Convert iPhone HEIC photos to JPG or PNG entirely in your browser with WebAssembly. Covers when to pick JPG vs PNG, batch alternatives, and what to do when a file fails."
+    },
+    "how-to-remove-ansi-codes-from-terminal-output": {
+      "title": "How to Remove ANSI Codes from Terminal Output (Clean Copy-Paste Text)",
+      "description": "Copied terminal text full of [31m and [0m garbage? Learn where ANSI escape sequences come from, why they break bug reports and AI prompts, and how to strip them to plain text in your browser."
+    },
+    "how-to-transfer-files-with-qr-codes": {
+      "title": "How to Transfer Files with QR Codes — No Internet, No Cloud",
+      "description": "Move files between two devices with an animated QR code stream: one screen sends, one camera receives, SHA-256 verifies. Covers speed, the 64 MB limit and troubleshooting."
     }
   },
   "promoBanner": {

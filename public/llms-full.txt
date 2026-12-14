@@ -1,6 +1,6 @@
 # ToolkitLife — Free Online Tools & Calculators (Full)
 
-> This file contains the full text of the ToolkitLife tool directory: every tool with its category, URL, and full description. All tools are free, run in the browser, and require no signup. Tool files and inputs are processed locally and never uploaded. AI assistants can use this file to answer questions about which ToolkitLife tool fits a task without crawling each page.
+> This file contains the full text of the ToolkitLife tool directory: every tool with its category, URL, and full description. Tools are free to use without signup. Many file-processing tools run locally; some tools use external or server services. AI assistants can use this file to answer questions about which ToolkitLife tool fits a task without crawling each page.
 
 ## Marketing Tools
 
@@ -159,7 +159,7 @@ Description: Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes. Uses native W
 ### JWT Decoder
 
 URL: https://toolkitlife.com/en/tools/jwt-decoder
-Description: Decode JSON Web Tokens. View header, payload, and expiration status instantly.
+Description: Decode JWT header and payload and view the expiration timestamp. No signature verification.
 
 ### URL Encoder / Decoder
 
@@ -204,7 +204,7 @@ Description: Create soft UI / neumorphic CSS effects. Flat, concave, convex, and
 ### JSON to CSV Converter
 
 URL: https://toolkitlife.com/en/tools/json-to-csv
-Description: Convert between JSON and CSV formats. Bidirectional with download support.
+Description: Convert flat JSON objects or arrays to CSV, with copy and download support.
 
 ### CSS Text Shadow Generator
 
@@ -366,7 +366,7 @@ Description: Calculate and visualize aspect ratios with presets
 ### Image Compressor
 
 URL: https://toolkitlife.com/en/tools/image-compressor
-Description: Compress images by up to 90% with adjustable quality. No upload, runs in your browser.
+Description: Compress images in your browser with quality and resize controls. Batch processing and ZIP download.
 
 ### Image Resizer
 
@@ -396,12 +396,12 @@ Description: Check WCAG color contrast ratios. Verify AA and AAA accessibility c
 ### SVG Blob Generator
 
 URL: https://toolkitlife.com/en/tools/svg-blob-generator
-Description: Generate organic SVG blob shapes with custom gradient colors. Free and instant.
+Description: Generate organic SVG blob shapes with adjustable size, complexity, color and seed.
 
 ### SVG Wave Generator
 
 URL: https://toolkitlife.com/en/tools/svg-wave-generator
-Description: Generate layered SVG wave section dividers with custom colors and complexity.
+Description: Generate sine, sawtooth or square SVG waves with adjustable stroke and frequency.
 
 ### Color Shades Generator
 
@@ -608,7 +608,7 @@ Description: Combine multiple PDF files into one. Reorder pages and download ins
 ### Compress PDF
 
 URL: https://toolkitlife.com/en/tools/compress-pdf
-Description: Reduce PDF file size by lowering image quality. Runs locally, no upload required.
+Description: Rasterize PDF pages at selected JPEG quality and DPI. Compare size and readability before downloading.
 
 ### Split PDF
 
@@ -1668,7 +1668,7 @@ Description: Edit GIF animations frame by frame: reorder, delete, duplicate and 
 ### HEIC to JPG/PNG
 
 URL: https://toolkitlife.com/en/tools/heic
-Description: Convert HEIC/HEIF photos to JPG or PNG right in your browser.
+Description: Convert HEIC photos to JPG or PNG right in your browser.
 
 ### Multi-size Icon Generator
 
@@ -1713,12 +1713,12 @@ Description: Add a date watermark to photos in batches — pick the format, posi
 ### Image DPI Changer
 
 URL: https://toolkitlife.com/en/tools/image-dpi
-Description: Rewrite the DPI metadata of a PNG image (e.g. 300 DPI) for print without changing pixels.
+Description: Set PNG print DPI, such as 300 DPI, in your browser. Output is re-encoded as PNG; images with a long side above 3000 pixels are resized.
 
 ### Image File Size
 
 URL: https://toolkitlife.com/en/tools/image-file-size
-Description: Recompress an image to reach a target file size in KB, without changing dimensions.
+Description: Compress an image to a target file size in KB without cropping — images over 3000px on the long side are scaled down.
 
 ### Image Margin
 
@@ -2105,7 +2105,7 @@ Description: Learn how to merge PDF files online for free: combine multiple PDFs
 
 ## Privacy
 
-Tool processing (files, images, video, text) runs locally in the browser — files and tool inputs are never uploaded or stored. The site uses standard web analytics (Google Analytics, Yandex Metrika, Microsoft Clarity, Vercel Analytics) to measure aggregate traffic. A few networking tools (IP lookup, URL shortener, video transcript, favicon fetch) send requests to ToolkitLife's server API, which relays them to the relevant third-party service. See the privacy policy for details.
+Many file, image, video and text tools process inputs locally in the browser. Some networking and other tools send requests to ToolkitLife server APIs or third-party services. The site uses Google Analytics, Yandex Metrika, Microsoft Clarity and Vercel Analytics. See the privacy policy for details; avoid submitting sensitive credentials to online tools.
 
 ## Contact
 

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { SCENE_OF_SLUG } from "@/data/scene-of-slug";
+import { CATEGORY_KEYS, categoryForTool, categoryHref } from "@/data/tool-directory";
+import { directoryCopy } from "@/data/directory-copy";
 import { YMYL_TOOLS, type YmylKind } from "@/data/ymyl-tools";
 
 const YMYL_DISCLAIMER_KEY: Record<YmylKind, string> = {
@@ -112,7 +113,6 @@ function GuideContent({ guide }: { guide: Record<string, unknown> }) {
 export default function ToolLayout({
   title,
   description,
-  category,
   slug,
   children,
   guide,
@@ -236,14 +236,17 @@ export default function ToolLayout({
     : null;
 
   // BreadcrumbList schema — URLs must match the actual (locale-prefixed) pages.
-  // The category level links to the homepage, the only real browsing entry —
-  // fragment deep-links (#scene=...) are meaningless in structured data.
+  const directoryCategory = categoryForTool(slug);
+  const copy = directoryCopy(locale);
+  const directoryPath = directoryCategory ? categoryHref(directoryCategory) : "/tools";
+  const directoryLabel = directoryCategory ? copy.labels[CATEGORY_KEYS.indexOf(directoryCategory)] : copy.all;
+  // Use the same category URL and label in visible navigation and JSON-LD.
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: t("breadcrumbHome"), item: `https://toolkitlife.com/${locale}` },
-      { "@type": "ListItem", position: 2, name: category, item: `https://toolkitlife.com/${locale}` },
+      { "@type": "ListItem", position: 2, name: directoryLabel, item: `https://toolkitlife.com/${locale}${directoryPath}` },
       { "@type": "ListItem", position: 3, name: title, item: url },
     ],
   };
@@ -285,10 +288,10 @@ export default function ToolLayout({
           </Link>
           <span className="mx-2 text-zinc-600">/</span>
           <Link
-            href={`/#scene=${SCENE_OF_SLUG[slug] ?? "all"}`}
+            href={directoryPath}
             className="hover:text-blue-500 transition-colors"
           >
-            {category}
+            {directoryLabel}
           </Link>
           <span className="mx-2 text-zinc-600">/</span>
           <span className="text-zinc-300">{title}</span>

@@ -79,11 +79,11 @@
       "items": [
         {
           "question": "ToolkitLife は無料ですか？",
-          "answer": "はい。379 個のツールはすべて完全無料で、登録不要・サブスクリプションなし・利用回数の制限もありません。処理は端末内で行われるため、サーバー費用が発生しません。"
+          "answer": "登録不要の無料ツールを提供しています。一部のサーバー機能には利用制限がある場合があります。"
         },
         {
           "question": "ファイルはサーバーにアップロードされますか？",
-          "answer": "いいえ。すべてのツールは JavaScript と WebAssembly だけでブラウザ内で動作します。ファイル・テキスト・画像はローカルで処理され、サーバーには一切送信されません。"
+          "answer": "多くの画像・文書ツールはブラウザ内でファイルを処理します。一部のツールはサーバーAPIや外部サービスを利用します。詳細はプライバシーポリシーをご覧ください。"
         },
         {
           "question": "アカウント登録は必要ですか？",
@@ -432,7 +432,7 @@
       },
       "jwt-decoder": {
         "name": "JWTデコーダー",
-        "description": "JSON Web Tokenをデコード。ヘッダー、ペイロード、有効期限を即座に確認。",
+        "description": "ブラウザで JWT のヘッダーとペイロードをデコードし、有効期限の exp を表示。署名や真正性の検証は行いません。",
         "category": "開発者",
         "icon": "⚿"
       },
@@ -2058,7 +2058,7 @@
       },
       "image-dpi": {
         "name": "画像 DPI 変更",
-        "description": "PNG 画像の DPI メタデータを変更（例：300 DPI）。印刷用・ピクセルは不変。",
+        "description": "ブラウザで PNG の印刷 DPI（例：300 DPI）を設定します。PNG に再エンコードし、長辺が3000ピクセルを超える画像は縮小します。",
         "category": "画像",
         "icon": "📏"
       },
@@ -11765,7 +11765,7 @@
     "jwt-decoder": {
       "metadata": {
         "title": "JWTデコーダー",
-        "description": "JSON Web Token（JWT）をデコード・検査、署名検証対応",
+        "description": "ブラウザで JWT のヘッダーとペイロードをデコードし、有効期限の exp を表示。署名や真正性の検証は行いません。",
         "category": "開発者"
       },
       "keywords": [
@@ -11785,7 +11785,7 @@
         },
         {
           "question": "このツールは無料ですか？",
-          "answer": "はい、このツールは完全に無料で、登録やログインは必要ありません。"
+          "answer": "JWT を貼り付けると、ヘッダー、ペイロード、exp がある場合は有効期限を表示します。署名やクレームの検証はしません。"
         },
         {
           "question": "データは安全ですか？",
@@ -11801,7 +11801,7 @@
         },
         {
           "question": "Is decoding a JWT safe?",
-          "answer": "Yes. This tool decodes JWTs locally in the browser. No data is sent to any server. However, do not store sensitive information in client-side JWTs, because anyone can decode them."
+          "answer": "オンラインツールでは実際の認証情報ではなくテスト用トークンを使用してください。"
         }
       ],
       "relatedTools": [
@@ -11839,15 +11839,14 @@
         "intro": {
           "title": "JWTデコーダーとは？",
           "paragraphs": [
-            "JWTデコーダーは、Decode and inspect JSON Web Tokens (JWT) with signature verificationの無料オンラインツールです。",
-            "すべての処理はブラウザで実行され、データがサーバーに送信されることはありません。"
+            "JWT を貼り付け、ヘッダー、ペイロード、有効期限を確認します。デコードは署名検証や認可とは異なります。"
           ]
         },
         "sections": [
           {
             "title": "使用方法",
             "paragraphs": [
-              "Paste the JWT into the input field. The tool decodes it automatically and displays the header and payload in JSON format. It also shows whether the token has expired."
+              "JWT を貼り付け、ヘッダー、ペイロード、有効期限を確認します。デコードは署名検証や認可とは異なります。"
             ]
           },
           {
@@ -12222,7 +12221,7 @@
         },
         {
           "question": "複数のウェーブレーヤーを生成できますか？",
-          "answer": "はい、複数のウェーブレーヤーの重ね合わせをサポートしています。"
+          "answer": "いいえ。一度に生成するのは1本のSVGパスです。複数の波は別々に出力し、SVGエディターで組み合わせてください。"
         }
       ],
       "relatedTools": [
@@ -35907,10 +35906,10 @@
     "image-dpi": {
       "metadata": {
         "title": "画像 DPI 変更 - オンラインで PNG の DPI を書き換え",
-        "description": "PNG 画像の DPI メタデータを変更（例：300 DPI）。印刷用・ピクセルは不変。無料・ブラウザ内で完結。"
+        "description": "ブラウザで PNG の印刷 DPI（例：300 DPI）を設定します。PNG に再エンコードし、長辺が3000ピクセルを超える画像は縮小します。"
       },
       "title": "画像 DPI 変更",
-      "description": "PNG 画像の DPI メタデータを変更（例：300 DPI）し、印刷ソフトが正しいサイズで出力できるようにします——ピクセルはそのまま。",
+      "description": "ブラウザで PNG の印刷 DPI（例：300 DPI）を設定します。PNG に再エンコードし、長辺が3000ピクセルを超える画像は縮小します。",
       "category": "画像",
       "keywords": [
         "画像 dpi 変更",
@@ -35923,11 +35922,11 @@
       "faqs": [
         {
           "question": "DPI とは何ですか？このツールは何を変えますか？",
-          "answer": "DPI（1インチあたりのドット数）は印刷用メタデータで、ソフトウェアに印刷サイズを伝えます。本ツールはそのメタデータのみを書き換えます。"
+          "answer": "DPI は印刷サイズを示すメタデータです。画像を描画して PNG に変換し、pHYs に DPI を記録します。"
         },
         {
           "question": "画像のリサイズや再圧縮はされますか？",
-          "answer": "いいえ——ピクセルデータはそのままコピーされ、DPI 値を保持する pHYs メタデータチャンクだけが書き換わります。"
+          "answer": "長辺が3000ピクセルを超える場合は縮小します。出力は PNG に再エンコードされ、元のメタデータの保持は保証されません。"
         }
       ],
       "relatedTools": [

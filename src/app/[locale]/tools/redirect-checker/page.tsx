@@ -57,6 +57,7 @@ export default function RedirectCheckerPage() {
           redirect: finalUrl !== target,
           reached: true,
         });
+        setLoading(false);
         return;
       } catch {
         // try the next proxy

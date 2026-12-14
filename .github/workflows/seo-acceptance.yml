@@ -1,0 +1,215 @@
+name: SEO release acceptance
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      ADDRESS_REAL_ENABLED: "false"
+      ADDRESS_API_BASE_URL: ""
+      ADDRESS_API_TOKEN: ""
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Static SEO consistency
+        run: npm run check:seo
+      - name: Install locked dependencies
+        id: install
+        run: npm ci --no-audit --no-fund
+      - name: Address contract regression (mock)
+        run: npm run test:address
+      - name: Build production application
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/toolkitlife-build.log"
+          if grep -Fq "MISSING_MESSAGE:" "$RUNNER_TEMP/toolkitlife-build.log"; then
+            echo "::error::Production build emitted missing translation messages"
+            exit 1
+          fi
+      - name: TypeScript validation
+        run: npx --no-install tsc --noEmit
+      - name: Install isolated Chromium test runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/toolkitlife-browser"
+          "$RUNNER_TEMP/toolkitlife-browser/bin/python" -m pip install --disable-pip-version-check playwright==1.56.0
+          "$RUNNER_TEMP/toolkitlife-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Local production HTML and SEO acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/toolkitlife-next.log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            status=$?
+            trap - EXIT
+            kill "$server_pid" 2>/dev/null || true
+            if [ "$status" -ne 0 ]; then
+              tail -n 100 "$RUNNER_TEMP/toolkitlife-next.log" || true
+            fi
+            exit "$status"
+          }
+          trap cleanup EXIT
+          ready=0
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:3000/en/tools > /dev/null; then
+              ready=1
+              break
+            fi
+            kill -0 "$server_pid"
+            sleep 2
+          done
+          test "$ready" -eq 1
+          npm run check:seo:live -- http://127.0.0.1:3000
+          "$RUNNER_TEMP/toolkitlife-browser/bin/python" - <<'PY'
+          import csv
+          import json
+          import re
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright, expect
+
+          base = "http://127.0.0.1:3000"
+          en = json.loads(Path("messages/en.json").read_text(encoding="utf-8"))
+          published = ["en", "zh", "ja", "ko", "ru", "es"]
+          errors = []
+
+          def visit(page, path):
+              response = page.goto(base + path, wait_until="load", timeout=45000)
+              assert response and response.status == 200, (path, response.status if response else None)
+              expect(page.locator("h1")).to_be_visible()
+
+          def navigate(page, link, path):
+              link.click()
+              page.wait_for_url(base + path, wait_until="load")
+              expect(page.locator("h1")).to_be_visible()
+
+          def fit(page, label):
+              dimensions = page.evaluate("() => [document.documentElement.scrollWidth, window.innerWidth]")
+              assert dimensions[0] <= dimensions[1] + 2, (label, dimensions)
+
+          def new_context(browser, viewport):
+              context = browser.new_context(viewport=viewport, accept_downloads=True, locale="en-US")
+              # Test only our application, not third-party analytics, trackers or services.
+              def local_only(route):
+                  u = urlsplit(route.request.url)
+                  if u.scheme in ("http", "https") and u.netloc != "127.0.0.1:3000":
+                      route.abort()
+                  else:
+                      route.continue_()
+              context.route("**/*", local_only)
+              return context
+
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True)
+              desktop = new_context(browser, {"width": 1440, "height": 900})
+              page = desktop.new_page()
+              page.on("pageerror", lambda error: errors.append(str(error)))
+              visit(page, "/en")
+              fit(page, "desktop home")
+              show = page.get_by_role("button", name=re.compile(re.escape(en["home"]["showMore"]))).first
+              expect(show).to_be_visible()
+              before = page.locator('a[href^="/en/tools/"]').count()
+              show.click()
+              page.wait_for_function("(n) => document.querySelectorAll('a[href^=\"/en/tools/\"]').length > n", arg=before)
+              search = page.get_by_placeholder(en["home"]["searchPlaceholder"])
+              search.fill("word counter")
+              expect(page.locator('a[href="/en/tools/word-counter"]').first).to_be_visible()
+              search.fill("")
+              navigate(page, page.locator('section[aria-labelledby="directory-heading"] a[href="/en/tools"]'), "/en/tools")
+              assert len(set(page.locator('a[href^="/en/tools/"]').evaluate_all("(links) => links.map(x => x.getAttribute('href'))"))) == 393
+              fit(page, "desktop directory")
+              navigate(page, page.locator('a[href="/en/categories/image-tools"]').first, "/en/categories/image-tools")
+              assert len(set(page.locator('a[href^="/en/tools/"]').evaluate_all("(links) => links.map(x => x.getAttribute('href'))"))) == 100
+              fit(page, "desktop category")
+              print("PASS desktop homepage show-more, search, directory and category navigation", flush=True)
+
+              switcher = page.locator("nav select").first
+              assert switcher.locator("option").evaluate_all("(options) => options.map(x => x.value)") == published
+              for lang in ["zh", "ja", "ko", "ru", "es", "en"]:
+                  page.locator("nav select").first.select_option(lang)
+                  page.wait_for_url(base + "/" + lang + "/categories/image-tools", wait_until="load")
+                  expect(page.locator("h1")).to_be_visible()
+                  assert page.locator("nav select").first.input_value() == lang
+              print("PASS language switcher: all six published locales, same category route", flush=True)
+
+              visit(page, "/en/tools/word-counter")
+              page.locator("textarea").first.fill("one two three")
+              words = en["tools"]["word-counter"]["labels"]["words"]
+              expect(page.get_by_text(words, exact=True).first.locator("..").get_by_text("3", exact=True)).to_be_visible()
+              print("PASS word-counter: actual input updates count", flush=True)
+
+              visit(page, "/en/tools/json-formatter")
+              page.locator("textarea").first.fill('{"b":2,"a":1}')
+              buttons = en["tools"]["json-formatter"]["buttons"]
+              page.get_by_role("button", name=buttons["format"], exact=True).click()
+              expect(page.locator("pre").first).to_be_visible()
+              assert json.loads(page.locator("pre").first.inner_text()) == {"b":2,"a":1}
+              page.get_by_role("button", name=buttons["minify"], exact=True).click()
+              expect(page.locator("pre").first).to_have_text('{"b":2,"a":1}')
+              print("PASS JSON formatter: actual format and minify", flush=True)
+
+              visit(page, "/en/tools/address-generator")
+              available = page.request.get(base + "/api/address-generator/availability").json()
+              assert available["enabled"] is False and available["countries"] == []
+              labels = en["tools"]["address-generator"]["labels"]
+              expect(page.get_by_role("button", name=re.compile(re.escape(labels["modeReal"])))).to_have_count(0)
+              page.locator('select:has(option[value="20"])').select_option("2")
+              page.get_by_role("button", name=labels["generate"], exact=True).click()
+              csv_button = page.get_by_role("button", name="CSV", exact=True)
+              expect(csv_button).to_be_visible(timeout=30000)
+              with page.expect_download() as event:
+                  csv_button.click()
+              download = event.value
+              with open(download.path(), encoding="utf-8-sig", newline="") as f:
+                  rows = list(csv.reader(f))
+              assert len(rows) == 3, ("expected header and two simulated addresses", len(rows))
+              print("PASS simulated Address generation and downloaded CSV; real mode disabled", flush=True)
+
+              mobile = new_context(browser, {"width": 390, "height": 844})
+              phone = mobile.new_page()
+              phone.on("pageerror", lambda error: errors.append(str(error)))
+              visit(phone, "/en")
+              fit(phone, "mobile home")
+              menu = phone.get_by_role("button", name=en["nav"]["menu"], exact=True)
+              expect(menu).to_be_visible()
+              menu.click()
+              expect(menu).to_have_attribute("aria-expanded", "true")
+              navigate(phone, phone.locator('nav a[href="/en/tools"]:visible').first, "/en/tools")
+              fit(phone, "mobile directory")
+              navigate(phone, phone.locator('a[href="/en/categories/image-tools"]').first, "/en/categories/image-tools")
+              fit(phone, "mobile category")
+              visit(phone, "/en/tools/word-counter")
+              fit(phone, "mobile tool")
+              phone.locator("textarea").first.fill("mobile works")
+              expect(phone.get_by_text(words, exact=True).first.locator("..").get_by_text("2", exact=True)).to_be_visible()
+              print("PASS mobile navigation, layout overflow checks and tool interaction", flush=True)
+              mobile.close()
+              desktop.close()
+              browser.close()
+          assert not errors, ("uncaught browser page errors", errors)
+          print("All Chromium smoke checks passed", flush=True)
+          PY
