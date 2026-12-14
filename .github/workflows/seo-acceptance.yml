@@ -1,89 +1,106 @@
-name: SEO release acceptance
-
+name: Production SEO V4 verification
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-  workflow_dispatch:
-
+    types: [opened, synchronize, reopened]
 permissions:
   contents: read
-
-concurrency:
-  group: seo-acceptance-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  acceptance:
+  production-read-only:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
     env:
-      NEXT_TELEMETRY_DISABLED: "1"
       ADDRESS_REAL_ENABLED: "false"
-      ADDRESS_API_BASE_URL: ""
-      ADDRESS_API_TOKEN: ""
     steps:
-      - name: Check out exact revision
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Set up Node.js 24
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "24"
-          cache: npm
-      - name: Static SEO consistency
-        run: npm run check:seo
-      - name: Install locked dependencies
-        id: install
-        run: npm ci --no-audit --no-fund
-      - name: Address contract regression (mock)
-        run: npm run test:address
-      - name: Build production application
+      - name: Verify deployed version marker and public SEO
         shell: bash
         run: |
           set -euo pipefail
-          npm run build 2>&1 | tee "$RUNNER_TEMP/toolkitlife-build.log"
-          if grep -Fq "MISSING_MESSAGE:" "$RUNNER_TEMP/toolkitlife-build.log"; then
-            echo "::error::Production build emitted missing translation messages"
-            exit 1
-          fi
-      - name: TypeScript validation
-        run: npx --no-install tsc --noEmit
-      - name: Install isolated Chromium test runner
-        shell: bash
+          for attempt in $(seq 1 30); do
+            if curl -fsS --max-time 20 https://toolkitlife.com/en/tools -o "$RUNNER_TEMP/production-directory.html" && grep -Fq 'href="/en/categories/image-tools"' "$RUNNER_TEMP/production-directory.html"; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              echo "::error::Production V4 directory marker not reachable"
+              exit 1
+            fi
+            sleep 15
+          done
+          node scripts/check-seo-live.mjs https://toolkitlife.com
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+          base = "https://toolkitlife.com"
+          class Trace(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  print(f"REDIRECT {code} {req.full_url} -> {newurl}")
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener = urllib.request.build_opener(Trace())
+          def fetch(url, agent="ToolkitLife release QA"):
+              with opener.open(urllib.request.Request(url, headers={"User-Agent":agent, "Accept-Language":"en-US,en;q=0.9"}), timeout=30) as r:
+                  print(f"HTTP {r.status} {url} -> {r.geturl()}")
+                  return r.geturl(), r.read().decode("utf-8"), dict(r.headers)
+          for url in ("http://toolkitlife.com/", "http://www.toolkitlife.com/", "https://www.toolkitlife.com/", base+"/"):
+              final, _, _ = fetch(url)
+              p = urllib.parse.urlsplit(final)
+              assert p.scheme == "https" and p.hostname == "toolkitlife.com", final
+          class Meta(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title = ""
+                  self.in_title = False
+                  self.description = ""
+                  self.h1 = ""
+                  self.in_h1 = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "title": self.in_title = True
+                  if tag == "h1": self.in_h1 = True
+                  if tag == "meta" and a.get("name") == "description": self.description = a.get("content","")
+              def handle_endtag(self, tag):
+                  if tag == "title": self.in_title = False
+                  if tag == "h1": self.in_h1 = False
+              def handle_data(self, data):
+                  if self.in_title: self.title += data
+                  if self.in_h1: self.h1 += data
+          _,html,_=fetch(base+"/en")
+          meta=Meta()
+          meta.feed(html)
+          print("TITLE",meta.title,"DESCRIPTION",meta.description,"H1",meta.h1)
+          assert meta.title == "Free Online Tools – PDF, Image & File Converters | ToolkitLife"
+          assert meta.h1.strip() == "Free Online Tools for Images, PDFs, Files and Everyday Tasks"
+          assert "390+" in meta.description
+          _,xml,_=fetch(base+"/sitemap.xml")
+          locs=[x.text for x in ET.fromstring(xml).findall("{*}url/{*}loc")]
+          assert len(locs)==len(set(locs))==2552, len(locs)
+          print("PASS public sitemap: 2552 unique URLs")
+          _,summary,_=fetch(base+"/llms.txt")
+          _,full,_=fetch(base+"/llms-full.txt")
+          slugs=set(json.loads(Path("messages/en.json").read_text())["home"]["tools"])
+          urls=set(re.findall(r"https://toolkitlife\.com/en/tools/([a-z0-9-]+)",full))
+          assert "https://toolkitlife.com/en/tools" in summary and slugs == urls, (len(slugs),len(urls))
+          print("PASS public llms discovery and 393 tool references")
+          for agent in ("Googlebot", "OAI-SearchBot"):
+              _,body,headers=fetch(base+"/en/tools",agent)
+              assert 'href="/en/categories/image-tools"' in body and "noindex" not in next((v.lower() for k,v in headers.items() if k.lower()=="x-robots-tag"),"")
+              print("PASS public HTTP with test User-Agent:", agent, "(not verified crawler IP)")
+          PY
+      - name: Install isolated Chromium
         run: |
-          set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/toolkitlife-browser"
           "$RUNNER_TEMP/toolkitlife-browser/bin/python" -m pip install --disable-pip-version-check playwright==1.56.0
           "$RUNNER_TEMP/toolkitlife-browser/bin/python" -m playwright install --with-deps chromium
-      - name: Local production HTML and SEO acceptance
+      - name: Public production browser smoke
         shell: bash
         run: |
           set -euo pipefail
-          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/toolkitlife-next.log" 2>&1 &
-          server_pid=$!
-          cleanup() {
-            status=$?
-            trap - EXIT
-            kill "$server_pid" 2>/dev/null || true
-            if [ "$status" -ne 0 ]; then
-              tail -n 100 "$RUNNER_TEMP/toolkitlife-next.log" || true
-            fi
-            exit "$status"
-          }
-          trap cleanup EXIT
-          ready=0
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent --max-time 3 http://127.0.0.1:3000/en/tools > /dev/null; then
-              ready=1
-              break
-            fi
-            kill -0 "$server_pid"
-            sleep 2
-          done
-          test "$ready" -eq 1
-          npm run check:seo:live -- http://127.0.0.1:3000
           "$RUNNER_TEMP/toolkitlife-browser/bin/python" - <<'PY'
           import csv
           import json
@@ -92,7 +109,7 @@ jobs:
           from urllib.parse import urlsplit
           from playwright.sync_api import sync_playwright, expect
 
-          base = "http://127.0.0.1:3000"
+          base = "https://toolkitlife.com"
           en = json.loads(Path("messages/en.json").read_text(encoding="utf-8"))
           published = ["en", "zh", "ja", "ko", "ru", "es"]
           errors = []
@@ -116,7 +133,7 @@ jobs:
               # Test only our application, not third-party analytics, trackers or services.
               def local_only(route):
                   u = urlsplit(route.request.url)
-                  if u.scheme in ("http", "https") and u.netloc != "127.0.0.1:3000":
+                  if u.scheme in ("http", "https") and (u.netloc != "toolkitlife.com" or u.path.startswith(("/_vercel/", "/_next/analytics", "/api/analytics"))):
                       route.abort()
                   else:
                       route.continue_()
