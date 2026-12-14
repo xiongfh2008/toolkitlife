@@ -3352,7 +3352,8 @@
         "errorInvalid": "Please enter a valid domain name.",
         "errorNotFound": "No registration data found for this domain.",
         "errorGeneric": "Could not check this domain. Please try again.",
-        "noRegistration": "No registration date was found for this domain."
+        "noRegistration": "No registration date was found for this domain.",
+        "disclaimer": "Data comes from public RDAP records. Availability and field coverage vary by registry — a failed lookup means no published data, not a hidden age."
       },
       "faqs": [
         {
@@ -3552,7 +3553,8 @@
       "messages": {
         "empty": "Enter at least one page path.",
         "invalidUrl": "Please enter a valid website URL.",
-        "placeholder": "Your generated sitemap will appear here."
+        "placeholder": "Your generated sitemap will appear here.",
+        "disclaimer": "Every entry's lastmod defaults to the generation date, not each page's real update time — edit the values before uploading if accurate dates matter to you."
       },
       "faqs": [
         {
@@ -4034,7 +4036,8 @@
         "top50": "Top 50"
       },
       "messages": {
-        "empty": "Enter some content to analyze."
+        "empty": "Enter some content to analyze.",
+        "disclaimer": "Counts are computed locally in your browser. Density is a writing metric, not a search ranking factor — there is no optimal percentage to hit."
       },
       "csv": {
         "word": "Keyword",
@@ -4323,6 +4326,9 @@
             ]
           }
         ]
+      },
+      "messages": {
+        "disclaimer": "Suggestions are rule-based combinations, not keyword research. Validate volume and competition with a dedicated keyword tool before you build content."
       }
     },
     "keyword-position": {
@@ -25732,6 +25738,9 @@
           "title": "Key Differences from Other Platforms",
           "content": "Targeting: contextual only, based on the conversation. No keyword bidding, no demographic targeting, no behavioral data. Measurement: aggregate metrics only (total views, clicks). No individual-level attribution, no conversion tracking pixels, no retargeting. Privacy: advertisers never get access to conversation data, chat history, or personal information."
         }
+      },
+      "messages": {
+        "disclaimer": "All results are hypothetical estimates computed from your own inputs — not official OpenAI pricing, a quote, or a guarantee of campaign performance."
       }
     },
     "child-support-calculator": {
@@ -40249,6 +40258,22 @@
     "how-to-merge-pdf-files": {
       "title": "PDF-Dateien kostenlos online zusammenfügen — mehrere PDFs zu einem verbinden (Anleitung 2026)",
       "description": "So fügen Sie PDFs kostenlos online zusammen: mehrere PDF-Dateien zu einem Dokument verbinden, Seiten vor dem Zusammenfügen sortieren, Scans, Belege oder Kontoauszüge auf Windows, Mac, iPhone und Android zusammenführen. Ohne Wasserzeichen, ohne Anmeldung, ohne Größenlimits und ohne Upload — alles im Browser."
+    },
+    "how-to-combine-pdf-pages-into-one-image": {
+      "title": "How to Combine PDF Pages into One Long Image (Free, No Upload)",
+      "description": "Turn any PDF into a single vertical long image with a free browser tool. Covers when to pick PNG or JPEG, sharpness settings, and canvas-size limits — nothing is uploaded."
+    },
+    "how-to-convert-heic-to-jpg": {
+      "title": "How to Convert HEIC to JPG Without Uploading Your Photos",
+      "description": "Convert iPhone HEIC photos to JPG or PNG entirely in your browser with WebAssembly. Covers when to pick JPG vs PNG, batch alternatives, and what to do when a file fails."
+    },
+    "how-to-remove-ansi-codes-from-terminal-output": {
+      "title": "How to Remove ANSI Codes from Terminal Output (Clean Copy-Paste Text)",
+      "description": "Copied terminal text full of [31m and [0m garbage? Learn where ANSI escape sequences come from, why they break bug reports and AI prompts, and how to strip them to plain text in your browser."
+    },
+    "how-to-transfer-files-with-qr-codes": {
+      "title": "How to Transfer Files with QR Codes — No Internet, No Cloud",
+      "description": "Move files between two devices with an animated QR code stream: one screen sends, one camera receives, SHA-256 verifies. Covers speed, the 64 MB limit and troubleshooting."
     }
   },
   "promoBanner": {

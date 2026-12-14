@@ -40,7 +40,14 @@ jobs:
       - name: Address contract regression (mock)
         run: npm run test:address
       - name: Build production application
-        run: npm run build
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/toolkitlife-build.log"
+          if grep -Fq "MISSING_MESSAGE:" "$RUNNER_TEMP/toolkitlife-build.log"; then
+            echo "::error::Production build emitted missing translation messages"
+            exit 1
+          fi
       - name: TypeScript validation
         run: npx --no-install tsc --noEmit
       - name: Local production HTML and SEO acceptance

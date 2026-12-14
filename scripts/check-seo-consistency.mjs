@@ -286,6 +286,20 @@ console.log("\n[11] priority content and localized homepage FAQ");
   ok("priority tool FAQ and 9 homepage locale messages checked");
 }
 
+console.log("\n[12] preview locale message coverage");
+{
+  for (const loc of ["de", "fr", "pt"]) {
+    const messages = load(loc);
+    for (const slug of ["how-to-combine-pdf-pages-into-one-image","how-to-convert-heic-to-jpg","how-to-remove-ansi-codes-from-terminal-output","how-to-transfer-files-with-qr-codes"]) {
+      if (!messages.blogPosts?.[slug]?.title || !messages.blogPosts?.[slug]?.description) fail(loc + ": missing preview blog metadata " + slug);
+    }
+    for (const slug of ["chatgpt-ads-calculator","keyword-density","long-tail-keywords","xml-sitemap","domain-age"]) {
+      if (!messages.tools?.[slug]?.messages?.disclaimer) fail(loc + ": missing preview tool disclaimer " + slug);
+    }
+  }
+  ok("preview blog metadata and disclaimer messages present");
+}
+
 console.log("\n─────────────────────────────");
 if (failures) {
   console.error(`✗ ${failures} problem(s) found.`);
