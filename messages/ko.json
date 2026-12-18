@@ -40567,6 +40567,10 @@
     "how-to-remove-ansi-codes-from-terminal-output": {
       "title": "터미널 출력에서 ANSI 이스케이프 코드 제거하는 방법",
       "description": "복사한 터미널 텍스트에 [31m, [0m 찌꺼기가 섞여 있나요? ANSI 이스케이프 시퀀스의 출처, 버그 리포트와 AI 프롬프트를 망치는 이유, 브라우저에서 일반 텍스트로 정리하는 방법을 설명합니다."
+    },
+    "how-to-shorten-a-url-for-free": {
+      "title": "무료로 URL 단축하는 방법: 간단한 단계별 가이드",
+      "description": "몇 초 만에 긴 링크를 무료로 단축하는 방법을 알아보세요. 단축 링크의 작동 원리, 커스텀 별칭 만들기, 실제 활용 사례, 안전성, 단축 링크의 만료 여부까지 다룹니다."
     }
   },
   "promoBanner": {

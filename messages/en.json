@@ -40503,6 +40503,10 @@
     "how-to-remove-ansi-codes-from-terminal-output": {
       "title": "How to Remove ANSI Codes from Terminal Output (Clean Copy-Paste Text)",
       "description": "Copied terminal text full of [31m and [0m garbage? Learn where ANSI escape sequences come from, why they break bug reports and AI prompts, and how to strip them to plain text in your browser."
+    },
+    "how-to-shorten-a-url-for-free": {
+      "title": "How to Shorten a URL for Free: A Simple Step-by-Step Guide",
+      "description": "Learn how to shorten a URL for free in seconds — how link shorteners work, custom short links, real-world use cases, safety, and whether short links ever expire."
     }
   },
   "promoBanner": {

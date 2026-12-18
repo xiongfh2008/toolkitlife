@@ -257,6 +257,16 @@ export const blogPostsMeta: BlogPostMeta[] = [
       { title: "How to Convert JSON to TypeScript, Go, Java & More", href: "/blog/json-to-code" },
     ],
   },
+  {
+    slug: "how-to-shorten-a-url-for-free",
+    author: "ToolkitLife Team",
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    tags: ["URL Shortener", "Link Management", "Social Media", "Tutorial"],
+    relatedArticles: [
+      { title: "How to Transfer Files with QR Codes — No Internet, No Cloud", href: "/blog/how-to-transfer-files-with-qr-codes" },
+    ],
+  },
 ];
 
 export function getPostMeta(slug: string): BlogPostMeta {
