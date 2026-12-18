@@ -40328,6 +40328,10 @@
     "how-to-remove-ansi-codes-from-terminal-output": {
       "title": "Cómo eliminar los códigos ANSI de la salida del terminal (texto limpio)",
       "description": "¿El texto copiado del terminal viene lleno de basura tipo [31m y [0m? De dónde salen las secuencias de escape ANSI, por qué rompen reportes de bug y prompts de IA, y cómo convertirlas a texto plano en tu navegador."
+    },
+    "how-to-shorten-a-url-for-free": {
+      "title": "Cómo acortar una URL gratis: guía paso a paso sencilla",
+      "description": "Aprende a acortar una URL gratis en segundos: cómo funcionan los acortadores, cómo crear enlaces personalizados, casos de uso reales, seguridad y si los enlaces cortos caducan."
     }
   },
   "promoBanner": {
