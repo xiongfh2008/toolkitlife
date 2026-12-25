@@ -270,7 +270,7 @@ console.log("\n[10] tool directory coverage");
 console.log("\n[11] priority content and localized homepage FAQ");
 {
   const copySource = fs.readFileSync(path.join(root, "src/data/directory-copy.ts"), "utf8");
-  const copy = JSON.parse(copySource.match(/const COPY = (\{[\s\S]*\});\nexport function/)[1]);
+  const copy = JSON.parse(copySource.match(/const COPY = (\{[\s\S]*?\});\s*export function/)[1]);
   for (const loc of LOCALES) {
     const messages = load(loc);
     const expected = copy[loc] ?? copy.en;

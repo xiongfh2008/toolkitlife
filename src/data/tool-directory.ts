@@ -33,7 +33,8 @@ export const UNCURATED_CATEGORY: Record<string, CategoryKey> = {
   "json-to-kotlin": "developer",
   "json-to-csharp": "developer",
   "json-to-rust": "developer",
-  "ico-converter": "image"
+  "ico-converter": "image",
+  "3mf-to-stl": "utility"
 };
 
 export function categoryForTool(slug: string): CategoryKey | undefined {

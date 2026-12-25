@@ -725,6 +725,11 @@ Description: Convert every page of a Word document to PNG images and download th
 URL: https://toolkitlife.com/en/tools/password-strength
 Description: Test password strength with an instant score and tips
 
+### 3MF to STL Converter
+
+URL: https://toolkitlife.com/en/tools/3mf-to-stl
+Description: Convert 3MF files to STL locally in your browser, with 3D preview.
+
 ## Text Tools
 
 ### Lorem Ipsum Generator
@@ -2003,6 +2008,21 @@ Description: Convert keys between PEM and JWK formats for RSA and EC keys.
 
 ## Blog Guides
 
+### How to Combine PDF Pages into One Long Image (Free, No Upload)
+
+URL: https://toolkitlife.com/en/blog/how-to-combine-pdf-pages-into-one-image
+Description: Turn any PDF into a single vertical long image with a free browser tool. Covers when to pick PNG or JPEG, sharpness settings, and canvas-size limits — nothing is uploaded.
+
+### How to Convert HEIC to JPG Without Uploading Your Photos
+
+URL: https://toolkitlife.com/en/blog/how-to-convert-heic-to-jpg
+Description: Convert iPhone HEIC photos to JPG or PNG entirely in your browser with WebAssembly. Covers when to pick JPG vs PNG, batch alternatives, and what to do when a file fails.
+
+### How to Transfer Files with QR Codes — No Internet, No Cloud
+
+URL: https://toolkitlife.com/en/blog/how-to-transfer-files-with-qr-codes
+Description: Move files between two devices with an animated QR code stream: one screen sends, one camera receives, SHA-256 verifies. Covers speed, the 64 MB limit and troubleshooting.
+
 ### How to Compress Images Without Losing Quality (2026 Guide)
 
 URL: https://toolkitlife.com/en/blog/how-to-compress-images
@@ -2102,6 +2122,16 @@ Description: Turn any video into searchable text in under a minute. Platform-by-
 
 URL: https://toolkitlife.com/en/blog/how-to-merge-pdf-files
 Description: Learn how to merge PDF files online for free: combine multiple PDFs into one document, reorder pages before merging, merge scanned documents, receipts or statements on Windows, Mac, iPhone and Android. No watermark, no signup, no file size limit, and no upload — everything runs in your browser.
+
+### How to Remove ANSI Codes from Terminal Output (Clean Copy-Paste Text)
+
+URL: https://toolkitlife.com/en/blog/how-to-remove-ansi-codes-from-terminal-output
+Description: Copied terminal text full of [31m and [0m garbage? Learn where ANSI escape sequences come from, why they break bug reports and AI prompts, and how to strip them to plain text in your browser.
+
+### How to Shorten a URL for Free: A Simple Step-by-Step Guide
+
+URL: https://toolkitlife.com/en/blog/how-to-shorten-a-url-for-free
+Description: Learn how to shorten a URL for free in seconds — how link shorteners work, custom short links, real-world use cases, safety, and whether short links ever expire.
 
 ## Privacy
 
