@@ -1,17 +1,17 @@
 # ToolkitLife — Free Online Tools & Calculators
 
-> ToolkitLife is a collection of 393 free, browser-based tools and calculators. No signup required. Many tools process files locally; some tools use server APIs or third-party services. Localized in English, 简体中文, 日本語, 한국어, Русский and Español.
+> ToolkitLife is a collection of 394 free, browser-based tools and calculators. No signup required. Many tools process files locally; some tools use server APIs or third-party services. Localized in English, 简体中文, 日本語, 한국어, Русский and Español.
 
 ## What is ToolkitLife
 
 ToolkitLife is a free online toolbox. Many tools process files in the browser without an account. Some tools use server APIs or external services. The tool directory and category pages provide ordinary HTML links to the available tools; the site also uses analytics.
 
-The 393 tools are organized into 17 categories:
+The 394 tools are organized into 17 categories:
 
 - Marketing Tools (15)
 - Developer Tools (48)
 - Design Tools (37)
-- Utility Tools (43)
+- Utility Tools (44)
 - Text Tools (10)
 - Productivity Tools (4)
 - Finance Tools (67)
@@ -34,6 +34,9 @@ Browse the [complete HTML tool directory](https://toolkitlife.com/en/tools) or [
 
 ## Blog guides
 
+- [How to Combine PDF Pages into One Long Image (Free, No Upload)](https://toolkitlife.com/en/blog/how-to-combine-pdf-pages-into-one-image): Turn any PDF into a single vertical long image with a free browser tool. Covers when to pick PNG or JPEG, sharpness settings, and canvas-size limits — nothing is uploaded.
+- [How to Convert HEIC to JPG Without Uploading Your Photos](https://toolkitlife.com/en/blog/how-to-convert-heic-to-jpg): Convert iPhone HEIC photos to JPG or PNG entirely in your browser with WebAssembly. Covers when to pick JPG vs PNG, batch alternatives, and what to do when a file fails.
+- [How to Transfer Files with QR Codes — No Internet, No Cloud](https://toolkitlife.com/en/blog/how-to-transfer-files-with-qr-codes): Move files between two devices with an animated QR code stream: one screen sends, one camera receives, SHA-256 verifies. Covers speed, the 64 MB limit and troubleshooting.
 - [How to Compress Images Without Losing Quality (2026 Guide)](https://toolkitlife.com/en/blog/how-to-compress-images): Cut image file size by 70-90% with the right format and quality settings. Covers JPEG, PNG, WebP and AVIF, exact-size targets like 100 KB, and a free browser compressor.
 - [How to Make a Live Wallpaper on PC and Phone (Free, 2026 Guide)](https://toolkitlife.com/en/blog/how-to-make-a-live-wallpaper): Create seamless-looping animated wallpapers in your browser: 12 built-in 3D scenes, 4K MP4 export, palettes and seeds. Plus how to set a live wallpaper on Windows, Android and iPhone.
 - [How to Transfer Files Between Phone and Laptop Without USB (2026 Guide)](https://toolkitlife.com/en/blog/how-to-transfer-files): Five cable-free ways to move files between phone and laptop, compared. Includes a free browser P2P transfer with no size limits, end-to-end encryption and no signup.
@@ -54,6 +57,8 @@ Browse the [complete HTML tool directory](https://toolkitlife.com/en/tools) or [
 - [How to Convert JSON to TypeScript, Go, Java & More (Free, 2026 Guide)](https://toolkitlife.com/en/blog/json-to-code): Turn any JSON sample into TypeScript interfaces, Go structs, Java POJOs, Python dataclasses, Kotlin data classes, C# classes or Rust serde structs — free in your browser, nothing uploaded. Plus how the converters handle nested objects, mixed-shape arrays, and optional vs. nullable fields.
 - [How to Extract Video Transcripts from YouTube, Bilibili, Vimeo, Dailymotion & TED (Free, 2026 Guide)](https://toolkitlife.com/en/blog/how-to-extract-video-transcripts): Turn any video into searchable text in under a minute. Platform-by-platform guide to extracting transcripts from YouTube, Bilibili (SESSDATA required), Vimeo, Dailymotion and TED — with timestamps, SRT/VTT download, troubleshooting, and 7 practical ways to use transcripts.
 - [How to Merge PDF Files Online for Free — Combine Multiple PDFs Into One (2026 Guide)](https://toolkitlife.com/en/blog/how-to-merge-pdf-files): Learn how to merge PDF files online for free: combine multiple PDFs into one document, reorder pages before merging, merge scanned documents, receipts or statements on Windows, Mac, iPhone and Android. No watermark, no signup, no file size limit, and no upload — everything runs in your browser.
+- [How to Remove ANSI Codes from Terminal Output (Clean Copy-Paste Text)](https://toolkitlife.com/en/blog/how-to-remove-ansi-codes-from-terminal-output): Copied terminal text full of [31m and [0m garbage? Learn where ANSI escape sequences come from, why they break bug reports and AI prompts, and how to strip them to plain text in your browser.
+- [How to Shorten a URL for Free: A Simple Step-by-Step Guide](https://toolkitlife.com/en/blog/how-to-shorten-a-url-for-free): Learn how to shorten a URL for free in seconds — how link shorteners work, custom short links, real-world use cases, safety, and whether short links ever expire.
 
 ## Also on this site
 

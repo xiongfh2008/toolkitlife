@@ -2457,6 +2457,12 @@
         "description": "Convert images into multi-size ICO icons and extract ICO frames back to PNG images.",
         "category": "Design",
         "icon": "⊞"
+      },
+      "3mf-to-stl": {
+        "name": "3MF to STL Converter",
+        "description": "Convert 3MF files to STL locally in your browser, with 3D preview.",
+        "category": "Utility",
+        "icon": "🧊"
       }
     },
     "scenes": {
@@ -40150,6 +40156,202 @@
           "href": "/tools/image-resizer"
         }
       ]
+    },
+    "3mf-to-stl": {
+      "metadata": {
+        "title": "3MF to STL Converter Online – Free & Private | ToolkitLife",
+        "description": "Convert supported 3MF files to STL locally in your browser. Preview your 3D model, check dimensions and download an STL file. No signup or upload."
+      },
+      "title": "Free 3MF to STL Converter",
+      "description": "Convert supported 3MF files to STL entirely in your browser — with 3D preview, exact millimetre dimensions and binary or ASCII export. Nothing is uploaded.",
+      "category": "Utility",
+      "keywords": [
+        "3mf to stl",
+        "3mf to stl converter",
+        "convert 3mf to stl",
+        ".3mf to .stl",
+        "3mf file to stl",
+        "3mf to stl converter free",
+        "online 3mf to stl converter",
+        "3mf viewer online"
+      ],
+      "faqs": [
+        {
+          "question": "Is my 3MF file uploaded to a server?",
+          "answer": "No. Parsing, the 3D preview and the STL export all run locally in your browser using JavaScript and WebAssembly — your file, its file name and its metadata never leave your device. You can even disconnect from the internet after the page loads and keep converting."
+        },
+        {
+          "question": "Which 3MF files are supported?",
+          "answer": "Standard 3MF Core files with mesh geometry — what most CAD tools, slicers and model libraries export. Files that require vendor extensions (for example Bambu Studio or OrcaSlicer project data, multi-plate slicer exports that declare required extensions, or files with cross-file components) are rejected with a clear message instead of being partially converted."
+        },
+        {
+          "question": "Are colors, materials or print settings preserved?",
+          "answer": "No — and this is a limitation of STL itself, not of this tool. STL stores triangle geometry only. Colors, materials, textures, build plates and slicer settings from your 3MF are dropped, and the tool tells you so. Your original 3MF file is never modified."
+        },
+        {
+          "question": "Will the STL have the same size as my model?",
+          "answer": "Yes. The tool reads the unit declared in the 3MF (micron, millimeter, centimeter, inch, foot or meter) and converts coordinates to millimetres exactly once — no hidden scaling, centering or merging. A 1-inch object exports as 25.4 mm. Always verify the displayed dimensions before printing."
+        },
+        {
+          "question": "Should I choose Binary or ASCII STL?",
+          "answer": "Binary is the default and the right choice for printing: it is much smaller, faster to write and supported by every slicer. ASCII STL is human-readable and useful for debugging or inspecting coordinates, but files are roughly three times larger."
+        },
+        {
+          "question": "Can I trust the converted file for printing?",
+          "answer": "The converter is covered by an automated test suite that verifies triangle counts, exact binary STL lengths (84 + 50 × triangles) and world coordinates, including unit conversions and instanced objects. Still, STL conversion is a one-way simplification: review the model and re-check dimensions in your slicer before you print."
+        }
+      ],
+      "relatedTools": [
+        {
+          "name": "Document Converter",
+          "href": "/tools/document-converter"
+        },
+        {
+          "name": "ZIP Viewer",
+          "href": "/tools/zip-viewer"
+        },
+        {
+          "name": "Image File Size Checker",
+          "href": "/tools/image-file-size"
+        }
+      ],
+      "guide": {
+        "howTo": {
+          "title": "How to convert 3MF to STL",
+          "items": [
+            "Drag your .3mf file into the tool or click \"Choose 3MF File\".",
+            "Prefer to explore first? Click \"Try the Sample Model\" to load a built-in 20 mm cube.",
+            "Check the unit, dimensions and triangle count, and inspect the model in the 3D preview.",
+            "Choose Binary or ASCII STL and click \"Download STL\" — everything runs on your device."
+          ]
+        },
+        "intro": {
+          "title": "Convert 3MF to STL in your browser",
+          "paragraphs": [
+            "3MF is the modern 3D printing format — compact, unit-aware and able to carry colors, materials and print settings. STL is the older, simpler format that nearly every slicer and 3D printing service still expects. This tool bridges the gap: load a supported 3MF file, inspect it in a 3D preview, and export a clean STL without installing anything or uploading your file anywhere.",
+            "Everything runs locally in your browser. The parsing, the preview and the export happen on your device, so proprietary or unreleased models never leave your machine."
+          ]
+        },
+        "sections": [
+          {
+            "title": "What changes when you convert 3MF to STL",
+            "paragraphs": [
+              "A conversion from 3MF to STL keeps the geometry and drops everything else. Concretely:"
+            ],
+            "items": [
+              "Kept: triangle mesh geometry, world positions, orientation, part instances and true scale in millimetres.",
+              "Dropped: colors, materials, textures, base materials, build-plate layout, slicer settings and 3MF metadata — STL has no way to store them.",
+              "Never touched: your original .3mf file stays exactly as it is on your disk; the tool only reads it."
+            ]
+          },
+          {
+            "title": "Units and scale: why sizes stay true",
+            "paragraphs": [
+              "3MF files declare their unit explicitly (micron, millimeter, centimeter, inch, foot or meter). This tool converts every coordinate to millimetres exactly once — no double conversion, no hidden scaling, no automatic centering. A 20 mm cube stays 20 mm; a 1-inch cube becomes exactly 25.4 mm.",
+              "The dimensions shown after conversion come from the exported geometry itself, recomputed independently of the 3D preview. If a file declares no unit, 3MF defaults to millimetres."
+            ]
+          },
+          {
+            "title": "Multiple objects, plates and colors",
+            "paragraphs": [
+              "Standard 3MF builds can contain several items, each placed with its own transform (translation, rotation, mirror). The tool instances every build item, composes nested component transforms correctly, and exports all of them into one STL in their original relative positions — nothing is merged, re-arranged or silently dropped.",
+              "Multi-plate exports from slicers such as Bambu Studio or OrcaSlicer often rely on vendor extensions. When a file declares required extensions this tool does not support, it refuses the conversion with a clear error instead of exporting a partial model — a half-exported print file is worse than an honest failure."
+            ]
+          },
+          {
+            "title": "Supported and unsupported 3MF files",
+            "paragraphs": [
+              "Supported: standard 3MF Core packages with mesh geometry — CAD exports, model library downloads, single- and multi-object builds, with or without base materials."
+            ],
+            "items": [
+              "Not supported: files that declare required vendor extensions, cross-file component references (the 3MF production extension), encrypted or damaged archives, and multi-model packages.",
+              "Accepted but simplified: files that carry optional color/material groups still convert — the geometry is used, the color data is dropped (STL cannot store it).",
+              "Rejected for safety: archives with path traversal entries, external relationships, XML DTDs, or unrealistic decompression sizes (ZIP-bomb protection)."
+            ]
+          },
+          {
+            "title": "Common errors and how to fix them",
+            "paragraphs": [
+              "Every rejection shows a specific reason instead of a generic failure:"
+            ],
+            "items": [
+              "\"Not a valid 3MF file\" — the file is not a ZIP container at all. Check that you picked a .3mf and not a differently formatted file.",
+              "\"Damaged, truncated or encrypted\" — the download was incomplete or the archive is encrypted. Re-export or re-download the file.",
+              "\"Requires extensions this tool doesn't support\" — a vendor slicer project file. Export a plain 3MF (not a project file) from your slicer instead.",
+              "\"No convertible geometry\" — the 3MF describes an empty build. Export with the object included in the build plate.",
+              "\"Too large\" — try a lighter mesh; browsers have memory limits that native slicers do not."
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "dropHint": "Drop a .3mf file here, or choose a file to convert",
+        "privacyNote": "Runs 100% in your browser — your file never leaves your device.",
+        "dropAria": "Drop a 3MF file or click to choose one",
+        "processing": "Processing…",
+        "unit": "Model unit",
+        "dimensions": "Size (X × Y × Z)",
+        "triangles": "Triangles",
+        "vertices": "Vertices",
+        "buildItems": "Build items",
+        "meshObjects": "Mesh objects",
+        "metaTitle": "Title",
+        "metaDesigner": "Designer",
+        "metaDescription": "Description",
+        "metaLicense": "License",
+        "preview": "3D preview",
+        "previewUnavailable": "3D preview is unavailable in this browser (WebGL failed), but the conversion itself succeeded — you can still download the STL.",
+        "stlNotice": "Heads-up: STL does not store colors, materials, textures, print settings or metadata from your 3MF — only triangle geometry in millimetres. Your original file is never modified. Always double-check the result in your slicer before printing."
+      },
+      "buttons": {
+        "choose": "Choose 3MF File",
+        "loadSample": "Try the Sample Model",
+        "cancel": "Cancel",
+        "retry": "Try another file",
+        "wireframe": "Wireframe",
+        "solid": "Solid",
+        "fitView": "Fit view",
+        "resetView": "Reset view",
+        "formatBinary": "Binary STL (recommended)",
+        "formatAscii": "ASCII STL",
+        "download": "Download STL",
+        "clear": "Clear"
+      },
+      "progress": {
+        "zip": "Reading archive…",
+        "model": "Parsing 3MF model…",
+        "build": "Building geometry…"
+      },
+      "errors": {
+        "generic": "The file could not be converted.",
+        "unknown_error": "Something went wrong while converting this file. Please try again.",
+        "sample_unavailable": "The sample model could not be loaded. Check your connection and try again.",
+        "empty_file": "The file is empty.",
+        "not_zip": "This is not a valid 3MF file (3MF is a ZIP container, and this doesn't look like one).",
+        "truncated_zip": "This file is damaged, truncated or encrypted — the archive could not be read completely.",
+        "zip_limit": "The file is too large or too complex for this tool.",
+        "path_traversal": "The archive contains unsafe file paths and was rejected.",
+        "missing_rels": "This 3MF is missing its OPC relationship file (_rels/.rels) — not a complete 3MF package.",
+        "no_model_part": "No 3D model part is referenced inside this 3MF package.",
+        "multiple_model_parts": "This package references more than one 3D model — multi-model packages aren't supported.",
+        "external_relationship": "This file references an external model resource. For safety, external references are not followed.",
+        "content_types": "The package's [Content_Types].xml is missing or doesn't declare the model part.",
+        "xml_invalid": "The 3MF model XML is malformed and could not be parsed.",
+        "xml_doctype": "The model XML contains a DOCTYPE/DTD, which is not allowed for security reasons.",
+        "xml_entity": "The model XML uses unsupported XML entities.",
+        "xml_limit": "The model is too large to parse in the browser (vertex/triangle/size limit reached).",
+        "required_extensions": "This 3MF requires extensions this tool doesn't support (e.g. vendor slicer data). It was rejected instead of partially converted.",
+        "unknown_namespace": "This file uses non-core 3MF namespaces that this tool doesn't support.",
+        "unsupported_unit": "The file declares a unit this tool doesn't recognize.",
+        "bad_reference": "The model references a missing object or an out-of-range vertex index — the file is incomplete or damaged.",
+        "component_path": "Cross-file components (production extension) aren't supported.",
+        "component_cycle": "The model contains a component loop (an object references itself indirectly).",
+        "depth_limit": "Component nesting is too deep to process safely.",
+        "limit_exceeded": "The model exceeds this tool's limits (vertices, triangles or build items).",
+        "non_finite_value": "The model contains non-finite coordinates (NaN/infinity) and can't be exported.",
+        "no_geometry": "This file contains no convertible geometry.",
+        "timeout": "Processing took too long and was stopped. Try a smaller file."
+      }
     }
   },
   "blogLayout": {

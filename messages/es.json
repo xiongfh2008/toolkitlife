@@ -2458,6 +2458,12 @@
         "description": "Convierte imágenes en iconos ICO de varios tamaños y extrae los fotogramas de un ICO a PNG.",
         "category": "Design",
         "icon": "⊞"
+      },
+      "3mf-to-stl": {
+        "name": "Conversor de 3MF a STL",
+        "description": "Convierte archivos 3MF a STL localmente en tu navegador, con vista previa 3D.",
+        "category": "Utilidades",
+        "icon": "🧊"
       }
     },
     "scenes": {
@@ -40204,6 +40210,202 @@
           "href": "/tools/image-resizer"
         }
       ]
+    },
+    "3mf-to-stl": {
+      "metadata": {
+        "title": "Conversor de 3MF a STL online – gratis y privado | ToolkitLife",
+        "description": "Convierte archivos 3MF a STL en tu navegador: con vista previa 3D, dimensiones exactas en milímetros y exportación binaria o ASCII. Sin registro ni subidas."
+      },
+      "title": "Conversor gratuito de 3MF a STL",
+      "description": "Convierte archivos 3MF compatibles a STL completamente en tu navegador: con vista previa 3D, dimensiones exactas en milímetros y exportación binaria o ASCII. No se sube nada.",
+      "category": "Utilidades",
+      "keywords": [
+        "3mf a stl",
+        "conversor 3mf a stl",
+        "convertir 3mf a stl",
+        "de 3mf a stl",
+        "archivo 3mf a stl",
+        "conversor 3mf a stl gratis",
+        "conversor 3mf a stl online",
+        "visor 3mf online"
+      ],
+      "faqs": [
+        {
+          "question": "¿Mi archivo 3MF se sube a un servidor?",
+          "answer": "No. El análisis, la vista previa 3D y la exportación STL se ejecutan localmente en tu navegador con JavaScript y WebAssembly: el archivo, su nombre y sus metadatos nunca salen de tu dispositivo. Incluso puedes desconectarte de internet después de cargar la página y seguir convirtiendo."
+        },
+        {
+          "question": "¿Qué archivos 3MF son compatibles?",
+          "answer": "Archivos 3MF Core estándar con geometría de malla: lo que exportan la mayoría de herramientas CAD, slicers y bibliotecas de modelos. Los archivos que requieren extensiones de fabricante (por ejemplo, datos de proyecto de Bambu Studio u OrcaSlicer, exportaciones multiplataja del slicer que declaran extensiones obligatorias o archivos con componentes entre archivos) se rechazan con un mensaje claro en lugar de convertirse parcialmente."
+        },
+        {
+          "question": "¿Se conservan los colores, materiales o ajustes de impresión?",
+          "answer": "No, y es una limitación del propio STL, no de esta herramienta. STL solo almacena geometría de triángulos. Los colores, materiales, texturas, la plataforma de impresión y los ajustes del slicer de tu 3MF se descartan, y la herramienta te lo indica. Tu archivo 3MF original nunca se modifica."
+        },
+        {
+          "question": "¿El STL tendrá el mismo tamaño que mi modelo?",
+          "answer": "Sí. La herramienta lee la unidad declarada en el 3MF (micra, milímetro, centímetro, pulgada, pie o metro) y convierte las coordenadas a milímetros exactamente una vez: sin escalado oculto, centrado ni fusión. Un objeto de 1 pulgada se exporta como 25,4 mm. Verifica siempre las dimensiones mostradas antes de imprimir."
+        },
+        {
+          "question": "¿Debo elegir STL binario o ASCII?",
+          "answer": "El binario es la opción predeterminada y la correcta para imprimir: es mucho más pequeño, se escribe más rápido y lo admiten todos los slicers. El ASCII STL es legible y útil para depurar o inspeccionar coordenadas, pero los archivos son aproximadamente el triple de grandes."
+        },
+        {
+          "question": "¿Puedo confiar en el archivo convertido para imprimir?",
+          "answer": "El conversor está cubierto por una suite de pruebas automatizadas que verifica el número de triángulos, las longitudes exactas del STL binario (84 + 50 × triángulos) y las coordenadas del mundo, incluidas las conversiones de unidades y los objetos instanciados. Aun así, la conversión a STL es una simplificación de un solo sentido: revisa el modelo y vuelve a comprobar las dimensiones en tu slicer antes de imprimir."
+        }
+      ],
+      "relatedTools": [
+        {
+          "name": "Convertidor de documentos",
+          "href": "/tools/document-converter"
+        },
+        {
+          "name": "Visor de ZIP",
+          "href": "/tools/zip-viewer"
+        },
+        {
+          "name": "Tamaño de archivo de imagen",
+          "href": "/tools/image-file-size"
+        }
+      ],
+      "guide": {
+        "howTo": {
+          "title": "Cómo convertir 3MF a STL",
+          "items": [
+            "Arrastra tu archivo .3mf a la herramienta o pulsa «Elegir archivo 3MF».",
+            "¿Prefieres explorar primero? Pulsa «Probar el modelo de ejemplo» para cargar un cubo integrado de 20 mm.",
+            "Comprueba la unidad, las dimensiones y el número de triángulos, e inspecciona el modelo en la vista previa 3D.",
+            "Elige STL binario o ASCII y pulsa «Descargar STL»: todo se ejecuta en tu dispositivo."
+          ]
+        },
+        "intro": {
+          "title": "Convierte 3MF a STL en tu navegador",
+          "paragraphs": [
+            "3MF es el formato moderno de impresión 3D: compacto, con unidades y capaz de llevar colores, materiales y ajustes de impresión. STL es el formato más antiguo y simple que casi todos los slicers y servicios de impresión 3D siguen esperando. Esta herramienta cierra la brecha: carga un archivo 3MF compatible, inspecciónalo en una vista previa 3D y exporta un STL limpio sin instalar nada ni subir tu archivo a ningún sitio.",
+            "Todo se ejecuta localmente en tu navegador. El análisis, la vista previa y la exportación ocurren en tu dispositivo, así que los modelos propietarios o no publicados nunca salen de tu equipo."
+          ]
+        },
+        "sections": [
+          {
+            "title": "Qué cambia al convertir 3MF a STL",
+            "paragraphs": [
+              "Una conversión de 3MF a STL conserva la geometría y descarta todo lo demás. En concreto:"
+            ],
+            "items": [
+              "Se conserva: la geometría de malla de triángulos, las posiciones en el mundo, la orientación, las instancias de piezas y la escala real en milímetros.",
+              "Se descarta: colores, materiales, texturas, materiales base, la disposición en la plataforma, los ajustes del slicer y los metadatos del 3MF: STL no tiene forma de almacenarlos.",
+              "Nunca se toca: tu archivo .3mf original queda exactamente igual en tu disco; la herramienta solo lo lee."
+            ]
+          },
+          {
+            "title": "Unidades y escala: por qué los tamaños se mantienen fieles",
+            "paragraphs": [
+              "Los archivos 3MF declaran su unidad de forma explícita (micra, milímetro, centímetro, pulgada, pie o metro). Esta herramienta convierte cada coordenada a milímetros exactamente una vez: sin doble conversión, sin escalado oculto y sin centrado automático. Un cubo de 20 mm sigue siendo 20 mm; un cubo de 1 pulgada pasa a ser exactamente 25,4 mm.",
+              "Las dimensiones que se muestran tras la conversión provienen de la propia geometría exportada y se recalculan de forma independiente de la vista previa 3D. Si un archivo no declara unidad, 3MF usa milímetros por defecto."
+            ]
+          },
+          {
+            "title": "Varios objetos, platas y colores",
+            "paragraphs": [
+              "Las construcciones 3MF estándar pueden contener varios elementos de construcción, cada uno colocado con su propia transformación (traslación, rotación, espejo). La herramienta instancia cada elemento, compone correctamente las transformaciones anidadas de componentes y exporta todos en un solo STL en sus posiciones relativas originales: nada se fusiona, reordena ni descarta silenciosamente.",
+              "Las exportaciones multiplataja de slicers como Bambu Studio u OrcaSlicer suelen depender de extensiones de fabricante. Cuando un archivo declara extensiones obligatorias que esta herramienta no admite, rechaza la conversión con un error claro en lugar de exportar un modelo parcial: un archivo de impresión a medio exportar es peor que un fallo honesto."
+            ]
+          },
+          {
+            "title": "Archivos 3MF compatibles y no compatibles",
+            "paragraphs": [
+              "Compatibles: paquetes 3MF Core estándar con geometría de malla: exportaciones de CAD, descargas de bibliotecas de modelos, construcciones de uno o varios objetos, con o sin materiales base."
+            ],
+            "items": [
+              "No compatibles: archivos que declaran extensiones obligatorias de fabricante, referencias a componentes entre archivos (la extensión de producción de 3MF), archivos cifrados o dañados y paquetes con varios modelos.",
+              "Aceptados pero simplificados: los archivos con grupos opcionales de color/material también se convierten: se usa la geometría y los datos de color se descartan (STL no puede almacenarlos).",
+              "Rechazados por seguridad: archivos con entradas de path traversal, relaciones externas, DTD XML o tamaños de descompresión irreales (protección contra bombas ZIP)."
+            ]
+          },
+          {
+            "title": "Errores comunes y cómo solucionarlos",
+            "paragraphs": [
+              "Cada rechazo muestra una razón específica en lugar de un fallo genérico:"
+            ],
+            "items": [
+              "«No es un archivo 3MF válido»: el archivo no es un contenedor ZIP. Comprueba que hayas elegido un .3mf y no un archivo con otro formato.",
+              "«Dañado, truncado o cifrado»: la descarga quedó incompleta o el archivo está cifrado. Vuelve a exportar o descargar el archivo.",
+              "«Requiere extensiones que esta herramienta no admite»: es un archivo de proyecto de un slicer de fabricante. Exporta desde tu slicer un 3MF normal (no un archivo de proyecto).",
+              "«No hay geometría convertible»: el 3MF describe una construcción vacía. Exporta con el objeto incluido en la placa de impresión.",
+              "«Demasiado grande»: prueba con una malla más ligera; los navegadores tienen límites de memoria que los slicers nativos no."
+            ]
+          }
+        ]
+      },
+      "labels": {
+        "dropHint": "Suelta aquí un archivo .3mf o elige un archivo para convertir",
+        "privacyNote": "Se ejecuta al 100 % en tu navegador: tu archivo nunca sale de tu dispositivo.",
+        "dropAria": "Suelta un archivo 3MF o pulsa para elegir uno",
+        "processing": "Procesando…",
+        "unit": "Unidad del modelo",
+        "dimensions": "Tamaño (X × Y × Z)",
+        "triangles": "Triángulos",
+        "vertices": "Vértices",
+        "buildItems": "Elementos de construcción",
+        "meshObjects": "Objetos de malla",
+        "metaTitle": "Título",
+        "metaDesigner": "Diseñador",
+        "metaDescription": "Descripción",
+        "metaLicense": "Licencia",
+        "preview": "Vista previa 3D",
+        "previewUnavailable": "La vista previa 3D no está disponible en este navegador (falló WebGL), pero la conversión en sí se ha realizado correctamente: aún puedes descargar el STL.",
+        "stlNotice": "Aviso: STL no almacena los colores, materiales, texturas, ajustes de impresión ni metadatos de tu 3MF: solo geometría de triángulos en milímetros. Tu archivo original nunca se modifica. Comprueba siempre el resultado en tu slicer antes de imprimir."
+      },
+      "buttons": {
+        "choose": "Elegir archivo 3MF",
+        "loadSample": "Probar el modelo de ejemplo",
+        "cancel": "Cancelar",
+        "retry": "Probar otro archivo",
+        "wireframe": "Wireframe",
+        "solid": "Sólido",
+        "fitView": "Ajustar vista",
+        "resetView": "Restablecer vista",
+        "formatBinary": "STL binario (recomendado)",
+        "formatAscii": "ASCII STL",
+        "download": "Descargar STL",
+        "clear": "Limpiar"
+      },
+      "progress": {
+        "zip": "Leyendo el archivo…",
+        "model": "Analizando el modelo 3MF…",
+        "build": "Construyendo la geometría…"
+      },
+      "errors": {
+        "generic": "No se pudo convertir el archivo.",
+        "unknown_error": "Algo salió mal al convertir este archivo. Inténtalo de nuevo.",
+        "sample_unavailable": "No se pudo cargar el modelo de ejemplo. Comprueba tu conexión e inténtalo de nuevo.",
+        "empty_file": "El archivo está vacío.",
+        "not_zip": "No es un archivo 3MF válido (3MF es un contenedor ZIP y este no lo parece).",
+        "truncated_zip": "Este archivo está dañado, truncado o cifrado: no se pudo leer el archivo comprimido por completo.",
+        "zip_limit": "El archivo es demasiado grande o complejo para esta herramienta.",
+        "path_traversal": "El archivo comprimido contiene rutas de archivo inseguras y fue rechazado.",
+        "missing_rels": "A este 3MF le falta el archivo de relaciones OPC (_rels/.rels): no es un paquete 3MF completo.",
+        "no_model_part": "Dentro de este paquete 3MF no se hace referencia a ninguna pieza de modelo 3D.",
+        "multiple_model_parts": "Este paquete hace referencia a más de un modelo 3D: los paquetes con varios modelos no son compatibles.",
+        "external_relationship": "Este archivo hace referencia a un recurso de modelo externo. Por seguridad, las referencias externas no se siguen.",
+        "content_types": "El [Content_Types].xml del paquete falta o no declara la pieza del modelo.",
+        "xml_invalid": "El XML del modelo 3MF está mal formado y no se pudo analizar.",
+        "xml_doctype": "El XML del modelo contiene un DOCTYPE/DTD, lo que no se permite por seguridad.",
+        "xml_entity": "El XML del modelo utiliza entidades XML no admitidas.",
+        "xml_limit": "El modelo es demasiado grande para analizarlo en el navegador (se alcanzó el límite de vértices/triángulos/tamaño).",
+        "required_extensions": "Este 3MF requiere extensiones que esta herramienta no admite (p. ej., datos de slicer del fabricante). Se rechazó en lugar de convertirse parcialmente.",
+        "unknown_namespace": "Este archivo utiliza espacios de nombres 3MF no básicos que esta herramienta no admite.",
+        "unsupported_unit": "El archivo declara una unidad que esta herramienta no reconoce.",
+        "bad_reference": "El modelo hace referencia a un objeto inexistente o a un índice de vértice fuera de rango: el archivo está incompleto o dañado.",
+        "component_path": "Los componentes entre archivos (extensión de producción) no son compatibles.",
+        "component_cycle": "El modelo contiene un bucle de componentes (un objeto se referencia a sí mismo indirectamente).",
+        "depth_limit": "El anidamiento de componentes es demasiado profundo para procesarse con seguridad.",
+        "limit_exceeded": "El modelo supera los límites de esta herramienta (vértices, triángulos o elementos de construcción).",
+        "non_finite_value": "El modelo contiene coordenadas no finitas (NaN/infinito) y no puede exportarse.",
+        "no_geometry": "Este archivo no contiene geometría convertible.",
+        "timeout": "El procesamiento tardó demasiado y se detuvo. Prueba con un archivo más pequeño."
+      }
     }
   },
   "blogLayout": {
