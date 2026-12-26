@@ -40616,6 +40616,7 @@
     "selectedFiles": "{count} 个归档，共 {size}",
     "removeFile": "移除",
     "includePaths": "在报告中包含原始路径（默认：最小化隐私信息）",
+    "pathsWarning": "已包含原始文件名和内部路径。导出的报告可能包含个人信息——分享前请先检查。",
     "scanning": "正在扫描归档 {done}/{total}…",
     "scopeNote": "本报告只覆盖你选中的 ZIP 文件。它不代表你的整个 Google Photos 图库的情况，归档内的媒体内容也未经过验证。",
     "noDeletionAdvice": "请勿仅凭本报告删除 Google Photos 中的任何内容。",

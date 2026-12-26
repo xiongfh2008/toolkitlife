@@ -181,6 +181,27 @@ export function buildBatch(
 /* --------------------------- GitHub Actions --------------------------- */
 
 /**
+ * Native GitHub-hosted runner for an AOT target, or null when no standard
+ * runner matches (musl libc targets).
+ *
+ * Verified against:
+ *   https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+ *   - Linux x64:      ubuntu-latest (x64)
+ *   - Linux arm64:    ubuntu-24.04-arm (no "latest" alias for arm64)
+ *   - Windows x64:    windows-latest (x64)
+ *   - Windows arm64:  windows-11-arm (public preview, arm64)
+ *   - macOS arm64:    macos-latest (arm64)
+ *   - macOS Intel:    macos-15-intel (macos-13 was retired)
+ * Intel and ARM runners are never mixed: each target maps to a runner with
+ * the same OS and architecture, because AOT builds only for its host.
+ */
+export function aotRunnerFor(t: BunTarget): string | null {
+  if (t.os === "windows") return t.arch === "x64" ? "windows-latest" : "windows-11-arm";
+  if (t.os === "macos") return t.arch === "arm64" ? "macos-latest" : "macos-15-intel";
+  return t.libc === "glibc" ? (t.arch === "x64" ? "ubuntu-latest" : "ubuntu-24.04-arm") : null;
+}
+
+/**
  * CI template: build + upload artifacts only. workflow_dispatch trigger,
  * minimal permissions, no secrets, no release steps.
  * Standalone cross-compiles from one ubuntu runner; AOT needs a matrix
@@ -194,11 +215,6 @@ export function buildGitHubActions(
     // AOT builds for the runner platform only, so every target needs a
     // matching native runner. Targets without a standard runner are skipped
     // with a comment instead of emitting a wrong command.
-    const runnerFor = (t: BunTarget): string | null => {
-      if (t.os === "windows") return t.arch === "x64" ? "windows-latest" : null;
-      if (t.os === "macos") return t.arch === "arm64" ? "macos-latest" : "macos-13";
-      return t.libc === "glibc" ? (t.arch === "x64" ? "ubuntu-latest" : "ubuntu-24.04-arm") : null;
-    };
     const lines: string[] = [
       "# AOT build-only workflow. bun compile builds for the platform it runs on,",
       "# so each target runs on a matching runner. No secrets, no publishing,",
@@ -216,7 +232,7 @@ export function buildGitHubActions(
     const skipped: BunTarget[] = [];
     let jobIndex = 0;
     for (const t of targets) {
-      const runner = runnerFor(t);
+      const runner = aotRunnerFor(t);
       if (!runner) {
         skipped.push(t);
         continue;
@@ -241,7 +257,8 @@ export function buildGitHubActions(
       jobIndex++;
     }
     for (const t of skipped) {
-      lines.push(`# Skipped ${t.id}: no standard GitHub runner matches this platform.`);
+      const reason = t.libc === "musl" ? "GitHub-hosted runners are glibc-only, so AOT cannot target musl here" : "no standard GitHub-hosted runner matches this platform";
+      lines.push(`# Skipped ${t.id}: ${reason}.`);
       lines.push("# Build it on a self-hosted runner or use standalone mode with --target.");
     }
     return lines.join("\n") + "\n";

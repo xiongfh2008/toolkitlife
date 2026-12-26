@@ -40761,6 +40761,7 @@
     "selectedFiles": "{count} archive(s), {size} in total",
     "removeFile": "Remove",
     "includePaths": "Include original paths in the report (default: minimized privacy)",
+    "pathsWarning": "Original file names and internal paths are included. Exported reports may contain personal information — review before sharing.",
     "scanning": "Scanning archive {done}/{total}…",
     "scopeNote": "This report covers only the ZIP files you selected. It is not a statement about your complete Google Photos library, and media content inside the archives was not verified.",
     "noDeletionAdvice": "Do not delete anything in Google Photos based on this report alone.",

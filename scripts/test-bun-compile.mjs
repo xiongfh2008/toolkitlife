@@ -4,8 +4,11 @@
  * Run: node scripts/test-bun-compile.mjs
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   BUN_TARGETS,
+  aotRunnerFor,
   buildBatch,
   buildCommandForTarget,
   buildGitHubActions,
@@ -210,16 +213,101 @@ test("AOT YAML uses a matching native runner per target", () => {
   assert.ok(yaml.includes("runs-on: ubuntu-latest"));
   assert.ok(yaml.includes("runs-on: windows-latest"));
   assert.ok(yaml.includes("runs-on: macos-latest"));
-  assert.ok(yaml.includes("runs-on: macos-13"));
+  assert.ok(yaml.includes("runs-on: macos-15-intel"));
+  assert.ok(!yaml.includes("macos-13"), "retired macos-13 runner must not be emitted");
   assert.ok(!yaml.includes("--no-aot"));
   assert.ok(yaml.includes("bun compile ./index.ts --outfile myapp"));
+});
+
+test("AOT runner mapping matches official GitHub-hosted runners for every target", () => {
+  const expected = {
+    "bun-linux-x64": "ubuntu-latest",
+    "bun-linux-arm64": "ubuntu-24.04-arm",
+    "bun-linux-x64-musl": null,
+    "bun-linux-arm64-musl": null,
+    "bun-windows-x64": "windows-latest",
+    "bun-windows-arm64": "windows-11-arm",
+    "bun-darwin-x64": "macos-15-intel",
+    "bun-darwin-arm64": "macos-latest",
+  };
+  for (const t of BUN_TARGETS) {
+    assert.equal(aotRunnerFor(t), expected[t.id], t.id);
+  }
+  assert.equal(Object.keys(expected).length, BUN_TARGETS.length, "every target covered");
+});
+
+test("AOT YAML never mixes Intel and ARM runners", () => {
+  const yaml = buildGitHubActions(BUN_TARGETS, { ...defaultOpts, mode: "aot" });
+  assert.ok(!/macos-1[234]\b/.test(yaml), "retired macOS runners absent");
+  // Split the jobs block into per-job chunks and check each job's single runner.
+  const runnerByJob = {};
+  for (const chunk of yaml.split(/^  (?=build-)/m)) {
+    const id = /^(build-[a-z0-9-]+):/.exec(chunk)?.[1];
+    if (!id) continue;
+    const runners = [...chunk.matchAll(/runs-on: (\S+)/g)].map((m) => m[1]);
+    assert.equal(runners.length, 1, `${id} has exactly one runner`);
+    runnerByJob[id] = runners[0];
+  }
+  assert.deepEqual(runnerByJob, {
+    "build-bun-linux-x64": "ubuntu-latest",
+    "build-bun-linux-arm64": "ubuntu-24.04-arm",
+    "build-bun-windows-x64": "windows-latest",
+    "build-bun-windows-arm64": "windows-11-arm",
+    "build-bun-darwin-x64": "macos-15-intel",
+    "build-bun-darwin-arm64": "macos-latest",
+  });
+  assert.ok(!yaml.includes("build-bun-linux-x64-musl:"));
+  assert.ok(!yaml.includes("build-bun-linux-arm64-musl:"));
+  assert.ok(yaml.includes("Skipped bun-linux-x64-musl"));
+  assert.ok(yaml.includes("Skipped bun-linux-arm64-musl"));
+  // Every AOT job still runs the same-platform bun compile command.
+  const runLines = [...yaml.matchAll(/^      - run: (bun compile .*)$/gm)].map((m) => m[1]);
+  assert.equal(runLines.length, 6, "six runnable AOT jobs");
+  for (const line of runLines) {
+    assert.ok(!line.includes("--target"), line);
+  }
 });
 
 test("AOT YAML skips targets without a standard runner and explains why", () => {
   const yaml = buildGitHubActions([byId("bun-linux-x64-musl")], { ...defaultOpts, mode: "aot" });
   assert.ok(!yaml.includes("runs-on:"), "no runner emitted");
   assert.ok(yaml.includes("Skipped bun-linux-x64-musl"));
+  assert.ok(yaml.includes("GitHub-hosted runners are glibc-only"));
   assert.ok(yaml.includes("self-hosted runner or use standalone mode"));
+});
+
+test("standalone YAML cross-compiles every target from one ubuntu runner", () => {
+  const yaml = buildGitHubActions(BUN_TARGETS, defaultOpts);
+  assert.equal((yaml.match(/runs-on:/g) || []).length, 1);
+  assert.ok(yaml.includes("runs-on: ubuntu-latest"));
+  assert.ok(!yaml.includes("bun compile "), "standalone never uses AOT command");
+  assert.ok(!yaml.includes("macos-15-intel"));
+  for (const t of BUN_TARGETS) {
+    const out = outfileForTarget(t, defaultOpts.outfile);
+    const expected = `bun build --compile --target=${t.id} ./index.ts --outfile ${out}`;
+    assert.ok(yaml.includes(expected), `${t.id}: ${expected}`);
+  }
+  const artifactNames = [...yaml.matchAll(/^          name: (\S+)$/gm)].map((m) => m[1]);
+  assert.equal(artifactNames.length, BUN_TARGETS.length);
+  assert.equal(new Set(artifactNames).size, artifactNames.length, "artifact names unique");
+});
+
+test("YAML output is deterministic and preview/download share one value", () => {
+  for (const mode of ["standalone", "aot"]) {
+    const opts = { ...defaultOpts, mode };
+    const a = buildGitHubActions(BUN_TARGETS, opts);
+    const b = buildGitHubActions(BUN_TARGETS, opts);
+    assert.equal(a, b, `${mode} YAML deterministic`);
+    assert.ok(a.endsWith("\n"), "trailing newline");
+    assert.ok(!a.includes("\r"), "no CRLF");
+  }
+  const pagePath = fileURLToPath(new URL("../src/app/[locale]/tools/bun-compile-generator/page.tsx", import.meta.url));
+  const src = readFileSync(pagePath, "utf8");
+  // Single memo produces the YAML; the preview and the download both consume it.
+  assert.equal((src.match(/buildGitHubActions\(/g) || []).length, 1, "buildGitHubActions called once in page");
+  assert.equal((src.match(/<code>\{ciYaml\}<\/code>/g) || []).length, 1, "preview renders ciYaml");
+  assert.equal((src.match(/downloadText\("bun-build\.yml", ciYaml\)/g) || []).length, 1, "download writes the same ciYaml");
+  assert.ok(!/downloadText\("bun-build\.yml",\s*buildGitHubActions/.test(src), "download must not rebuild YAML");
 });
 
 test("YAML jobs use valid identifiers derived from target ids", () => {
