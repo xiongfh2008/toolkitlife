@@ -70,7 +70,7 @@
     },
     "why": {
       "title": "ToolkitLife の特長",
-      "intro": "ToolkitLife は PDF 変換、画像編集から住宅ローン・BMI・税金の計算まで、17 カテゴリ・393 個の無料オンラインツールを収録しています。すべてブラウザで直接動作し、インストールも登録も不要です。",
+      "intro": "ToolkitLife は PDF 変換、画像編集から住宅ローン・BMI・税金の計算まで、17 カテゴリ・396 個の無料オンラインツールを収録しています。すべてブラウザで直接動作し、インストールも登録も不要です。",
       "privacy": "ファイルのプライバシーも安心：<mdn>WebAssembly</mdn> により、画像・動画・ドキュメントの処理はすべてブラウザ内で完結し、データは端末の外に出ません。",
       "i18n": "サイトは日本語・英語・中国語・韓国語・ロシア語の 5 言語に対応し、各ツールページには使い方ガイドと FAQ を掲載しています。"
     },
@@ -2463,7 +2463,19 @@
         "description": "ブラウザー内で 3MF ファイルをローカルに STL へ変換。3D プレビュー付き。",
         "category": "便利ツール",
         "icon": "🧊"
-      }
+      },
+      "google-takeout-checker": {
+  "name": "Google Takeout ZIP & Metadata Checker",
+  "description": "写真移行の前に、Takeout ZIP の欠落パート・JSON サイドカー・競合をローカルでチェック。",
+  "category": "便利ツール",
+  "icon": "📦"
+},
+      "bun-compile-generator": {
+  "name": "Bun Compile Command Generator",
+  "description": "Windows、macOS、Linux 向けの bun build --compile コマンドを生成。クロスコンパイルと AOT の注記付き。",
+  "category": "開発者",
+  "icon": "🐹"
+}
     },
     "scenes": {
       "all": "すべて",
@@ -40649,7 +40661,244 @@
         "no_geometry": "このファイルには変換可能なジオメトリが含まれていません。",
         "timeout": "処理に時間がかかりすぎたため中止しました。より小さいファイルでお試しください。"
       }
-    }
+    },
+    "bun-compile-generator": {
+  "metadata": {
+    "title": "Bun Compile Command Generator – JS・TS 実行ファイルをビルド | ToolkitLife",
+    "description": "Windows、macOS、Linux 向けの Bun ビルドコマンドを生成。ターゲットアーキテクチャを選択し、再現可能なコマンドをローカルでエクスポートできます。"
+  },
+  "title": "Bun Compile Command Generator",
+  "description": "公式にサポートされた任意のターゲット向けに、正確な bun build --compile または bun compile コマンドを組み立ててコピー、.sh/.ps1 スクリプトとしてダウンロード、ビルド専用の GitHub Actions ワークフローとしてエクスポートできます。コマンドはすべてブラウザ内でローカルに生成されます。このツールがコードを実行したり、何かをアップロードしたりすることはありません。",
+  "category": "開発者",
+  "keywords": ["bun compile", "bun build コンパイル", "bun クロスコンパイル", "bun AOT コンパイラ", "bun compile コマンドジェネレーター", "bun コンパイル windows exe", "bun クロスプラットフォーム コンパイル", "bun compile github actions", "JavaScript を exe に変換", "TypeScript を実行ファイルに変換"],
+  "guide": {
+    "howTo": {
+      "title": "Bun compile コマンドの生成方法",
+      "items": [
+        "エントリファイルのパス（例：./index.ts）と出力する実行ファイル名を入力します。",
+        "ビルドモードを選択します。クロスプラットフォームビルドには「スタンドアロン実行ファイル」、Bun 1.5+ の実験的なマシンコードコンパイルには「AOT」を選択します。",
+        "ターゲットを 1 つ以上選択します。Windows、macOS、Linux のいずれかで、x64 または arm64 を指定できます。",
+        "コマンドをコピーするか、.sh/.ps1 スクリプトをダウンロードするか、GitHub Actions の YAML をエクスポートして、自分のマシンや CI ランナーで実行します。"
+      ]
+    },
+    "intro": {
+      "title": "再現性のある Bun ビルドコマンドを生成",
+      "paragraphs": [
+        "Bun のバンドラは、TypeScript または JavaScript のエントリファイルを、コードと Bun ランタイムのコピーを 1 つにまとめたスタンドアロン実行ファイルに変換できます。--target フラグを使うと別の OS やアーキテクチャ向けにクロスコンパイルできるため、bun build --compile --target=... の 1 コマンドで Windows、macOS、Linux をカバーできます。",
+        "Bun 1.5 からは、実験的な bun compile コマンドがさらに一歩進み、プログラムを事前に（AOT で）マシンコードへコンパイルします。ただし対象はビルドを実行したプラットフォームのみです。このジェネレーターは 2 つのモードを厳密に区別し、AOT ターゲットが対応する CI ランナーを必要とする場合には警告を表示します。クロスプラットフォームの AOT が存在するかのような誤解は生みません。"
+      ]
+    },
+    "sections": [
+      {
+        "title": "スタンドアロン実行ファイルと実験的 AOT の違い",
+        "paragraphs": [
+          "bun build --compile（スタンドアロン）はソースコードと Bun ランタイムを 1 つの実行ファイルにバンドルします。上のマトリックスにあるすべてのターゲットへの公式なクロスコンパイルをサポートし、--minify、--sourcemap、--bytecode を受け付け、Bun がインストールされていないマシンでも実行できます。",
+          "bun compile（AOT、Bun 1.5+、実験的）はプログラムの型チェックを行い、到達可能な関数をビルド時にマシンコードへコンパイルします。ビルドは実行したプラットフォーム向けにのみ行われます。あるプラットフォームでビルドして別のプラットフォームへデプロイするには、そのプラットフォーム上でビルドを実行する（例：対応する CI ランナー）か、bun build --compile --target=... にフォールバックする必要があります。型エラーがあると AOT ビルドは中断され、古いバージョンの Bun はこのコマンド自体を認識しません。"
+        ]
+      },
+      {
+        "title": "Windows の出力ファイル名",
+        "paragraphs": [
+          "Windows ターゲットでは、出力名に .exe 拡張子がない場合、Bun が自動的に付加します。このジェネレーターは最終的な出力名を明示的に表示するため、シェルスクリプトがあいまいになることはありません。"
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "bun build --compile は何をしますか？", "a": "エントリファイル、すべてのインポート、npm パッケージを、Bun ランタイムのコピーとともに 1 つのスタンドアロン実行ファイルへバンドルします。結果のファイルは、Bun や Node.js がインストールされていないターゲットプラットフォーム上でも直接実行できます。"},
+    {"q": "Bun は実行ファイルをクロスコンパイルできますか？", "a": "はい。スタンドアロンモードでは可能です。Windows や macOS 上で bun build --compile --target=bun-linux-x64 を実行すると、動作する Linux バイナリが生成されます。これはすべての公式ターゲットで同じです。x64 と arm64 の Windows、macOS、Linux に加え、Linux の musl バリアントにも対応しています。"},
+    {"q": "bun compile（AOT）とは何ですか？いつ使うべきですか？", "a": "bun compile は Bun 1.5 で導入された実験的な AOT（事前コンパイル）コンパイラです。プログラムの型チェックを行い、到達可能なコードをマシンコードへコンパイルすることで起動を高速化します。実行したプラットフォーム向けにのみビルドされるため、ビルドとデプロイが同じプラットフォームの場合や、対応する CI ランナー上で実行する場合に使用します。実験的な機能であり、Bun 1.5 未満では利用できません。"},
+    {"q": "Bun で Windows の .exe をビルドするには？", "a": "任意の OS 上で bun build --compile --target=bun-windows-x64 ./index.ts --outfile myapp を実行します。出力名に .exe がない場合、Bun が自動的に追加します。このジェネレーターは myapp.exe を明示的に表示します。"},
+    {"q": "このツールは自分の JavaScript をコンパイルまたは実行しますか？", "a": "いいえ。ページは公式の Bun ドキュメントに基づいてコマンド文字列を組み立て、入力されたパスを検証するだけです。アップロードも実行も行われず、ここで実行ファイルが生成されることもありません。"},
+    {"q": "このツールがエクスポートする GitHub Actions ワークフローは？", "a": "ビルド専用の手動トリガー（workflow_dispatch）ワークフローで、権限は contents: read のみです。スタンドアロンモードでは 1 台の ubuntu-latest ランナー上ですべてのターゲットをクロスコンパイルし、AOT モードでは各ターゲットに対応するネイティブランナーで実行します。アーティファクトのアップロードのみを行い、リリースの公開やシークレットの使用は一切ありません。"}
+  ],
+  "relatedTools": [
+    {"name": "JSONからTypeScript変換", "href": "/tools/json-to-typescript"},
+    {"name": "JWT 生成ツール", "href": "/tools/jwt-generator"},
+    {"name": "HTMLビューア", "href": "/tools/html-viewer"}
+  ],
+  "labels": {
+    "entry": "エントリファイル",
+    "outfile": "出力名",
+    "mode": "ビルドモード",
+    "mode_standalone": "スタンドアロン実行ファイル",
+    "mode_standalone_hint": "bun build --compile に --target を付ければ、サポートされているすべてのプラットフォームへクロスコンパイルできます。",
+    "mode_aot": "AOT（Bun 1.5+ 実験的）",
+    "mode_aot_hint": "bun compile は実行したプラットフォーム向けのマシンコードのみをビルドします。",
+    "targets": "ターゲットプラットフォーム",
+    "os_windows": "Windows",
+    "os_macos": "macOS",
+    "os_linux": "Linux",
+    "shell": "シェル",
+    "shell_sh": "sh / bash",
+    "shell_ps1": "PowerShell",
+    "shell_text": "プレーンテキスト",
+    "advanced": "高度なオプション",
+    "bytecode_aot_note": "--bytecode はスタンドアロン（JIT）実行ファイルにのみ適用されます。AOT は代わりにマシンコードへコンパイルします。",
+    "aot_note": "bun compile（AOT）は実験的な機能で、実行したプラットフォーム向けにのみビルドします。別のターゲット向けには、対応するマシンや CI ランナー上でこのコマンドを実行するか、スタンドアロンモードに切り替えてクロスコンパイルしてください。",
+    "host_detected": "このブラウザの環境は {os} {arch} のようです。モードやターゲットを変更しない限り、AOT ビルドはそのプラットフォームを対象とします。",
+    "host_unknown": "ビルドプラットフォームを検出できませんでした。各コマンドの下にある注記をご確認ください。",
+    "cross_platform_warning": "bun compile は別のプラットフォームから {os} {arch} 向けのビルドを生成できません。対応するランナー上で実行する（CI テンプレートを参照）か、スタンドアロンモードを使用してください。",
+    "ci_title": "GitHub Actions テンプレート",
+    "ci_hint": "ビルド専用ワークフロー：手動トリガー、最小限の権限、アーティファクトのアップロード、シークレットなし、公開なし。",
+    "example_title": "検証済みの例（Bun 1.3.5、Windows x64）",
+    "example_command": "bun build --compile --target=bun-windows-x64 ./hello.ts --outfile myapp\n# [174ms] bundle 1 modules\n# [359ms] compile myapp.exe\n./myapp.exe",
+    "example_output": "Hello from ToolkitLife verify",
+    "limits": "このジェネレーターはコマンド文字列を組み立てるだけです。コードのコンパイル、入力の実行、プロジェクトファイルの受け付けは行いません。入力パスはローカルで検証され（引用符、シェルのメタ文字、制御文字は拒否されます）、ブラウザの外へ送信されることはありません。GitHub Actions テンプレートはビルドとアーティファクトのアップロードのみを行います。自分のリポジトリで実行する前に内容を確認してください。"
+  },
+  "buttons": {
+    "copy": "コマンドをコピー",
+    "copied": "コピーしました！",
+    "download_sh": ".sh をダウンロード",
+    "download_ps1": ".ps1 をダウンロード",
+    "download_txt": ".txt をダウンロード",
+    "ci_show": "YAML を表示",
+    "ci_hide": "YAML を隠す",
+    "ci_download": "YAML をダウンロード"
+  },
+  "errors": {
+    "entry_empty": "エントリファイルのパスを入力してください。例：./index.ts",
+    "entry_forbidden": "エントリパスに、引用符、$、;、&、|、リダイレクト、制御文字など、シェルにとって危険な文字が含まれています。削除してください。",
+    "entry_leading_dash": "エントリパスをダッシュで始めることはできません。",
+    "outfile_empty": "出力名を入力してください。例：myapp",
+    "outfile_forbidden": "出力名に、シェルにとって危険な文字が含まれています。英字、数字、ドット、ダッシュ、アンダースコアのみを使用してください。",
+    "outfile_slash": "出力名は、パス区切り文字を含まないファイル名である必要があります。",
+    "outfile_leading_dash": "出力名をダッシュで始めることはできません。",
+    "no_targets": "ターゲットプラットフォームを 1 つ以上選択してください。"
+  }
+},
+    "google-takeout-checker": {
+  "metadata": {
+    "title": "Google Takeout ZIP & Metadata Checker – 写真移行前のチェック | ToolkitLife",
+    "description": "Google Photos の Takeout ZIP ファイルについて、欠落パート・JSON サイドカー不足・ファイル競合の可能性をチェック。アップロードも写真の変更もしないローカル実行です。"
+  },
+  "title": "Google Takeout ZIP & Metadata Checker",
+  "description": "同一エクスポート バッチの Takeout ZIP ファイルを選択すると、すべてブラウザ内でスキャンします：アーカイブの採番、JSON サイドカーのカバー状況、疑わしい重複、アルバムのコピー、パスの競合 — CSV または JSON でエクスポートできる、根拠の分かるレポートを作成します。アップロードは一切なく、写真が展開されることもありません。",
+  "category": "便利ツール",
+  "keywords": ["google takeout メタデータチェック", "google takeout zip チェッカー", "google photos から immich への移行", "google takeout 写真のメタデータ", "google photos 移行チェッカー", "google takeout json ファイルの欠落", "google takeout 重複写真", "google photos から nas への移行"],
+  "guide": {
+    "howTo": {
+      "title": "Google Takeout の ZIP ファイルをチェックする方法",
+      "items": [
+        "同一 Takeout エクスポート バッチの ZIP ファイルをすべてダウンロードし、ここにまとめて選択（またはドラッグ）してください。複数パッケージを同時に読み込むことで、パッケージ間の照合が機能します。",
+        "「スキャン」をクリックします。ツールが読み取るのは各 ZIP のセントラルディレクトリと小さな JSON サイドカーだけです。メディアファイルが展開されたり送信されたりすることはありません。",
+        "サマリーカードを確認します：メディアとサイドカーの数、JSON のないメディア、孤立 JSON、あいまいな一致、疑わしい重複、アルバムのコピー、パスの競合。",
+        "項目を絞り込んで確認し、レポートを CSV または JSON でエクスポートします。Immich、NAS、ローカルライブラリへの移行前のチェックリストとして使ってください。何かを削除する理由としては使わないでください。"
+      ]
+    },
+    "intro": {
+      "title": "移行前に Takeout アーカイブをチェック",
+      "paragraphs": [
+        "Google Photos の Takeout エクスポートは複数の独立した ZIP パッケージとして届き、追加のメタデータ（タイトル、photoTakenTime、アルバム所属）は多くの場合、メディアの隣にある小さな JSON サイドカーに入っています。Immich、NAS、またはローカルライブラリへの移行前に、どの写真にサイドカーが欠けているか、どの JSON が孤立しているか、どこでファイル名が衝突するかを把握しておくと安心です。",
+        "このチェッカーが読み取るのは ZIP のセントラルディレクトリと JSON サイドカーエントリのみです（サイズ上限は厳しく制限）。サイドカーとメディアはまずパスで照合し、JSON のタイトルを検証します。\" (1)\" のようなインデックス接尾辞や編集済みの派生ファイルは、黙ってペアにするのではなく、要確認の候補として一覧に表示します。Google 自身のドキュメントにも、元のメタデータはメディアファイル自体に残っている場合があると記載されています。このレポートは選択したアーカイブについてのみ説明するものです。"
+      ]
+    },
+    "sections": [
+      {
+        "title": "レポートで分かること・分からないこと",
+        "paragraphs": [
+          "分かること：どのアーカイブをスキャンしたか、番号の欠落はどこか（選択した範囲内のみ — 最終パッケージの欠落は推測できません）、各アーカイブに含まれるメディアとサイドカーのエントリ数、完全一致と正規化一致、候補リスト付きのあいまいな一致、同名・同サイズ・同 CRC の繰り返し（疑わしい重複）、アルバムのコピー、サイズまたは CRC が異なる同パス競合。",
+          "分からないこと：2 枚の写真が本当に同一かどうか（V1 はメディアの内容を読まないため、確認済み重複は常に 0 で、ハッシュ検証も行いません）、画像そのものが無傷かどうか、Google Photos ライブラリ全体が揃っているかどうか — チェック対象は選択した ZIP のみで、選択しなかったアーカイブ内のファイルは範囲外です。"
+        ]
+      },
+      {
+        "title": "レポート内の日付",
+        "paragraphs": [
+          "サイドカーに photoTakenTime がある場合、レポートはそれを撮影日時として表示し、creationTime は別のフィールドとして個別に表示します。どちらも UTC（ISO 8601）で表示されます。ファイルの更新時刻が撮影日時の代わりに使われることはありません。"
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "このツールは写真や JSON ファイルをアップロードしますか？", "a": "いいえ。スキャンはブラウザ内（Web Worker）で実行されます。ツールが読み取るのは、選択した各アーカイブの ZIP セントラルディレクトリと小さな JSON サイドカーエントリだけです。メディアのバイト列が展開されることはなく、端末の外に出るデータもありません。"},
+    {"q": "なぜ Takeout のエクスポートには JSON ファイルが多いのですか？", "a": "Google は追加のメタデータ（タイトル、photoTakenTime、アルバム所属）を、メディアの隣の小さな .json ファイルとして書き出します（新しいエクスポートでは .supplemental-metadata.json）。Immich のインポーターなどの移行ツールはこれらを使って元の撮影日時を復元するため、サイドカーが 1 つ欠けるだけで日時が失われることがあります。"},
+    {"q": "ここでいう「疑わしい重複」とは何ですか？", "a": "選択したアーカイブの中で、ファイル名・サイズ・CRC32 がすべて同じメディアエントリが 2 つ以上あることを指します。V1 はメディアの内容を読まないため、同じ署名でもピクセルが同一である保証はありません。だからこそ、レポートは「確認済み重複」と断言することはありません。"},
+    {"q": "photoTakenTime と creationTime の違いは何ですか？", "a": "photoTakenTime は写真が撮影された瞬間、creationTime はエントリが Google の記録に作成された時刻です。両者は異なることがあります。このレポートではそれぞれ独立した UTC 値として表示し、一方を他方で置き換えることはありません。"},
+    {"q": "レポートである一致が「あいまい」と表示されました — 何をすればよいですか？", "a": "あいまいな項目には、候補となるサイドカーまたはメディアが一覧表示されます（例：\" (1)\" のようなインデックス接尾辞や編集済みの派生ファイルが重なる場合）。アーカイブを開き、JSON のタイトルフィールドとメディア名を見比べて、ご自身で判断してください。ツールはあえて推測しません。"},
+    {"q": "このツールでメタデータを修正できますか？", "a": "できません。V1 はチェックとレポートのみを行います。ファイルの変更、EXIF データの書き込み、写真のプレビュー、Immich への取り込みは一切行いません。Takeout アーカイブは元のまま保存しておいてください。"}
+  ],
+  "relatedTools": [
+    {"name": "ZIPビューア", "href": "/tools/zip-viewer"},
+    {"name": "EXIFビューアー", "href": "/tools/exif-viewer"},
+    {"name": "画像ファイルサイズ調整", "href": "/tools/image-file-size"}
+  ],
+  "labels": {
+    "dropAria": "Takeout ZIP ファイルを選択またはドロップ",
+    "dropHint": "同一 Takeout エクスポート バッチの ZIP ファイルをすべて選択してください",
+    "privacyNote": "ブラウザ内でローカル実行。アップロードも変更もなし — メディアが展開されることはありません。",
+    "selectedFiles": "{count} 個のアーカイブ、合計 {size}",
+    "removeFile": "削除",
+    "includePaths": "レポートに元のパスを含める（デフォルト：プライバシーを最小化）",
+    "scanning": "アーカイブをスキャン中 {done}/{total}…",
+    "scopeNote": "このレポートは選択した ZIP ファイルのみを対象としています。Google Photos ライブラリ全体に関する記述ではなく、アーカイブ内のメディア内容は検証されていません。",
+    "noDeletionAdvice": "このレポートだけを根拠に、Google Photos のコンテンツを削除しないでください。",
+    "partialWarning": "スキャンが完了していません — 以下は部分的な結果であり、問題なしの保証ではありません。",
+    "missingArchives": "選択したパッケージ間でアーカイブ番号が欠落しています：{list}。これらのパッケージ内のファイルはチェックされていません。（最終パッケージの欠落は推測できません。）",
+    "filterAria": "カテゴリで項目を絞り込む",
+    "filterAll": "すべてのカテゴリ",
+    "candidates": "候補",
+    "photoTakenTime": "photoTakenTime",
+    "creationTime": "creationTime",
+    "noItems": "このカテゴリに項目はありません。",
+    "prevPage": "前へ",
+    "nextPage": "次へ",
+    "mobileHint": "ヒント：非常に大きな Takeout エクスポートは、デスクトップブラウザでのチェックが最適です。スマートフォンでは、一度に 1〜2 個のアーカイブをスキャンしてください。",
+    "csvNote": "CSV エクスポートは表計算の数式文字をエスケープし、画像データは一切含みません。"
+  },
+  "buttons": {
+    "choose": "ZIPファイルを選択",
+    "loadDemo": "デモアーカイブを読み込む",
+    "downloadDemo": "デモZIPをダウンロード",
+    "scan": "アーカイブをスキャン",
+    "cancel": "キャンセル",
+    "downloadJson": "JSON レポートをダウンロード",
+    "downloadCsv": "CSV レポートをダウンロード"
+  },
+  "summary": {
+    "media": "メディアエントリ",
+    "jsonSidecars": "JSON サイドカー",
+    "matched": "一致したペア",
+    "mediaWithoutJson": "JSON のないメディア",
+    "orphanJson": "孤立 JSON",
+    "ambiguous": "あいまいな一致",
+    "invalidJson": "無効な JSON",
+    "suspectedDuplicates": "疑わしい重複",
+    "albumCopies": "アルバムのコピー",
+    "pathConflicts": "パスの競合",
+    "titleMismatch": "タイトルの不一致",
+    "duplicateEntries": "重複エントリ",
+    "confirmedDuplicates": "確認済み重複（V1 では判定しません）"
+  },
+  "categories": {
+    "media_without_json": "JSON のないメディア",
+    "orphan_json": "孤立 JSON",
+    "invalid_json": "無効な JSON",
+    "json_without_dates": "日付のない JSON",
+    "ambiguous_match": "あいまいな一致",
+    "title_mismatch": "タイトルの不一致",
+    "suspected_duplicate": "疑わしい重複",
+    "album_copy": "アルバムのコピー",
+    "same_name_different_content": "同名で内容が異なる",
+    "path_conflict": "パスの競合",
+    "duplicate_entry": "重複エントリ",
+    "unsafe_path": "安全でないパス",
+    "encrypted_entry": "暗号化されたエントリ",
+    "unsupported_entry": "未対応のエントリ"
+  },
+  "errors": {
+    "no_zip_selected": ".zip ファイルが選択されていません。同一 Takeout エクスポート バッチの ZIP アーカイブを選択してください。",
+    "too_many_archives": "選択されたアーカイブが多すぎます。バッチを分割してグループごとにスキャンしてください。",
+    "aborted": "スキャンがキャンセルされました。部分的な結果は破棄されました — レポートが必要な場合はもう一度実行してください。",
+    "not_zip": "選択されたファイルの 1 つが ZIP アーカイブではありません。",
+    "too_small": "選択されたファイルの 1 つは、ZIP アーカイブには小さすぎます。",
+    "no_eocd": "あるファイルに ZIP のセントラルディレクトリ終端レコードがありません — 切り詰められているか、ZIP ではない可能性があります。",
+    "multi_disk": "このアーカイブはマルチディスク（スパン）セットの一部であると宣言していますが、これはサポートされていません。元の ZIP ファイルを再ダウンロードしてください。",
+    "corrupt_central_directory": "ZIP のセントラルディレクトリが破損しています — アーカイブが壊れているか、切り詰められています。",
+    "truncated_central_directory": "ZIP のセントラルディレクトリが切り詰められています — このアーカイブを再ダウンロードしてください。",
+    "zip64_unsupported_structure": "この ZIP64 構造はチェッカーでサポートされていません。",
+    "unknown_error": "スキャンが予期せず失敗しました。アーカイブの数を減らすか、デスクトップブラウザをお試しください。"
+  }
+}
   },
   "blogLayout": {
     "breadcrumbHome": "ホーム",

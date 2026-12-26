@@ -70,7 +70,7 @@
     },
     "why": {
       "title": "为什么选择 ToolkitLife",
-      "intro": "ToolkitLife 收录 393 个免费在线工具与计算器，覆盖 17 个大类——从 PDF 转换、图片编辑到房贷、BMI 与个税计算。所有工具直接在浏览器中运行：无需安装，无需注册。",
+      "intro": "ToolkitLife 收录 396 个免费在线工具与计算器，覆盖 17 个大类——从 PDF 转换、图片编辑到房贷、BMI 与个税计算。所有工具直接在浏览器中运行：无需安装，无需注册。",
       "privacy": "文件隐私无忧：图片、视频和文档工具全部通过 <mdn>WebAssembly</mdn> 在本地浏览器中完成处理，数据不会离开你的设备。",
       "i18n": "网站提供简体中文、英语、日语、韩语和俄语五种语言，每个工具页都附有使用指南和常见问题解答。"
     },
@@ -2463,7 +2463,19 @@
         "description": "在浏览器本地将 3MF 文件转换为 STL，支持 3D 预览。",
         "category": "实用工具",
         "icon": "🧊"
-      }
+      },
+      "google-takeout-checker": {
+  "name": "Google Takeout ZIP & Metadata Checker",
+  "description": "本地检查 Takeout ZIP 是否缺包、缺 JSON 边车或存在冲突，迁移照片前先核对。",
+  "category": "工具",
+  "icon": "📦"
+},
+      "bun-compile-generator": {
+  "name": "Bun Compile Command Generator",
+  "description": "为 Windows、macOS 和 Linux 生成 bun build --compile 命令，附带交叉编译与 AOT 说明。",
+  "category": "开发者",
+  "icon": "🐹"
+}
     },
     "scenes": {
       "all": "全部",
@@ -40436,7 +40448,244 @@
         "no_geometry": "该文件不包含可转换的几何。",
         "timeout": "处理时间过长，已停止。请尝试更小的文件。"
       }
-    }
+    },
+    "bun-compile-generator": {
+  "metadata": {
+    "title": "Bun Compile Command Generator – 构建 JS 和 TS 可执行文件 | ToolkitLife",
+    "description": "生成适用于 Windows、macOS 和 Linux 的 Bun 构建命令。选择目标架构，并在本地导出可复现的命令。"
+  },
+  "title": "Bun Compile Command Generator",
+  "description": "为任何官方支持的目标平台组装精确的 bun build --compile 或 bun compile 命令，一键复制、下载为 .sh/.ps1 脚本，或导出仅构建的 GitHub Actions 工作流。命令全部在你的浏览器本地生成——本工具从不执行你的代码，也不会上传任何内容。",
+  "category": "开发者",
+  "keywords": ["bun compile", "bun build 编译", "bun 交叉编译", "bun AOT 编译器", "bun compile 命令生成器", "bun 编译 windows exe", "bun 跨平台编译", "bun compile github actions", "javascript 转 exe", "typescript 转可执行文件"],
+  "guide": {
+    "howTo": {
+      "title": "如何生成 Bun compile 命令",
+      "items": [
+        "输入入口文件路径（例如 ./index.ts）和输出的可执行文件名称。",
+        "选择构建模式：跨平台构建选择「独立可执行文件」，Bun 1.5+ 实验性机器码编译选择「AOT」。",
+        "选择一个或多个目标平台——Windows、macOS 或 Linux（x64 或 arm64）。",
+        "复制命令、下载 .sh/.ps1 脚本，或导出 GitHub Actions YAML，然后在你自己的机器或 CI 运行器上执行。"
+      ]
+    },
+    "intro": {
+      "title": "生成可复现的 Bun 构建命令",
+      "paragraphs": [
+        "Bun 打包器可以把 TypeScript 或 JavaScript 入口文件打包成独立可执行文件，将你的代码与一份 Bun 运行时捆绑在一起。--target 标志可以针对其他操作系统或架构进行交叉编译，因此一条 bun build --compile --target=... 命令即可覆盖 Windows、macOS 和 Linux。",
+        "从 Bun 1.5 开始，实验性的 bun compile 命令更进一步：它会将程序提前（AOT）编译为机器码——但仅限构建所在的平台。本生成器严格区分这两种模式，并在 AOT 目标需要匹配的 CI 运行器时给出提示，而不是假装存在跨平台 AOT。"
+      ]
+    },
+    "sections": [
+      {
+        "title": "独立可执行文件与实验性 AOT 的区别",
+        "paragraphs": [
+          "bun build --compile（独立可执行文件模式）会把源代码和 Bun 运行时打包成一个可执行文件。它官方支持交叉编译到上表中的所有目标平台，接受 --minify、--sourcemap 和 --bytecode 选项，并且可以在未安装 Bun 的机器上运行。",
+          "bun compile（AOT，Bun 1.5+，实验性）会对程序进行类型检查，并在构建时把可达的函数编译为机器码。它只为构建所在的平台构建：如果在一个平台构建、部署到另一个平台，就需要在该平台上运行构建（例如匹配的 CI 运行器），或者退回使用 bun build --compile --target=...。类型错误会中止 AOT 构建，而较旧的 Bun 版本根本不认识这条命令。"
+        ]
+      },
+      {
+        "title": "Windows 输出文件名",
+        "paragraphs": [
+          "对于 Windows 目标平台，如果输出名称缺少 .exe 扩展名，Bun 会自动补上。生成器会明确显示最终的输出名称，确保 shell 脚本不会产生歧义。"
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "bun build --compile 做什么？", "a": "它会把入口文件、所有导入项和 npm 包连同一份 Bun 运行时一起打包成单个独立可执行文件。生成的文件无需安装 Bun 或 Node.js，即可直接在目标平台上运行。"},
+    {"q": "Bun 可以交叉编译可执行文件吗？", "a": "可以——在独立可执行文件模式下。在 Windows 或 macOS 上运行 bun build --compile --target=bun-linux-x64 就能产出可用的 Linux 二进制文件；所有官方目标平台都是如此：x64 和 arm64 架构的 Windows、macOS 和 Linux，以及 Linux 的 musl 变体。"},
+    {"q": "bun compile（AOT）是什么？什么时候该用它？", "a": "bun compile 是 Bun 1.5 引入的实验性提前编译（AOT）编译器：它会检查程序类型，并把可达的代码编译为机器码，从而加快启动速度。它只为运行所在的平台构建，因此适合在构建与部署位于同一平台时使用，或者在匹配的 CI 运行器上运行。它属于实验性功能，Bun 1.5 之前的版本不支持。"},
+    {"q": "如何用 Bun 构建 Windows .exe？", "a": "在任意操作系统上运行 bun build --compile --target=bun-windows-x64 ./index.ts --outfile myapp。当输出名称缺少 .exe 时，Bun 会自动追加；本生成器会明确显示 myapp.exe。"},
+    {"q": "这个工具会编译或运行我的 JavaScript 吗？", "a": "不会。页面只是根据官方 Bun 文档组装命令字符串，并校验你输入的路径。不会上传任何内容，不会执行任何操作，也不会在这里生成可执行文件。"},
+    {"q": "工具导出的 GitHub Actions 工作流是什么样的？", "a": "一个仅构建、手动触发（workflow_dispatch）的工作流，权限仅限于 contents: read。独立可执行文件模式在一个 ubuntu-latest 运行器上交叉编译所有目标平台；AOT 模式则在每个目标平台对应的原生运行器上运行。它只会上传构建产物，从不发布 Release，也不使用任何密钥。"}
+  ],
+  "relatedTools": [
+    {"name": "JSON 转 TypeScript", "href": "/tools/json-to-typescript"},
+    {"name": "JWT 生成器", "href": "/tools/jwt-generator"},
+    {"name": "HTML 查看器", "href": "/tools/html-viewer"}
+  ],
+  "labels": {
+    "entry": "入口文件",
+    "outfile": "输出名称",
+    "mode": "构建模式",
+    "mode_standalone": "独立可执行文件",
+    "mode_standalone_hint": "bun build --compile 配合 --target 可交叉编译到所有受支持的平台。",
+    "mode_aot": "AOT（Bun 1.5+ 实验性）",
+    "mode_aot_hint": "bun compile 只会为构建所在的平台生成机器码。",
+    "targets": "目标平台",
+    "os_windows": "Windows",
+    "os_macos": "macOS",
+    "os_linux": "Linux",
+    "shell": "Shell",
+    "shell_sh": "sh / bash",
+    "shell_ps1": "PowerShell",
+    "shell_text": "纯文本",
+    "advanced": "高级选项",
+    "bytecode_aot_note": "--bytecode 仅适用于独立可执行文件（JIT）模式；AOT 模式则直接编译为机器码。",
+    "aot_note": "bun compile（AOT）为实验性功能，且只为构建所在的平台构建。如需其他目标平台，请在匹配的机器或 CI 运行器上运行该命令，或切换到独立可执行文件模式进行交叉编译。",
+    "host_detected": "检测到此浏览器环境为 {os} {arch}，因此除非你更改构建模式或目标平台，AOT 构建将以该平台为目标。",
+    "host_unknown": "无法检测构建平台——请参阅每条命令下方的说明。",
+    "cross_platform_warning": "bun compile 无法在其他平台上生成 {os} {arch} 构建：请在匹配的运行器上执行此命令（参见 CI 模板），或改用独立可执行文件模式。",
+    "ci_title": "GitHub Actions 模板",
+    "ci_hint": "仅构建的工作流：手动触发、最小权限、上传构建产物、不使用密钥、不发布。",
+    "example_title": "已验证示例（Bun 1.3.5，Windows x64）",
+    "example_command": "bun build --compile --target=bun-windows-x64 ./hello.ts --outfile myapp\n# [174ms] bundle 1 modules\n# [359ms] compile myapp.exe\n./myapp.exe",
+    "example_output": "Hello from ToolkitLife verify",
+    "limits": "本生成器仅组装命令字符串，不会编译代码、不会执行输入内容，也不接受项目文件。输入路径只在本地校验（拒绝引号、shell 元字符和控制字符），绝不会离开你的浏览器。GitHub Actions 模板仅执行构建并上传构建产物——在你自己的仓库中使用前请先审阅其内容。"
+  },
+  "buttons": {
+    "copy": "复制命令",
+    "copied": "已复制！",
+    "download_sh": "下载 .sh",
+    "download_ps1": "下载 .ps1",
+    "download_txt": "下载 .txt",
+    "ci_show": "显示 YAML",
+    "ci_hide": "隐藏 YAML",
+    "ci_download": "下载 YAML"
+  },
+  "errors": {
+    "entry_empty": "请输入入口文件路径，例如 ./index.ts。",
+    "entry_forbidden": "入口路径包含对 shell 不安全的字符，例如引号、$、;、&、|、重定向符号或控制字符，请将其移除。",
+    "entry_leading_dash": "入口路径不能以连字符开头。",
+    "outfile_empty": "请输入输出名称，例如 myapp。",
+    "outfile_forbidden": "输出名称包含对 shell 不安全的字符。请只使用字母、数字、点、连字符或下划线。",
+    "outfile_slash": "输出名称必须是纯文件名，不能包含路径分隔符。",
+    "outfile_leading_dash": "输出名称不能以连字符开头。",
+    "no_targets": "请至少选择一个目标平台。"
+  }
+},
+    "google-takeout-checker": {
+  "metadata": {
+    "title": "Google Takeout ZIP & Metadata Checker – 迁移前先检查 | ToolkitLife",
+    "description": "检查 Google Photos Takeout ZIP 文件是否缺包、缺少 JSON 边车文件以及潜在文件冲突。全程本地运行，不上传也不修改照片。"
+  },
+  "title": "Google Takeout ZIP & Metadata Checker",
+  "description": "选择同一导出批次的 Takeout ZIP 文件，全部在浏览器中完成扫描：压缩包编号、JSON 边车覆盖情况、疑似重复、相册副本和路径冲突——并生成可解释的报告，可导出为 CSV 或 JSON。不上传任何内容，也不会解压任何照片。",
+  "category": "工具",
+  "keywords": ["google takeout 元数据检查器", "google takeout zip 检查器", "google photos 迁移 immich", "google takeout 照片元数据", "google photos 迁移检查器", "google takeout 缺少 json 文件", "google takeout 重复照片", "google photos 迁移到 nas"],
+  "guide": {
+    "howTo": {
+      "title": "如何检查 Google Takeout ZIP 文件",
+      "items": [
+        "下载同一 Takeout 导出批次的全部 ZIP 文件，并在这里一起选择（或拖入）——必须同时选中，跨包匹配才能生效。",
+        "点击扫描。工具只读取每个 ZIP 的中央目录和较小的 JSON 边车文件；媒体文件不会被解压，也不会被上传。",
+        "查看汇总卡片：媒体与边车数量、无 JSON 的媒体、孤儿 JSON、模糊匹配、疑似重复、相册副本和路径冲突。",
+        "按类别筛选并逐项检查，然后将报告导出为 CSV 或 JSON。把它当作迁移到 Immich、NAS 或本地媒体库之前的核对清单——而不是删除任何内容的理由。"
+      ]
+    },
+    "intro": {
+      "title": "迁移之前，先检查你的 Takeout 归档",
+      "paragraphs": [
+        "Google Photos 的 Takeout 导出会拆分成多个独立的 ZIP 包，额外的元数据（标题、photoTakenTime、相册归属）通常存放在媒体文件旁边的小 JSON 边车文件里。在迁移到 Immich、NAS 或任何本地媒体库之前，最好先弄清哪些照片缺少边车文件、哪些 JSON 成了孤儿，以及哪些文件名会发生冲突。",
+        "本检查器只读取 ZIP 中央目录和 JSON 边车条目（并严格控制读取体积）。它先按路径将边车与媒体配对，并校验 JSON 标题；像\" (1)\"这样的序号后缀和编辑版本会列为待人工确认的候选，而不会默默配对。Google 自己的文档也指出，原始元数据可能仍保留在媒体文件本身中——本报告只描述你选中的这些归档。"
+      ]
+    },
+    "sections": [
+      {
+        "title": "报告能告诉你什么、不能告诉你什么",
+        "paragraphs": [
+          "它能告诉你：扫描了哪些归档、编号缺口在哪里（仅限你选中的范围——无法推断缺少最后一个包）、每个归档包含多少媒体和边车条目、精确与规范化匹配、附候选列表的模糊匹配、同名同大小同 CRC 的重复（疑似重复）、相册副本，以及大小或 CRC 不同的同路径冲突。",
+          "它不能告诉你：两张照片是否真正完全相同（V1 从不读取媒体内容，因此“确认重复”始终为 0，也不会做哈希校验）、照片画面本身是否完好，或你的整个 Google Photos 图库是否完整——只有你选中的 ZIP 被检查过，从未选中的归档内的文件不在检查范围之内。"
+        ]
+      },
+      {
+        "title": "报告中的日期",
+        "paragraphs": [
+          "当边车文件带有 photoTakenTime 时，报告将其显示为拍摄日期；creationTime 则作为另一个字段单独显示。两者都以 UTC（ISO 8601）格式显示。文件的修改时间永远不会被用作拍摄日期的替代。"
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "这个工具会上传我的照片或 JSON 文件吗？", "a": "不会。扫描完全在你的浏览器中进行（运行于 Web Worker）。工具只读取每个选中归档的 ZIP 中央目录和较小的 JSON 边车条目；媒体字节不会被解压，任何内容都不会离开你的设备。"},
+    {"q": "为什么 Takeout 导出里有这么多 JSON 文件？", "a": "Google 会把额外的元数据——标题、photoTakenTime、相册归属——以小 .json 文件的形式导出在媒体文件旁边（较新的导出使用 .supplemental-metadata.json）。Immich 导入器等迁移工具会利用它们恢复原始拍摄日期，因此缺少一个边车文件可能意味着丢失一个日期。"},
+    {"q": "这里的“疑似重复”是什么意思？", "a": "指在选中的归档中，两个或更多媒体条目具有相同的文件名、大小和 CRC32。由于 V1 从不读取媒体内容，相同的特征并不能证明像素完全一致——这就是报告从不声称“确认重复”的原因。"},
+    {"q": "photoTakenTime 和 creationTime 有什么区别？", "a": "photoTakenTime 是照片拍摄的瞬间；creationTime 是该条目在 Google 记录中创建的时间。两者可能不同。本报告将它们作为两个独立的 UTC 值显示，绝不会用其中一个替代另一个。"},
+    {"q": "报告说某个匹配是模糊的——我该怎么办？", "a": "模糊条目会列出候选的边车或媒体（例如\" (1)\"序号后缀或编辑版本相互重叠时）。请打开归档，把 JSON 标题字段与媒体文件名进行比对，然后自行判断——工具刻意不替你猜测。"},
+    {"q": "这个工具能修复我的元数据吗？", "a": "不能。V1 只做检查和报告。它不会修改文件、不会写入 EXIF 数据、不会预览照片，也不会向 Immich 导入任何内容。请保持你的 Takeout 归档原样不动。"}
+  ],
+  "relatedTools": [
+    {"name": "ZIP 文件查看", "href": "/tools/zip-viewer"},
+    {"name": "EXIF 信息查看器", "href": "/tools/exif-viewer"},
+    {"name": "图片文件大小调整", "href": "/tools/image-file-size"}
+  ],
+  "labels": {
+    "dropAria": "选择或拖入 Takeout ZIP 文件",
+    "dropHint": "选择同一 Takeout 导出批次的全部 ZIP 文件",
+    "privacyNote": "在你的浏览器本地运行。不上传、不修改——媒体文件永远不会被解压。",
+    "selectedFiles": "{count} 个归档，共 {size}",
+    "removeFile": "移除",
+    "includePaths": "在报告中包含原始路径（默认：最小化隐私信息）",
+    "scanning": "正在扫描归档 {done}/{total}…",
+    "scopeNote": "本报告只覆盖你选中的 ZIP 文件。它不代表你的整个 Google Photos 图库的情况，归档内的媒体内容也未经过验证。",
+    "noDeletionAdvice": "请勿仅凭本报告删除 Google Photos 中的任何内容。",
+    "partialWarning": "扫描未完成——以下只是部分结果，并非确认无恙。",
+    "missingArchives": "选中的包之间缺少归档编号：{list}。这些包中的文件未经过检查。（无法推断缺少最后一个包。）",
+    "filterAria": "按类别筛选条目",
+    "filterAll": "全部类别",
+    "candidates": "候选",
+    "photoTakenTime": "photoTakenTime",
+    "creationTime": "creationTime",
+    "noItems": "该类别下没有条目。",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "mobileHint": "提示：非常大的 Takeout 导出最好在桌面浏览器中检查。在手机上，一次只扫描一两个归档。",
+    "csvNote": "CSV 导出会转义表格公式字符，并且绝不包含图像数据。"
+  },
+  "buttons": {
+    "choose": "选择 ZIP 文件",
+    "loadDemo": "加载演示归档",
+    "downloadDemo": "下载演示 ZIP",
+    "scan": "扫描归档",
+    "cancel": "取消",
+    "downloadJson": "下载 JSON 报告",
+    "downloadCsv": "下载 CSV 报告"
+  },
+  "summary": {
+    "media": "媒体条目",
+    "jsonSidecars": "JSON 边车文件",
+    "matched": "已配对",
+    "mediaWithoutJson": "无 JSON 的媒体",
+    "orphanJson": "孤儿 JSON",
+    "ambiguous": "模糊匹配",
+    "invalidJson": "无效 JSON",
+    "suspectedDuplicates": "疑似重复",
+    "albumCopies": "相册副本",
+    "pathConflicts": "路径冲突",
+    "titleMismatch": "标题不一致",
+    "duplicateEntries": "重复条目",
+    "confirmedDuplicates": "确认重复（V1 未评估）"
+  },
+  "categories": {
+    "media_without_json": "无 JSON 的媒体",
+    "orphan_json": "孤儿 JSON",
+    "invalid_json": "无效 JSON",
+    "json_without_dates": "缺少日期的 JSON",
+    "ambiguous_match": "模糊匹配",
+    "title_mismatch": "标题不一致",
+    "suspected_duplicate": "疑似重复",
+    "album_copy": "相册副本",
+    "same_name_different_content": "同名不同内容",
+    "path_conflict": "路径冲突",
+    "duplicate_entry": "重复条目",
+    "unsafe_path": "不安全路径",
+    "encrypted_entry": "加密条目",
+    "unsupported_entry": "不支持的条目"
+  },
+  "errors": {
+    "no_zip_selected": "未选择任何 .zip 文件。请选择同一 Takeout 导出批次的 ZIP 归档。",
+    "too_many_archives": "选择的归档过多。请拆分批次，分组扫描。",
+    "aborted": "扫描已取消。部分结果已被丢弃——请重新运行以获取报告。",
+    "not_zip": "某个选中的文件不是 ZIP 归档。",
+    "too_small": "某个选中的文件太小，不可能是 ZIP 归档。",
+    "no_eocd": "某个文件没有 ZIP 中央目录结束记录——它可能被截断，或者根本不是 ZIP。",
+    "multi_disk": "该归档声称属于多磁盘（跨卷）集合，此格式不受支持。请重新下载原始 ZIP 文件。",
+    "corrupt_central_directory": "ZIP 中央目录已损坏——归档可能受损或被截断。",
+    "truncated_central_directory": "ZIP 中央目录被截断——请重新下载该归档。",
+    "zip64_unsupported_structure": "检查器不支持这种 ZIP64 结构。",
+    "unknown_error": "扫描意外失败。请尝试减少归档数量，或改用桌面浏览器。"
+  }
+}
   },
   "blogLayout": {
     "breadcrumbHome": "首页",

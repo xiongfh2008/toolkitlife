@@ -12,7 +12,9 @@
     "check:seo": "node scripts/check-seo-consistency.mjs",
     "check:seo:live": "node scripts/check-seo-live.mjs",
     "test:address": "node scripts/test-address-integration.mjs",
-    "test:3mf": "node scripts/test-3mf.mjs"
+    "test:3mf": "node scripts/test-3mf.mjs",
+    "test:bun": "node scripts/test-bun-compile.mjs",
+    "test:takeout": "node scripts/test-takeout.mjs"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",

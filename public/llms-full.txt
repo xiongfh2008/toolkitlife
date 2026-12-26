@@ -321,6 +321,11 @@ Description: Convert JSON into C# classes with get/set properties, nullable anno
 URL: https://toolkitlife.com/en/tools/json-to-rust
 Description: Generate serde-ready Rust structs from JSON with Option<T> for nullable fields and automatic camelCase renaming.
 
+### Bun Compile Command Generator
+
+URL: https://toolkitlife.com/en/tools/bun-compile-generator
+Description: Generate bun build --compile commands for Windows, macOS and Linux, with cross-compile and AOT notes.
+
 ## Design Tools
 
 ### Video Watermark Remover
@@ -729,6 +734,11 @@ Description: Test password strength with an instant score and tips
 
 URL: https://toolkitlife.com/en/tools/3mf-to-stl
 Description: Convert 3MF files to STL locally in your browser, with 3D preview.
+
+### Google Takeout ZIP & Metadata Checker
+
+URL: https://toolkitlife.com/en/tools/google-takeout-checker
+Description: Check Takeout ZIPs for missing parts, JSON sidecars and conflicts — locally, before migrating photos.
 
 ## Text Tools
 

@@ -71,7 +71,7 @@
     },
     "why": {
       "title": "Por qué ToolkitLife",
-      "intro": "ToolkitLife es una colección de 393 herramientas y calculadoras online gratis en 17 categorías — desde convertidores de PDF y editores de imágenes hasta calculadoras de hipoteca, IMC e impuestos. Cada herramienta funciona directamente en tu navegador: nada que instalar y sin necesidad de cuenta.",
+      "intro": "ToolkitLife es una colección de 396 herramientas y calculadoras online gratis en 17 categorías — desde convertidores de PDF y editores de imágenes hasta calculadoras de hipoteca, IMC e impuestos. Cada herramienta funciona directamente en tu navegador: nada que instalar y sin necesidad de cuenta.",
       "privacy": "Tus archivos permanecen privados: las herramientas de imagen, vídeo y documentos procesan todo localmente con <mdn>WebAssembly</mdn> — tus datos nunca salen de tu dispositivo.",
       "i18n": "El sitio está disponible en inglés, chino, japonés, coreano y ruso, y cada página de herramienta incluye una guía paso a paso además de respuestas a preguntas frecuentes."
     },
@@ -2464,7 +2464,14 @@
         "description": "Convierte archivos 3MF a STL localmente en tu navegador, con vista previa 3D.",
         "category": "Utilidades",
         "icon": "🧊"
-      }
+      },
+      "google-takeout-checker": {
+  "name": "Google Takeout ZIP & Metadata Checker",
+  "description": "Comprueba los ZIP de Takeout en busca de partes ausentes, sidecars JSON y conflictos — localmente, antes de migrar fotos.",
+  "category": "Utilidades",
+  "icon": "📦"
+},
+      "bun-compile-generator": {"name": "Bun Compile Command Generator", "description": "Genera comandos bun build --compile para Windows, macOS y Linux, con notas de compilación cruzada y AOT.", "category": "Developer", "icon": "🐹"}
     },
     "scenes": {
       "all": "Todas",
@@ -40406,7 +40413,244 @@
         "no_geometry": "Este archivo no contiene geometría convertible.",
         "timeout": "El procesamiento tardó demasiado y se detuvo. Prueba con un archivo más pequeño."
       }
-    }
+    },
+    "bun-compile-generator": {
+  "metadata": {
+    "title": "Bun Compile Command Generator – crea ejecutables con JS y TS | ToolkitLife",
+    "description": "Genera comandos de compilación de Bun para Windows, macOS y Linux. Elige la arquitectura de destino y exporta comandos reproducibles localmente."
+  },
+  "title": "Bun Compile Command Generator",
+  "description": "Compón el comando exacto bun build --compile o bun compile para cualquier destino admitido oficialmente, cópialo, descárgalo como script .sh/.ps1 o exporta un workflow de GitHub Actions solo de compilación. Los comandos se generan localmente en tu navegador — esta herramienta nunca ejecuta tu código ni sube nada.",
+  "category": "Developer",
+  "keywords": ["bun compile", "bun build compile", "bun cross compile", "bun aot compiler", "bun compile command generator", "bun compile windows exe", "bun compile cross platform", "bun compile github actions", "javascript to exe", "typescript to executable"],
+  "guide": {
+    "howTo": {
+      "title": "Cómo generar un comando de compilación de Bun",
+      "items": [
+        "Introduce la ruta de tu archivo de entrada (por ejemplo ./index.ts) y el nombre del ejecutable de salida.",
+        "Elige el modo de compilación: ejecutable independiente para compilaciones multiplataforma, o AOT para la compilación experimental a código máquina de Bun 1.5+.",
+        "Selecciona uno o varios destinos — Windows, macOS o Linux en x64 o arm64.",
+        "Copia el comando, descarga un script .sh/.ps1 o exporta el YAML de GitHub Actions y ejecútalo en tu máquina o en un runner de CI."
+      ]
+    },
+    "intro": {
+      "title": "Genera comandos de compilación de Bun reproducibles",
+      "paragraphs": [
+        "El bundler de Bun puede convertir un archivo de entrada de TypeScript o JavaScript en un ejecutable independiente que agrupa tu código junto con una copia del runtime de Bun. La opción --target realiza compilación cruzada para otro sistema operativo o arquitectura, de modo que un solo comando bun build --compile --target=... cubre Windows, macOS y Linux.",
+        "Desde Bun 1.5, el comando experimental bun compile va más allá y compila tu programa por adelantado (AOT) a código máquina — pero solo para la plataforma en la que se ejecuta la compilación. Este generador mantiene los dos modos separados y te avisa cuando un destino AOT necesita un runner de CI compatible, en lugar de dar por hecho que existe un AOT multiplataforma."
+      ]
+    },
+    "sections": [
+      {
+        "title": "Ejecutable independiente frente a AOT experimental",
+        "paragraphs": [
+          "bun build --compile (independiente) agrupa tus fuentes y el runtime de Bun en un solo ejecutable. Admite compilación cruzada oficial a todos los destinos de la matriz anterior, acepta --minify, --sourcemap y --bytecode, y funciona en máquinas sin Bun instalado.",
+          "bun compile (AOT, Bun 1.5+, experimental) comprueba los tipos de tu programa y compila las funciones alcanzables a código máquina en tiempo de compilación. Solo compila para la plataforma en la que se ejecuta: compilar en una plataforma y desplegar en otra requiere ejecutar la compilación en esa plataforma (por ejemplo, un runner de CI compatible) o volver a bun build --compile --target=... Los errores de tipo detienen una compilación AOT, y las versiones antiguas de Bun no conocen el comando en absoluto."
+        ]
+      },
+      {
+        "title": "Nombres de salida en Windows",
+        "paragraphs": [
+          "Para los destinos de Windows, Bun añade automáticamente la extensión .exe cuando el nombre de salida no la incluye. El generador muestra el nombre final de salida de forma explícita para que los scripts de shell no sean ambiguos."
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "¿Qué hace bun build --compile?", "a": "Agrupa tu archivo de entrada, todos los imports y los paquetes de npm junto con una copia del runtime de Bun en un único ejecutable independiente. El resultado se ejecuta directamente en la plataforma de destino sin Bun ni Node.js instalados."},
+    {"q": "¿Puede Bun compilar ejecutables de forma cruzada?", "a": "Sí — en modo independiente. bun build --compile --target=bun-linux-x64 compilado en Windows o macOS produce un binario de Linux funcional, y lo mismo vale para cada destino oficial: Windows, macOS y Linux en x64 y arm64, además de las variantes musl para Linux."},
+    {"q": "¿Qué es bun compile (AOT) y cuándo debo usarlo?", "a": "bun compile es el compilador AOT experimental introducido en Bun 1.5: comprueba los tipos de tu programa y compila el código alcanzable a código máquina para arranques más rápidos. Solo compila para la plataforma en la que se ejecuta, así que úsalo cuando compiles y despliegues en la misma plataforma, o ejecútalo en un runner de CI compatible. Es experimental y no está disponible en versiones de Bun anteriores a 1.5."},
+    {"q": "¿Cómo compilo un .exe de Windows con Bun?", "a": "Ejecuta bun build --compile --target=bun-windows-x64 ./index.ts --outfile myapp en cualquier sistema operativo. Bun añade .exe automáticamente cuando el nombre de salida no lo incluye; este generador muestra myapp.exe de forma explícita."},
+    {"q": "¿Esta herramienta compila o ejecuta mi JavaScript?", "a": "No. La página solo compone cadenas de comandos a partir de la documentación oficial de Bun y valida las rutas que escribes. No se sube nada, no se ejecuta nada y aquí no se genera ningún ejecutable."},
+    {"q": "¿Qué workflow de GitHub Actions exporta la herramienta?", "a": "Un workflow solo de compilación, con activación manual (workflow_dispatch) y permisos contents: read. El modo independiente compila de forma cruzada todos los destinos en un runner ubuntu-latest; el modo AOT ejecuta cada destino en un runner nativo compatible. Sube artefactos y nunca publica releases ni usa secretos."}
+  ],
+  "relatedTools": [
+    {"name": "JSON a TypeScript", "href": "/tools/json-to-typescript"},
+    {"name": "Generador de JWT", "href": "/tools/jwt-generator"},
+    {"name": "Visor HTML", "href": "/tools/html-viewer"}
+  ],
+  "labels": {
+    "entry": "Archivo de entrada",
+    "outfile": "Nombre de salida",
+    "mode": "Modo de compilación",
+    "mode_standalone": "Ejecutable independiente",
+    "mode_standalone_hint": "bun build --compile con --target realiza compilación cruzada para todas las plataformas admitidas.",
+    "mode_aot": "AOT (Bun 1.5+ experimental)",
+    "mode_aot_hint": "bun compile genera código máquina solo para la plataforma en la que se ejecuta.",
+    "targets": "Plataformas de destino",
+    "os_windows": "Windows",
+    "os_macos": "macOS",
+    "os_linux": "Linux",
+    "shell": "Shell",
+    "shell_sh": "sh / bash",
+    "shell_ps1": "PowerShell",
+    "shell_text": "Texto sin formato",
+    "advanced": "Opciones avanzadas",
+    "bytecode_aot_note": "--bytecode se aplica a los ejecutables independientes (JIT); AOT compila a código máquina en su lugar.",
+    "aot_note": "bun compile (AOT) es experimental y solo compila para la plataforma en la que se ejecuta. Para otro destino, ejecuta este comando en una máquina o runner de CI compatible, o cambia al modo independiente para compilación cruzada.",
+    "host_detected": "Este navegador parece ser {os} {arch}, así que las compilaciones AOT apuntan a esa plataforma a menos que cambies el modo o los destinos.",
+    "host_unknown": "No se pudo detectar la plataforma de compilación — revisa las notas debajo de cada comando.",
+    "cross_platform_warning": "bun compile no puede producir compilaciones de {os} {arch} desde otra plataforma: ejecútalo en un runner compatible (consulta la plantilla de CI) o usa el modo independiente.",
+    "ci_title": "Plantilla de GitHub Actions",
+    "ci_hint": "Workflow solo de compilación: activación manual, permisos mínimos, sube artefactos, sin secretos ni publicaciones.",
+    "example_title": "Ejemplo verificado (Bun 1.3.5, Windows x64)",
+    "example_command": "bun build --compile --target=bun-windows-x64 ./hello.ts --outfile myapp\n# [174ms] bundle 1 modules\n# [359ms] compile myapp.exe\n./myapp.exe",
+    "example_output": "Hello from ToolkitLife verify",
+    "limits": "Este generador solo compone cadenas de comandos. No compila código, no ejecuta entradas ni acepta archivos de proyecto. Las rutas introducidas se validan localmente (se rechazan comillas, metacaracteres de shell y caracteres de control) y nunca salen de tu navegador. La plantilla de GitHub Actions solo compila y sube artefactos — revísala antes de ejecutarla en tu propio repositorio."
+  },
+  "buttons": {
+    "copy": "Copiar comando",
+    "copied": "¡Copiado!",
+    "download_sh": "Descargar .sh",
+    "download_ps1": "Descargar .ps1",
+    "download_txt": "Descargar .txt",
+    "ci_show": "Mostrar YAML",
+    "ci_hide": "Ocultar YAML",
+    "ci_download": "Descargar YAML"
+  },
+  "errors": {
+    "entry_empty": "Introduce una ruta de archivo de entrada, por ejemplo ./index.ts.",
+    "entry_forbidden": "La ruta de entrada contiene caracteres que no son seguros en un shell, como comillas, $, ;, &, |, redirecciones o caracteres de control. Elimínalos.",
+    "entry_leading_dash": "La ruta de entrada no puede empezar por un guion.",
+    "outfile_empty": "Introduce un nombre de salida, por ejemplo myapp.",
+    "outfile_forbidden": "El nombre de salida contiene caracteres que no son seguros en un shell. Usa letras, dígitos, puntos, guiones o guiones bajos.",
+    "outfile_slash": "El nombre de salida debe ser un nombre de archivo sin separadores de ruta.",
+    "outfile_leading_dash": "El nombre de salida no puede empezar por un guion.",
+    "no_targets": "Selecciona al menos una plataforma de destino."
+  }
+},
+    "google-takeout-checker": {
+  "metadata": {
+    "title": "Google Takeout ZIP & Metadata Checker – comprueba antes de migrar | ToolkitLife",
+    "description": "Comprueba los archivos ZIP de Google Photos Takeout en busca de partes ausentes, sidecars JSON ausentes y posibles conflictos de archivos. Funciona localmente sin subir ni modificar fotos."
+  },
+  "title": "Google Takeout ZIP & Metadata Checker",
+  "description": "Selecciona los archivos ZIP de un lote de exportación de Takeout y escanéalos por completo en tu navegador: numeración de los archivos, cobertura de sidecars JSON, duplicados sospechosos, copias de álbumes y conflictos de rutas — con un informe explicable que puedes exportar como CSV o JSON. No se sube nada y no se descomprime ninguna foto.",
+  "category": "Utilidades",
+  "keywords": ["comprobador de metadatos google takeout", "comprobador zip google takeout", "google photos a immich", "metadatos de fotos google takeout", "comprobador de migración google photos", "archivos json ausentes google takeout", "fotos duplicadas google takeout", "google photos a nas"],
+  "guide": {
+    "howTo": {
+      "title": "Cómo comprobar los archivos ZIP de Google Takeout",
+      "items": [
+        "Descarga los archivos ZIP de un lote de exportación de Takeout y selecciona (o arrastra) todos aquí — juntos, para que el cotejo entre paquetes funcione.",
+        "Pulsa Escanear archivos. La herramienta solo lee el directorio central de cada ZIP y los pequeños sidecars JSON; los archivos multimedia nunca se descomprimen ni se suben.",
+        "Revisa las tarjetas del resumen: recuentos de multimedia y sidecars, multimedia sin JSON, JSON huérfanos, coincidencias ambiguas, duplicados sospechosos, copias de álbumes y conflictos de rutas.",
+        "Filtra e inspecciona los elementos y luego exporta el informe como CSV o JSON. Úsalo como lista de comprobación antes de migrar a Immich, a un NAS o a una biblioteca local — no como motivo para borrar nada."
+      ]
+    },
+    "intro": {
+      "title": "Comprueba tu archivo de Takeout antes de migrar",
+      "paragraphs": [
+        "Una exportación de Google Photos Takeout llega como varios paquetes ZIP independientes, y los metadatos adicionales (título, photoTakenTime, pertenencia a álbumes) suelen vivir en pequeños sidecars JSON junto al multimedia. Antes de pasarte a Immich, a un NAS o a cualquier biblioteca local, conviene saber a qué fotos les faltan sidecars, qué JSON quedan huérfanos y dónde chocan los nombres.",
+        "Este comprobador solo lee el directorio central del ZIP y las entradas de los sidecars JSON (con límites de tamaño estrictos). Empareja los sidecars con el multimedia primero por ruta y verifica el título del JSON; los sufijos de índice como \" (1)\" y las variantes -edited se listan como candidatos a revisión en lugar de emparejarse en silencio. La propia documentación de Google señala que los metadatos originales pueden quedar en los propios archivos multimedia — este informe solo describe los archivos seleccionados."
+      ]
+    },
+    "sections": [
+      {
+        "title": "Lo que el informe puede y no puede decirte",
+        "paragraphs": [
+          "Puede decirte: qué archivos se escanearon y sus huecos de numeración (dentro del rango que seleccionaste — un último paquete ausente no se puede inferir), cuántas entradas de multimedia y sidecars contiene cada archivo, coincidencias exactas y normalizadas, coincidencias ambiguas con listas de candidatos, repeticiones con el mismo nombre, tamaño y CRC32 (duplicados sospechosos), copias de álbumes y conflictos de la misma ruta con tamaño o CRC32 distintos.",
+          "No puede decirte: si dos fotos son realmente idénticas (V1 nunca lee el contenido multimedia, así que los duplicados confirmados son siempre 0 y no se hace ninguna verificación de hash), si la imagen en sí está intacta, o si tu biblioteca completa de Google Photos está completa — solo se comprobaron los ZIP que seleccionaste, y los archivos dentro de archivos que no se seleccionaron quedan fuera del alcance."
+        ]
+      },
+      {
+        "title": "Las fechas en el informe",
+        "paragraphs": [
+          "Cuando un sidecar incluye photoTakenTime, el informe la muestra como fecha de captura; creationTime se muestra aparte como un campo distinto. Ambas se muestran en UTC (ISO 8601). Las fechas de modificación de los archivos nunca se usan como sustituto de una fecha de captura."
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "¿Esta herramienta sube mis fotos o mis archivos JSON?", "a": "No. El escaneo se ejecuta en tu navegador (en un Web Worker). La herramienta lee el directorio central del ZIP de cada archivo seleccionado y las pequeñas entradas de sidecars JSON; los bytes multimedia nunca se descomprimen y nada sale de tu dispositivo."},
+    {"q": "¿Por qué hay tantos archivos JSON en mi exportación de Takeout?", "a": "Google exporta metadatos adicionales — título, photoTakenTime, pertenencia a álbumes — como pequeños archivos .json junto al multimedia (las exportaciones más recientes usan .supplemental-metadata.json). Herramientas de migración como el importador de Immich los usan para restaurar las fechas de captura originales, así que un sidecar ausente puede significar una fecha perdida."},
+    {"q": "¿Qué significa \"duplicado sospechoso\" aquí?", "a": "Dos o más entradas multimedia con el mismo nombre de archivo, tamaño y CRC32 entre los archivos seleccionados. Como V1 nunca lee el contenido multimedia, una firma idéntica no prueba píxeles idénticos — por eso el informe nunca afirma haber confirmado duplicados."},
+    {"q": "¿Cuál es la diferencia entre photoTakenTime y creationTime?", "a": "photoTakenTime es el momento en que se capturó la foto; creationTime es cuándo se creó la entrada en los registros de Google. Pueden diferir. Este informe los muestra como valores UTC separados y nunca sustituye uno por otro."},
+    {"q": "El informe dice que una coincidencia es ambigua — ¿qué hago?", "a": "Los elementos ambiguos listan sidecars o multimedia candidatos (por ejemplo, cuando se solapan sufijos de índice \" (1)\" o variantes -edited). Abre tu archivo, compara el campo de título del JSON con el nombre del multimedia y decide tú mismo — la herramienta deliberadamente no adivina por ti."},
+    {"q": "¿Puede esta herramienta corregir mis metadatos?", "a": "No. V1 solo comprueba e informa. No modifica archivos, no escribe datos EXIF, no previsualiza fotos ni importa nada a Immich. Mantén tus archivos de Takeout sin cambios."}
+  ],
+  "relatedTools": [
+    {"name": "Visor de ZIP", "href": "/tools/zip-viewer"},
+    {"name": "Visor de datos EXIF", "href": "/tools/exif-viewer"},
+    {"name": "Tamaño de archivo de imagen", "href": "/tools/image-file-size"}
+  ],
+  "labels": {
+    "dropAria": "Elige o suelta archivos ZIP de Takeout",
+    "dropHint": "Selecciona todos los archivos ZIP de un lote de exportación de Takeout",
+    "privacyNote": "Funciona localmente en tu navegador. Sin subidas ni modificaciones — el multimedia nunca se descomprime.",
+    "selectedFiles": "{count} archivo(s), {size} en total",
+    "removeFile": "Quitar",
+    "includePaths": "Incluir las rutas originales en el informe (por defecto: mínima exposición de datos)",
+    "scanning": "Escaneando archivo {done}/{total}…",
+    "scopeNote": "Este informe cubre solo los archivos ZIP que seleccionaste. No es una afirmación sobre tu biblioteca completa de Google Photos, y el contenido multimedia dentro de los archivos no fue verificado.",
+    "noDeletionAdvice": "No borres nada en Google Photos basándote solo en este informe.",
+    "partialWarning": "El escaneo no se completó — son resultados parciales, no una señal de que todo esté en orden.",
+    "missingArchives": "Faltan números de archivo entre los paquetes seleccionados: {list}. Los archivos de esos paquetes no se comprobaron. (Un último paquete ausente no se puede inferir.)",
+    "filterAria": "Filtrar elementos por categoría",
+    "filterAll": "Todas las categorías",
+    "candidates": "Candidatos",
+    "photoTakenTime": "photoTakenTime",
+    "creationTime": "creationTime",
+    "noItems": "No hay elementos en esta categoría.",
+    "prevPage": "Anterior",
+    "nextPage": "Siguiente",
+    "mobileHint": "Consejo: las exportaciones de Takeout muy grandes se comprueban mejor en un navegador de escritorio. En móviles, escanea uno o dos archivos a la vez.",
+    "csvNote": "La exportación CSV escapa los caracteres de fórmulas de hojas de cálculo y nunca incluye datos de imagen."
+  },
+  "buttons": {
+    "choose": "Elegir archivos ZIP",
+    "loadDemo": "Cargar archivos de demostración",
+    "downloadDemo": "Descargar ZIP de demostración",
+    "scan": "Escanear archivos",
+    "cancel": "Cancelar",
+    "downloadJson": "Descargar informe JSON",
+    "downloadCsv": "Descargar informe CSV"
+  },
+  "summary": {
+    "media": "Entradas multimedia",
+    "jsonSidecars": "Sidecars JSON",
+    "matched": "Parejas coincidentes",
+    "mediaWithoutJson": "Multimedia sin JSON",
+    "orphanJson": "JSON huérfanos",
+    "ambiguous": "Coincidencias ambiguas",
+    "invalidJson": "JSON no válido",
+    "suspectedDuplicates": "Duplicados sospechosos",
+    "albumCopies": "Copias de álbumes",
+    "pathConflicts": "Conflictos de rutas",
+    "titleMismatch": "Títulos que no coinciden",
+    "duplicateEntries": "Entradas duplicadas",
+    "confirmedDuplicates": "Duplicados confirmados (no evaluados en V1)"
+  },
+  "categories": {
+    "media_without_json": "Multimedia sin JSON",
+    "orphan_json": "JSON huérfano",
+    "invalid_json": "JSON no válido",
+    "json_without_dates": "JSON sin fechas",
+    "ambiguous_match": "Coincidencia ambigua",
+    "title_mismatch": "Título que no coincide",
+    "suspected_duplicate": "Duplicado sospechoso",
+    "album_copy": "Copia de álbum",
+    "same_name_different_content": "Mismo nombre, contenido distinto",
+    "path_conflict": "Conflicto de rutas",
+    "duplicate_entry": "Entrada duplicada",
+    "unsafe_path": "Ruta no segura",
+    "encrypted_entry": "Entrada cifrada",
+    "unsupported_entry": "Entrada no admitida"
+  },
+  "errors": {
+    "no_zip_selected": "No se seleccionaron archivos .zip. Selecciona los archivos ZIP de un lote de exportación de Takeout.",
+    "too_many_archives": "Demasiados archivos seleccionados. Divide el lote y escanea por grupos.",
+    "aborted": "El escaneo se canceló. Los resultados parciales se descartaron — ejecútalo de nuevo para obtener un informe.",
+    "not_zip": "Uno de los archivos seleccionados no es un archivo ZIP.",
+    "too_small": "Uno de los archivos seleccionados es demasiado pequeño para ser un archivo ZIP.",
+    "no_eocd": "Un archivo no tiene registro de fin de directorio central ZIP — probablemente está truncado o no es un ZIP.",
+    "multi_disk": "El archivo afirma ser parte de un conjunto multidisco (spanned), que no está admitido. Vuelve a descargar los archivos ZIP originales.",
+    "corrupt_central_directory": "El directorio central del ZIP está dañado — el archivo está dañado o truncado.",
+    "truncated_central_directory": "El directorio central del ZIP está truncado — vuelve a descargar este archivo.",
+    "zip64_unsupported_structure": "Esta estructura ZIP64 no está admitida por el comprobador.",
+    "unknown_error": "El escaneo falló inesperadamente. Prueba con menos archivos o con un navegador de escritorio."
+  }
+}
   },
   "blogLayout": {
     "breadcrumbHome": "Inicio",
