@@ -63,6 +63,15 @@ export function parseArchiveName(name: string): ArchiveId {
   return { batch: null, index: null };
 }
 
+/**
+ * Stable anonymous label for a selected archive in privacy mode.
+ * Every report field (archives, items, warnings, CSV/JSON export) uses the
+ * same label for the same input, and the original file name never appears.
+ */
+export function archiveLabel(inputIndex: number): string {
+  return `Archive ${inputIndex + 1}`;
+}
+
 /* ------------------------------ path helpers ------------------------------ */
 
 function splitPath(name: string): { dir: string; base: string; ext: string } {
@@ -366,10 +375,13 @@ async function scanTakeoutInternal(inputs: ScanInput[], options: ScanOptions = {
     check();
     const input = inputs[inputIndex];
     const id = parseArchiveName(input.name);
+    // Privacy mode (default): replace the real file name with a stable
+    // "Archive N" label everywhere, and drop the batch identifier.
+    const label = privacyMode ? archiveLabel(inputIndex) : input.name;
     const report: ArchiveReport = {
-      name: input.name,
+      name: label,
       index: id.index,
-      batch: id.batch,
+      batch: privacyMode ? null : id.batch,
       entryCount: 0,
       mediaCount: 0,
       jsonCount: 0,
@@ -378,32 +390,32 @@ async function scanTakeoutInternal(inputs: ScanInput[], options: ScanOptions = {
       warnings: [],
     };
     try {
-      progress(done, inputs.length, `index:${input.name}`);
+      progress(done, inputs.length, `index:${label}`);
       const result = await indexZip(input.source, { maxEntries: budgets.maxEntriesPerArchive });
       report.entryCount = result.entries.length;
       report.zip64 = result.zip64 || result.entries.some((e) => e.zip64);
       report.warnings = result.warnings;
-      warnings.push(...result.warnings.map((w) => `${input.name}: ${w}`));
+      warnings.push(...result.warnings.map((w) => `${label}: ${w}`));
 
       const seenNames = new Map<string, number>();
       for (const entry of result.entries) {
         if (isUnsafePath(entry.name)) {
-          pushItem("unsafe_path", [entry.name], input.name);
+          pushItem("unsafe_path", [entry.name], label);
         }
         const n = seenNames.get(entry.name) ?? 0;
         seenNames.set(entry.name, n + 1);
         if (n === 1) {
-          pushItem("duplicate_entry", [entry.name], input.name);
+          pushItem("duplicate_entry", [entry.name], label);
         }
         if (entry.encrypted) {
-          pushItem("encrypted_entry", [entry.name], input.name);
+          pushItem("encrypted_entry", [entry.name], label);
           continue;
         }
         if (isJsonEntry(entry.name)) {
           report.jsonCount++;
           const base = splitPath(entry.name).base.toLowerCase();
           if (base === ".json") {
-            pushItem("invalid_json", [entry.name], input.name, { detail: "empty_base" });
+            pushItem("invalid_json", [entry.name], label, { detail: "empty_base" });
             continue;
           }
           jsonRecords.push({ archive: inputIndex, name: entry.name, entry });
@@ -416,7 +428,7 @@ async function scanTakeoutInternal(inputs: ScanInput[], options: ScanOptions = {
             crc: entry.crc32,
           });
         } else if (entry.compression === "unsupported") {
-          pushItem("unsupported_entry", [entry.name], input.name);
+          pushItem("unsupported_entry", [entry.name], label);
         }
         // other files (archive_metadata.csv, html) are ignored silently
       }
@@ -426,12 +438,12 @@ async function scanTakeoutInternal(inputs: ScanInput[], options: ScanOptions = {
       report.error = code;
       archives.push(report);
       done++;
-      progress(done, inputs.length, `error:${input.name}`);
+      progress(done, inputs.length, `error:${label}`);
       continue;
     }
     archives.push(report);
     done++;
-    progress(done, inputs.length, `indexed:${input.name}`);
+    progress(done, inputs.length, `indexed:${label}`);
   }
 
   /* ---- archive numbering analysis ---- */
@@ -566,7 +578,7 @@ async function scanTakeoutInternal(inputs: ScanInput[], options: ScanOptions = {
         creationTime: side.creationTime,
         dateSource: side.photoTakenTime !== null ? "photoTakenTime" : "creationTime",
         titleMatch: false,
-        detail: `title:${side.title}`,
+        detail: privacyMode ? "sidecar_title_differs_from_filename" : `title:${side.title}`,
       });
     }
     // happy-path matches are the norm and produce no per-item entry
@@ -676,7 +688,7 @@ async function scanTakeoutInternal(inputs: ScanInput[], options: ScanOptions = {
     }
     if (!conflict) {
       pushItem("same_name_different_content", group.map((g) => g.name), archives[group[0].archive]?.name ?? null, {
-        detail: `name:${base}`,
+        detail: privacyMode ? "same_base_name_different_content" : `name:${base}`,
       });
     }
   }

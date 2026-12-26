@@ -40581,6 +40581,7 @@
     "selectedFiles": "{count} archivo(s), {size} en total",
     "removeFile": "Quitar",
     "includePaths": "Incluir las rutas originales en el informe (por defecto: mínima exposición de datos)",
+    "pathsWarning": "Se incluyen los nombres de archivo originales y las rutas internas. Los informes exportados pueden contener información personal: revísalos antes de compartirlos.",
     "scanning": "Escaneando archivo {done}/{total}…",
     "scopeNote": "Este informe cubre solo los archivos ZIP que seleccionaste. No es una afirmación sobre tu biblioteca completa de Google Photos, y el contenido multimedia dentro de los archivos no fue verificado.",
     "noDeletionAdvice": "No borres nada en Google Photos basándote solo en este informe.",

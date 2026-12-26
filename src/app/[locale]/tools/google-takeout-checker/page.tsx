@@ -4,6 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import ToolLayout, { FAQ, RelatedTool } from "@/components/ToolLayout";
 import { reportToCsv, type ItemCategory, type ReportItem, type TakeoutReport } from "@/lib/takeout/core.ts";
+import {
+  createScanEventGate,
+  eventsForCancelledScan,
+  eventsForFailedScan,
+  eventsForFinishedScan,
+  eventsForReportDownload,
+  type TakeoutScanSource,
+} from "@/lib/takeout/analytics.ts";
 import type { WorkerResponse } from "@/lib/takeout/worker.ts";
 
 type Phase = "idle" | "scanning" | "ready" | "error";
@@ -62,6 +70,7 @@ export default function GoogleTakeoutCheckerPage() {
   const [files, setFiles] = useState<File[]>([]);
   const [privacyMode, setPrivacyMode] = useState(true);
   const [report, setReport] = useState<TakeoutReport | null>(null);
+  const [reportSource, setReportSource] = useState<TakeoutScanSource>("real");
   const [progress, setProgress] = useState<{ done: number; total: number; stage: string } | null>(null);
   const [filter, setFilter] = useState<ItemCategory | "all">("all");
   const [page, setPage] = useState(0);
@@ -69,7 +78,11 @@ export default function GoogleTakeoutCheckerPage() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const workerRef = useRef<Worker | null>(null);
-  const tracked = useRef({ open: false, completed: false, failed: false });
+  const tracked = useRef({ open: false });
+  // Demo archives vs user-selected files decide which analytics events fire.
+  const sourceRef = useRef<TakeoutScanSource>("real");
+  const gateRef = useRef(createScanEventGate());
+  const attemptRef = useRef(0);
 
   useEffect(() => {
     if (!tracked.current.open) {
@@ -89,6 +102,7 @@ export default function GoogleTakeoutCheckerPage() {
       setPhase("error");
       return;
     }
+    sourceRef.current = "real";
     setErrorKey(null);
     setPhase("idle");
     setReport(null);
@@ -104,6 +118,12 @@ export default function GoogleTakeoutCheckerPage() {
 
   const startScan = useCallback(() => {
     if (files.length === 0 || phase === "scanning") return;
+    const source = sourceRef.current;
+    const attempt = gateRef.current.begin();
+    attemptRef.current = attempt;
+    const emit = (events: string[]) => {
+      for (const ev of gateRef.current.settle(attempt, events)) trackEvent(ev);
+    };
     setPhase("scanning");
     setReport(null);
     setErrorKey(null);
@@ -118,30 +138,34 @@ export default function GoogleTakeoutCheckerPage() {
       } else if (msg.type === "done") {
         const r = msg.report as TakeoutReport;
         setReport(r);
+        setReportSource(source);
         setPhase("ready");
         setFilter("all");
         setPage(0);
         worker.terminate();
         workerRef.current = null;
-        trackEvent("scan_completed");
-        if (r.scope.archivesErrored > 0 || !r.scope.complete) {
-          // partial results are surfaced as such in the UI
-        }
+        emit(eventsForFinishedScan({
+          source,
+          complete: r.scope.complete,
+          aborted: r.scope.aborted,
+          archivesSelected: r.scope.archivesSelected,
+          archivesScanned: r.scope.archivesScanned,
+          archivesErrored: r.scope.archivesErrored,
+        }));
       } else {
         setPhase("error");
         setErrorKey(msg.code);
         worker.terminate();
         workerRef.current = null;
-        if (!tracked.current.failed) {
-          tracked.current.failed = true;
-        }
-        trackEvent("scan_failed");
+        emit(eventsForFailedScan());
       }
     };
     worker.onerror = () => {
       setPhase("error");
       setErrorKey("unknown_error");
-      trackEvent("scan_failed");
+      worker.terminate();
+      workerRef.current = null;
+      emit(eventsForFailedScan());
     };
     worker.postMessage({ type: "scan", files, privacyMode });
   }, [files, phase, privacyMode]);
@@ -152,13 +176,14 @@ export default function GoogleTakeoutCheckerPage() {
     setPhase("error");
     setErrorKey("aborted");
     setProgress(null);
-    trackEvent("scan_failed");
+    for (const ev of gateRef.current.settle(attemptRef.current, eventsForCancelledScan())) trackEvent(ev);
   }, []);
 
   const loadDemo = useCallback(async () => {
     const { buildDemoArchives } = await import("@/lib/takeout/demo.ts");
     const demos = buildDemoArchives();
     const demoFiles = await Promise.all(demos.map(async (d) => new File([d.blob], d.name, { type: "application/zip" })));
+    sourceRef.current = "demo";
     setFiles(demoFiles);
     setReport(null);
     setErrorKey(null);
@@ -198,8 +223,8 @@ export default function GoogleTakeoutCheckerPage() {
     a.download = kind === "json" ? "takeout-scan-report.json" : "takeout-scan-report.csv";
     a.click();
     URL.revokeObjectURL(url);
-    trackEvent("report_downloaded");
-  }, [report]);
+    for (const ev of eventsForReportDownload(reportSource)) trackEvent(ev);
+  }, [report, reportSource]);
 
   const totalSize = files.reduce((n, f) => n + f.size, 0);
 
@@ -297,6 +322,13 @@ export default function GoogleTakeoutCheckerPage() {
               {t("labels.includePaths")}
             </label>
           </div>
+        )}
+
+        {/* Explicit privacy warning when original paths are enabled */}
+        {(!privacyMode || (report && !report.scope.privacyMode)) && (
+          <p className="rounded-lg border border-orange-900/60 bg-orange-950/30 p-3 text-xs leading-relaxed text-orange-200/90" role="note">
+            {t("labels.pathsWarning")}
+          </p>
         )}
 
         {/* Scanning state */}

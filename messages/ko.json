@@ -40820,6 +40820,7 @@
     "selectedFiles": "{count}개 아카이브, 총 {size}",
     "removeFile": "제거",
     "includePaths": "보고서에 원본 경로 포함(기본값: 개인정보 노출 최소화)",
+    "pathsWarning": "원본 파일 이름과 내부 경로가 포함됩니다. 내보낸 보고서에는 개인 정보가 포함될 수 있으니 공유하기 전에 확인하세요.",
     "scanning": "아카이브 스캔 중 {done}/{total}…",
     "scopeNote": "이 보고서는 선택한 ZIP 파일만 다룹니다. 전체 Google Photos 라이브러리에 대한 판단이 아니며, 아카이브 내부의 미디어 내용은 검증되지 않았습니다.",
     "noDeletionAdvice": "이 보고서만을 근거로 Google Photos에서 파일을 삭제하지 마세요.",
