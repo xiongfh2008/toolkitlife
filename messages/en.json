@@ -70,7 +70,7 @@
     },
     "why": {
       "title": "Why ToolkitLife",
-      "intro": "ToolkitLife is a collection of 393 free online tools and calculators across 17 categories — from PDF converters and image editors to mortgage, BMI and tax calculators. Every tool works right in your browser: nothing to install and no account required.",
+      "intro": "ToolkitLife is a collection of 396 free online tools and calculators across 17 categories — from PDF converters and image editors to mortgage, BMI and tax calculators. Every tool works right in your browser: nothing to install and no account required.",
       "privacy": "Your files stay private: image, video and document tools process everything locally with <mdn>WebAssembly</mdn> — your data never leaves your device.",
       "i18n": "The site is available in English, Chinese, Japanese, Korean and Russian, and every tool page includes a step-by-step guide plus answers to common questions."
     },
@@ -2463,6 +2463,18 @@
         "description": "Convert 3MF files to STL locally in your browser, with 3D preview.",
         "category": "Utility",
         "icon": "🧊"
+      },
+      "google-takeout-checker": {
+  "name": "Google Takeout ZIP & Metadata Checker",
+  "description": "Check Takeout ZIPs for missing parts, JSON sidecars and conflicts — locally, before migrating photos.",
+  "category": "Utility",
+  "icon": "📦"
+},
+      "bun-compile-generator": {
+        "name": "Bun Compile Command Generator",
+        "description": "Generate bun build --compile commands for Windows, macOS and Linux, with cross-compile and AOT notes.",
+        "category": "Developer",
+        "icon": "🐹"
       }
     },
     "scenes": {
@@ -40581,7 +40593,244 @@
         "no_geometry": "This file contains no convertible geometry.",
         "timeout": "Processing took too long and was stopped. Try a smaller file."
       }
-    }
+    },
+    "bun-compile-generator": {
+  "metadata": {
+    "title": "Bun Compile Command Generator – Build JS & TS Executables | ToolkitLife",
+    "description": "Generate Bun build commands for Windows, macOS and Linux. Choose a target architecture and export reproducible commands locally."
+  },
+  "title": "Bun Compile Command Generator",
+  "description": "Assemble the exact bun build --compile or bun compile command for any officially supported target, copy it, download it as an .sh/.ps1 script, or export a build-only GitHub Actions workflow. Commands are generated locally in your browser — this tool never executes your code or uploads anything.",
+  "category": "Developer",
+  "keywords": ["bun compile", "bun build compile", "bun cross compile", "bun aot compiler", "bun compile command generator", "bun compile windows exe", "bun compile cross platform", "bun compile github actions", "javascript to exe", "typescript to executable"],
+  "guide": {
+    "howTo": {
+      "title": "How to generate a Bun compile command",
+      "items": [
+        "Enter your entry file path (for example ./index.ts) and the output executable name.",
+        "Pick the build mode: Standalone Executable for cross-platform builds, or AOT for Bun 1.5+ experimental machine-code compilation.",
+        "Select one or more targets — Windows, macOS or Linux on x64 or arm64.",
+        "Copy the command, download an .sh/.ps1 script, or export the GitHub Actions YAML and run it on your machine or CI runner."
+      ]
+    },
+    "intro": {
+      "title": "Generate reproducible Bun build commands",
+      "paragraphs": [
+        "The Bun bundler can turn a TypeScript or JavaScript entry file into a standalone executable that bundles your code together with a copy of the Bun runtime. The --target flag cross-compiles for another operating system or architecture, so a single bun build --compile --target=... command covers Windows, macOS and Linux.",
+        "Since Bun 1.5, the experimental bun compile command goes further and compiles your program ahead of time to machine code — but only for the platform the build runs on. This generator keeps the two modes apart and warns you when an AOT target needs a matching CI runner instead of pretending cross-platform AOT exists."
+      ]
+    },
+    "sections": [
+      {
+        "title": "Standalone executable vs experimental AOT",
+        "paragraphs": [
+          "bun build --compile (standalone) bundles your sources and the Bun runtime into one executable. It supports official cross-compilation to every target in the matrix above, accepts --minify, --sourcemap and --bytecode, and runs on machines without Bun installed.",
+          "bun compile (AOT, Bun 1.5+, experimental) type-checks your program and compiles reachable functions to machine code at build time. It builds for the platform it runs on only: building on one platform and deploying to another requires running the build on that platform (for example a matching CI runner) or falling back to bun build --compile --target=... Type errors stop an AOT build, and older Bun versions do not know the command at all."
+        ]
+      },
+      {
+        "title": "Windows output names",
+        "paragraphs": [
+          "For Windows targets Bun adds the .exe extension automatically when the output name lacks it. The generator shows the final output name explicitly so shell scripts stay unambiguous."
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "What does bun build --compile do?", "a": "It bundles your entry file, all imports and npm packages together with a copy of the Bun runtime into a single standalone executable. The result runs directly on the target platform without Bun or Node.js installed."},
+    {"q": "Can Bun cross-compile executables?", "a": "Yes — in standalone mode. bun build --compile --target=bun-linux-x64 built on Windows or macOS produces a working Linux binary, and the same works for every official target: Windows, macOS and Linux on x64 and arm64, plus musl variants for Linux."},
+    {"q": "What is bun compile (AOT) and when should I use it?", "a": "bun compile is the experimental ahead-of-time compiler introduced with Bun 1.5: it type-checks your program and compiles reachable code to machine code for faster starts. It builds for the platform it runs on only, so use it when you build and deploy on the same platform, or run it on a matching CI runner. It is experimental and not available in Bun versions before 1.5."},
+    {"q": "How do I build a Windows .exe with Bun?", "a": "Run bun build --compile --target=bun-windows-x64 ./index.ts --outfile myapp on any operating system. Bun appends .exe automatically when the output name lacks it; this generator shows myapp.exe explicitly."},
+    {"q": "Does this tool compile or run my JavaScript?", "a": "No. The page only assembles command strings from the official Bun documentation and validates the paths you type. Nothing is uploaded, nothing is executed, and no executable is produced here."},
+    {"q": "Which GitHub Actions workflow does the tool export?", "a": "A build-only, manually triggered (workflow_dispatch) workflow with contents: read permissions. Standalone mode cross-compiles all targets on one ubuntu-latest runner; AOT mode runs each target on a matching native runner. It uploads artifacts and never publishes releases or uses secrets."}
+  ],
+  "relatedTools": [
+    {"name": "JSON to TypeScript", "href": "/tools/json-to-typescript"},
+    {"name": "JWT Generator", "href": "/tools/jwt-generator"},
+    {"name": "HTML Viewer", "href": "/tools/html-viewer"}
+  ],
+  "labels": {
+    "entry": "Entry file",
+    "outfile": "Output name",
+    "mode": "Build mode",
+    "mode_standalone": "Standalone Executable",
+    "mode_standalone_hint": "bun build --compile with --target cross-compiles for every supported platform.",
+    "mode_aot": "AOT (Bun 1.5+ experimental)",
+    "mode_aot_hint": "bun compile builds machine code for the platform it runs on only.",
+    "targets": "Target platforms",
+    "os_windows": "Windows",
+    "os_macos": "macOS",
+    "os_linux": "Linux",
+    "shell": "Shell",
+    "shell_sh": "sh / bash",
+    "shell_ps1": "PowerShell",
+    "shell_text": "Plain text",
+    "advanced": "Advanced flags",
+    "bytecode_aot_note": "--bytecode applies to standalone (JIT) executables; AOT compiles to machine code instead.",
+    "aot_note": "bun compile (AOT) is experimental and only builds for the platform it runs on. For a different target, run this command on a matching machine or CI runner, or switch to Standalone mode for cross-compilation.",
+    "host_detected": "This browser looks like {os} {arch}, so AOT builds target that platform unless you change the mode or targets.",
+    "host_unknown": "The build platform could not be detected — check the notes below each command.",
+    "cross_platform_warning": "bun compile cannot produce {os} {arch} builds from another platform: run this on a matching runner (see the CI template) or use Standalone mode.",
+    "ci_title": "GitHub Actions template",
+    "ci_hint": "Build-only workflow: manual trigger, minimal permissions, uploads artifacts, no secrets and no publishing.",
+    "example_title": "Verified example (Bun 1.3.5, Windows x64)",
+    "example_command": "bun build --compile --target=bun-windows-x64 ./hello.ts --outfile myapp\n# [174ms] bundle 1 modules\n# [359ms] compile myapp.exe\n./myapp.exe",
+    "example_output": "Hello from ToolkitLife verify",
+    "limits": "This generator assembles command strings only. It does not compile code, execute inputs or accept project files. Input paths are validated locally (quotes, shell metacharacters and control characters are rejected) and never leave your browser. The GitHub Actions template builds and uploads artifacts only — review it before running it in your own repository."
+  },
+  "buttons": {
+    "copy": "Copy command",
+    "copied": "Copied!",
+    "download_sh": "Download .sh",
+    "download_ps1": "Download .ps1",
+    "download_txt": "Download .txt",
+    "ci_show": "Show YAML",
+    "ci_hide": "Hide YAML",
+    "ci_download": "Download YAML"
+  },
+  "errors": {
+    "entry_empty": "Enter an entry file path, for example ./index.ts.",
+    "entry_forbidden": "The entry path contains characters that are unsafe in a shell, such as quotes, $, ;, &, |, redirections or control characters. Remove them.",
+    "entry_leading_dash": "The entry path cannot start with a dash.",
+    "outfile_empty": "Enter an output name, for example myapp.",
+    "outfile_forbidden": "The output name contains characters that are unsafe in a shell. Use letters, digits, dots, dashes or underscores.",
+    "outfile_slash": "The output name must be a file name without path separators.",
+    "outfile_leading_dash": "The output name cannot start with a dash.",
+    "no_targets": "Select at least one target platform."
+  }
+},
+    "google-takeout-checker": {
+  "metadata": {
+    "title": "Google Takeout ZIP & Metadata Checker – Check Before Migration | ToolkitLife",
+    "description": "Check Google Photos Takeout ZIP files for missing parts, missing JSON sidecars and potential file conflicts. Runs locally without uploading or modifying photos."
+  },
+  "title": "Google Takeout ZIP & Metadata Checker",
+  "description": "Select the Takeout ZIP files of one export batch and scan them entirely in your browser: archive numbering, JSON sidecar coverage, suspected duplicates, album copies and path conflicts — with an explainable report you can export as CSV or JSON. Nothing is uploaded and no photo is decompressed.",
+  "category": "Utility",
+  "keywords": ["google takeout metadata checker", "google takeout zip checker", "google photos to immich", "google takeout photo metadata", "google photos migration checker", "google takeout missing json files", "google takeout duplicate photos", "google photos to nas"],
+  "guide": {
+    "howTo": {
+      "title": "How to check Google Takeout ZIP files",
+      "items": [
+        "Download the ZIP files of one Takeout export batch and select (or drag) them all here — together, so cross-package matching can work.",
+        "Click Scan. The tool reads only each ZIP's central directory and small JSON sidecars; media files are never decompressed or uploaded.",
+        "Review the summary cards: media and sidecar counts, media without JSON, orphan JSON, ambiguous matches, suspected duplicates, album copies and path conflicts.",
+        "Filter and inspect items, then export the report as CSV or JSON. Use it as a checklist before migrating to Immich, a NAS or a local library — not as a reason to delete anything."
+      ]
+    },
+    "intro": {
+      "title": "Check your Takeout archive before you migrate",
+      "paragraphs": [
+        "A Google Photos Takeout export arrives as several independent ZIP packages, and the extra metadata (title, photoTakenTime, album membership) often lives in small JSON sidecar files next to the media. Before moving to Immich, a NAS or any local library, it helps to know which photos lack sidecars, which JSONs are orphaned, and where names collide.",
+        "This checker reads only the ZIP central directory plus the JSON sidecar entries (with strict size budgets). It matches sidecars to media by path first and verifies the JSON title; index suffixes like \" (1)\" and edited variants are listed as review candidates instead of being paired silently. Google's own documentation notes original metadata may remain in the media files themselves — this report only describes the selected archives."
+      ]
+    },
+    "sections": [
+      {
+        "title": "What the report can and cannot tell you",
+        "paragraphs": [
+          "It can tell you: which archives were scanned and their numbering gaps (within the range you selected — a missing final package cannot be inferred), how many media and sidecar entries each archive contains, exact and normalized matches, ambiguous matches with candidate lists, same-name-size-CRC repeats (suspected duplicates), album copies, and same-path conflicts where size or CRC differ.",
+          "It cannot tell you: whether two photos are truly identical (V1 never reads media content, so confirmed duplicates are always 0 and no hash verification is done), whether the picture itself is intact, or whether your full Google Photos library is complete — only the ZIPs you selected were checked, and files inside archives that were never selected are out of scope."
+        ]
+      },
+      {
+        "title": "Dates in the report",
+        "paragraphs": [
+          "When a sidecar carries photoTakenTime, the report shows it as the capture date; creationTime is shown separately as a different field. Both are displayed in UTC (ISO 8601). File modification times are never used as a substitute for a capture date."
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "Does this tool upload my photos or JSON files?", "a": "No. Scanning runs in your browser (in a Web Worker). The tool reads the ZIP central directory of each selected archive and the small JSON sidecar entries; media bytes are never decompressed, and nothing leaves your device."},
+    {"q": "Why are so many JSON files in my Takeout export?", "a": "Google exports extra metadata — title, photoTakenTime, album membership — as small .json files next to the media (newer exports use .supplemental-metadata.json). Migration tools like Immich importers use them to restore original capture dates, so a missing sidecar can mean a lost date."},
+    {"q": "What does \"suspected duplicate\" mean here?", "a": "Two or more media entries with the same file name, size and CRC32 across the selected archives. Because V1 never reads media content, identical signature is not proof of identical pixels — that is why the report never claims confirmed duplicates."},
+    {"q": "What is the difference between photoTakenTime and creationTime?", "a": "photoTakenTime is the moment the photo was captured; creationTime is when the entry was created in Google's records. They can differ. This report shows them as separate UTC values and never replaces one with the other."},
+    {"q": "The report says a match is ambiguous — what should I do?", "a": "Ambiguous items list candidate sidecars or media (for example when \" (1)\" index suffixes or edited variants overlap). Open your archive, compare the JSON title field with the media name, and decide yourself — the tool deliberately does not guess for you."},
+    {"q": "Can this tool fix my metadata?", "a": "No. V1 only checks and reports. It does not modify files, write EXIF data, preview photos or import anything into Immich. Keep your Takeout archives unchanged."}
+  ],
+  "relatedTools": [
+    {"name": "ZIP Viewer", "href": "/tools/zip-viewer"},
+    {"name": "EXIF Viewer", "href": "/tools/exif-viewer"},
+    {"name": "Image File Size Checker", "href": "/tools/image-file-size"}
+  ],
+  "labels": {
+    "dropAria": "Choose or drop Takeout ZIP files",
+    "dropHint": "Select all ZIP files of one Takeout export batch",
+    "privacyNote": "Runs locally in your browser. No upload, no modification — media is never decompressed.",
+    "selectedFiles": "{count} archive(s), {size} in total",
+    "removeFile": "Remove",
+    "includePaths": "Include original paths in the report (default: minimized privacy)",
+    "scanning": "Scanning archive {done}/{total}…",
+    "scopeNote": "This report covers only the ZIP files you selected. It is not a statement about your complete Google Photos library, and media content inside the archives was not verified.",
+    "noDeletionAdvice": "Do not delete anything in Google Photos based on this report alone.",
+    "partialWarning": "The scan did not complete — these are partial results, not an all-clear.",
+    "missingArchives": "Archive numbers missing between the selected packages: {list}. Files in those packages were not checked. (A missing final package cannot be inferred.)",
+    "filterAria": "Filter items by category",
+    "filterAll": "All categories",
+    "candidates": "Candidates",
+    "photoTakenTime": "photoTakenTime",
+    "creationTime": "creationTime",
+    "noItems": "No items in this category.",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "mobileHint": "Tip: very large Takeout exports are best checked in a desktop browser. On phones, scan one or two archives at a time.",
+    "csvNote": "The CSV export escapes spreadsheet formula characters and never includes image data."
+  },
+  "buttons": {
+    "choose": "Choose ZIP files",
+    "loadDemo": "Load demo archives",
+    "downloadDemo": "Download demo ZIPs",
+    "scan": "Scan archives",
+    "cancel": "Cancel",
+    "downloadJson": "Download JSON report",
+    "downloadCsv": "Download CSV report"
+  },
+  "summary": {
+    "media": "Media entries",
+    "jsonSidecars": "JSON sidecars",
+    "matched": "Matched pairs",
+    "mediaWithoutJson": "Media without JSON",
+    "orphanJson": "Orphan JSON",
+    "ambiguous": "Ambiguous matches",
+    "invalidJson": "Invalid JSON",
+    "suspectedDuplicates": "Suspected duplicates",
+    "albumCopies": "Album copies",
+    "pathConflicts": "Path conflicts",
+    "titleMismatch": "Title mismatches",
+    "duplicateEntries": "Duplicate entries",
+    "confirmedDuplicates": "Confirmed duplicates (not assessed in V1)"
+  },
+  "categories": {
+    "media_without_json": "Media without JSON",
+    "orphan_json": "Orphan JSON",
+    "invalid_json": "Invalid JSON",
+    "json_without_dates": "JSON without dates",
+    "ambiguous_match": "Ambiguous match",
+    "title_mismatch": "Title mismatch",
+    "suspected_duplicate": "Suspected duplicate",
+    "album_copy": "Album copy",
+    "same_name_different_content": "Same name, different content",
+    "path_conflict": "Path conflict",
+    "duplicate_entry": "Duplicate entry",
+    "unsafe_path": "Unsafe path",
+    "encrypted_entry": "Encrypted entry",
+    "unsupported_entry": "Unsupported entry"
+  },
+  "errors": {
+    "no_zip_selected": "No .zip files were selected. Select the ZIP archives of one Takeout export batch.",
+    "too_many_archives": "Too many archives selected. Split the batch and scan in groups.",
+    "aborted": "The scan was cancelled. Partial results were discarded — run it again to get a report.",
+    "not_zip": "A selected file is not a ZIP archive.",
+    "too_small": "A selected file is too small to be a ZIP archive.",
+    "no_eocd": "A file has no ZIP end-of-central-directory record — it is probably truncated or not a ZIP.",
+    "multi_disk": "The archive claims to be part of a multi-disk (spanned) set, which is not supported. Re-download the original ZIP files.",
+    "corrupt_central_directory": "The ZIP central directory is corrupt — the archive is damaged or truncated.",
+    "truncated_central_directory": "The ZIP central directory is truncated — re-download this archive.",
+    "zip64_unsupported_structure": "This ZIP64 structure is not supported by the checker.",
+    "unknown_error": "The scan failed unexpectedly. Try fewer archives or a desktop browser."
+  }
+}
   },
   "blogLayout": {
     "breadcrumbHome": "Home",

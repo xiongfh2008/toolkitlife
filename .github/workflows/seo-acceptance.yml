@@ -140,7 +140,7 @@ jobs:
               expect(page.locator('a[href="/en/tools/word-counter"]').first).to_be_visible()
               search.fill("")
               navigate(page, page.locator('section[aria-labelledby="directory-heading"] a[href="/en/tools"]'), "/en/tools")
-              assert len(set(page.locator('a[href^="/en/tools/"]').evaluate_all("(links) => links.map(x => x.getAttribute('href'))"))) == 393
+              assert len(set(page.locator('a[href^="/en/tools/"]').evaluate_all("(links) => links.map(x => x.getAttribute('href'))"))) == 396
               fit(page, "desktop directory")
               navigate(page, page.locator('a[href="/en/categories/image-tools"]').first, "/en/categories/image-tools")
               assert len(set(page.locator('a[href^="/en/tools/"]').evaluate_all("(links) => links.map(x => x.getAttribute('href'))"))) == 100

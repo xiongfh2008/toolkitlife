@@ -70,7 +70,7 @@
     },
     "why": {
       "title": "ToolkitLife을 선택해야 하는 이유",
-      "intro": "ToolkitLife는 PDF 변환, 이미지 편집부터 주택담보대출·BMI·세금 계산기까지 17개 카테고리의 393개 무료 온라인 도구를 제공합니다. 모든 도구는 브라우저에서 바로 실행되며 설치나 가입이 필요 없습니다.",
+      "intro": "ToolkitLife는 PDF 변환, 이미지 편집부터 주택담보대출·BMI·세금 계산기까지 17개 카테고리의 396개 무료 온라인 도구를 제공합니다. 모든 도구는 브라우저에서 바로 실행되며 설치나 가입이 필요 없습니다.",
       "privacy": "파일은 안전하게 보호됩니다. 이미지·동영상·문서 도구는 <mdn>WebAssembly</mdn>로 브라우저 안에서만 처리되며 데이터는 기기를 벗어나지 않습니다.",
       "i18n": "사이트는 한국어·영어·중국어·일본어·러시아어 5개 언어를 지원하며, 각 도구 페이지에 사용 가이드와 FAQ를 제공합니다."
     },
@@ -2463,7 +2463,14 @@
         "description": "브라우저에서 3MF 파일을 STL로 로컬 변환합니다. 3D 미리보기 지원.",
         "category": "유틸리티",
         "icon": "🧊"
-      }
+      },
+      "google-takeout-checker": {
+  "name": "Google Takeout ZIP & Metadata Checker",
+  "description": "이전 전에 로컬에서 Takeout ZIP의 누락된 패키지, JSON 사이드카, 충돌 가능성을 확인합니다.",
+  "category": "유틸리티",
+  "icon": "📦"
+},
+      "bun-compile-generator": {"name": "Bun Compile Command Generator", "description": "Windows·macOS·Linux용 bun build --compile 명령을 생성하며 크로스 컴파일과 AOT 안내를 제공합니다.", "category": "Developer", "icon": "🐹"}
     },
     "scenes": {
       "all": "전체",
@@ -40645,7 +40652,244 @@
         "no_geometry": "이 파일에는 변환 가능한 지오메트리가 없습니다.",
         "timeout": "처리가 너무 오래 걸려 중단되었습니다. 더 작은 파일로 시도해 보세요."
       }
-    }
+    },
+    "bun-compile-generator": {
+  "metadata": {
+    "title": "Bun Compile Command Generator – JS·TS 실행 파일 빌드 | ToolkitLife",
+    "description": "Windows, macOS, Linux용 Bun 빌드 명령을 생성합니다. 대상 아키텍처를 선택하고 재현 가능한 명령을 로컬에서 내보내세요."
+  },
+  "title": "Bun Compile Command Generator",
+  "description": "공식 지원 대상 플랫폼에 맞는 bun build --compile 또는 bun compile 명령을 조립하고, 복사하거나 .sh/.ps1 스크립트로 내려받거나 빌드 전용 GitHub Actions 워크플로로 내보낼 수 있습니다. 명령은 브라우저에서 로컬로 생성됩니다 — 이 도구는 코드를 실행하거나 무엇이든 업로드하지 않습니다.",
+  "category": "Developer",
+  "keywords": ["bun compile", "bun build compile", "bun cross compile", "bun aot compiler", "bun compile command generator", "bun compile windows exe", "bun compile cross platform", "bun compile github actions", "javascript to exe", "typescript to executable"],
+  "guide": {
+    "howTo": {
+      "title": "Bun compile 명령 생성 방법",
+      "items": [
+        "엔트리 파일 경로(예: ./index.ts)와 출력 실행 파일 이름을 입력합니다.",
+        "빌드 모드를 선택합니다: 크로스 플랫폼 빌드에는 스탠드얼론 실행 파일, Bun 1.5+ 실험적 머신 코드 컴파일에는 AOT를 선택합니다.",
+        "대상 플랫폼을 하나 이상 선택합니다 — x64 또는 arm64의 Windows, macOS, Linux.",
+        "명령을 복사하거나 .sh/.ps1 스크립트를 내려받거나 GitHub Actions YAML을 내보낸 뒤 로컬 머신이나 CI 러너에서 실행합니다."
+      ]
+    },
+    "intro": {
+      "title": "재현 가능한 Bun 빌드 명령 생성",
+      "paragraphs": [
+        "Bun 번들러는 TypeScript 또는 JavaScript 엔트리 파일을, 코드와 Bun 런타임 사본을 함께 묶은 스탠드얼론 실행 파일로 만들 수 있습니다. --target 플래그는 다른 운영 체제나 아키텍처로 크로스 컴파일하므로 bun build --compile --target=... 명령 하나로 Windows, macOS, Linux를 모두 커버합니다.",
+        "Bun 1.5부터 실험적 bun compile 명령은 한 단계 더 나아가 프로그램을 머신 코드로 사전(AOT) 컴파일합니다 — 다만 빌드가 실행되는 플랫폼에서만 가능합니다. 이 생성기는 두 모드를 구분하고, 크로스 플랫폼 AOT가 존재한다고 가정하는 대신 AOT 대상에 맞는 CI 러너가 필요할 때 경고를 표시합니다."
+      ]
+    },
+    "sections": [
+      {
+        "title": "스탠드얼론 실행 파일 vs 실험적 AOT",
+        "paragraphs": [
+          "bun build --compile(스탠드얼론)은 소스 코드와 Bun 런타임을 하나의 실행 파일로 묶습니다. 위 매트릭스의 모든 대상으로 공식 크로스 컴파일을 지원하고, --minify, --sourcemap, --bytecode 옵션을 받으며, Bun이 설치되지 않은 머신에서도 실행됩니다.",
+          "bun compile(AOT, Bun 1.5+, 실험적)은 빌드 시점에 프로그램의 타입을 검사하고 도달 가능한 함수를 머신 코드로 컴파일합니다. 실행되는 플랫폼에 대해서만 빌드합니다. 한 플랫폼에서 빌드해 다른 플랫폼에 배포하려면 해당 플랫폼에서 빌드를 실행하거나(예: 맞는 CI 러너) bun build --compile --target=...으로 폴백해야 합니다. 타입 오류가 있으면 AOT 빌드가 중단되며, 구버전 Bun에서는 이 명령 자체를 인식하지 못합니다."
+        ]
+      },
+      {
+        "title": "Windows 출력 이름",
+        "paragraphs": [
+          "Windows 대상에서는 출력 이름에 .exe 확장자가 없으면 Bun이 자동으로 붙입니다. 생성기는 최종 출력 이름을 명시적으로 보여 주므로 셸 스크립트가 모호해지지 않습니다."
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "bun build --compile은 무엇을 하나요?", "a": "엔트리 파일과 모든 import, npm 패키지를 Bun 런타임 사본과 함께 하나의 스탠드얼론 실행 파일로 묶습니다. 결과물은 Bun이나 Node.js 없이도 대상 플랫폼에서 바로 실행됩니다."},
+    {"q": "Bun은 실행 파일을 크로스 컴파일할 수 있나요?", "a": "네 — 스탠드얼론 모드에서 가능합니다. Windows나 macOS에서 빌드한 bun build --compile --target=bun-linux-x64는 정상 동작하는 Linux 바이너리를 만들어 내며, 모든 공식 대상(x64/arm64의 Windows, macOS, Linux와 Linux musl 변형)에서 동일하게 작동합니다."},
+    {"q": "bun compile(AOT)은 무엇이며 언제 사용해야 하나요?", "a": "bun compile은 Bun 1.5에 도입된 실험적 AOT(ahead-of-time) 컴파일러로, 프로그램의 타입을 검사하고 도달 가능한 코드를 머신 코드로 컴파일해 더 빠른 시작을 제공합니다. 실행되는 플랫폼에 대해서만 빌드하므로 같은 플랫폼에서 빌드와 배포를 함께 하거나 맞는 CI 러너에서 실행할 때 사용하세요. 실험적 기능이며 Bun 1.5 미만 버전에서는 사용할 수 없습니다."},
+    {"q": "Bun으로 Windows .exe를 빌드하려면 어떻게 하나요?", "a": "어떤 운영 체제에서든 bun build --compile --target=bun-windows-x64 ./index.ts --outfile myapp을 실행합니다. 출력 이름에 .exe가 없으면 Bun이 자동으로 붙이며, 이 생성기는 myapp.exe를 명시적으로 보여 줍니다."},
+    {"q": "이 도구가 제 JavaScript를 컴파일하거나 실행하나요?", "a": "아니요. 이 페이지는 공식 Bun 문서를 기준으로 명령 문자열을 조립하고 입력한 경로의 유효성을 검사할 뿐입니다. 아무것도 업로드되지 않고, 실행되지 않으며, 실행 파일도 만들어지지 않습니다."},
+    {"q": "이 도구는 어떤 GitHub Actions 워크플로를 내보내나요?", "a": "빌드 전용, 수동 트리거(workflow_dispatch) 방식이며 contents: read 권한만 가진 워크플로입니다. 스탠드얼론 모드는 하나의 ubuntu-latest 러너에서 모든 대상을 크로스 컴파일하고, AOT 모드는 각 대상을 맞는 네이티브 러너에서 실행합니다. 아티팩트를 업로드할 뿐 릴리스를 게시하거나 시크릿을 사용하지 않습니다."}
+  ],
+  "relatedTools": [
+    {"name": "JSON을 TypeScript로 변환", "href": "/tools/json-to-typescript"},
+    {"name": "JWT 생성기", "href": "/tools/jwt-generator"},
+    {"name": "HTML 뷰어", "href": "/tools/html-viewer"}
+  ],
+  "labels": {
+    "entry": "엔트리 파일",
+    "outfile": "출력 이름",
+    "mode": "빌드 모드",
+    "mode_standalone": "스탠드얼론 실행 파일",
+    "mode_standalone_hint": "bun build --compile에 --target을 붙이면 지원되는 모든 플랫폼으로 크로스 컴파일합니다.",
+    "mode_aot": "AOT (Bun 1.5+ 실험적)",
+    "mode_aot_hint": "bun compile은 실행되는 플랫폼용 머신 코드만 빌드합니다.",
+    "targets": "대상 플랫폼",
+    "os_windows": "Windows",
+    "os_macos": "macOS",
+    "os_linux": "Linux",
+    "shell": "셸",
+    "shell_sh": "sh / bash",
+    "shell_ps1": "PowerShell",
+    "shell_text": "일반 텍스트",
+    "advanced": "고급 플래그",
+    "bytecode_aot_note": "--bytecode는 스탠드얼론(JIT) 실행 파일에 적용되며, AOT는 대신 머신 코드로 컴파일합니다.",
+    "aot_note": "bun compile(AOT)은 실험적이며 실행되는 플랫폼에 대해서만 빌드합니다. 다른 대상이 필요하면 맞는 머신이나 CI 러너에서 이 명령을 실행하거나, 크로스 컴파일을 위해 스탠드얼론 모드로 전환하세요.",
+    "host_detected": "이 브라우저는 {os} {arch}로 보입니다. 모드나 대상을 변경하지 않으면 AOT 빌드는 해당 플랫폼을 대상으로 합니다.",
+    "host_unknown": "빌드 플랫폼을 감지하지 못했습니다 — 각 명령 아래의 안내를 확인하세요.",
+    "cross_platform_warning": "bun compile은 다른 플랫폼에서 {os} {arch} 빌드를 만들 수 없습니다. 맞는 러너에서 실행하거나(CI 템플릿 참고) 스탠드얼론 모드를 사용하세요.",
+    "ci_title": "GitHub Actions 템플릿",
+    "ci_hint": "빌드 전용 워크플로: 수동 트리거, 최소 권한, 아티팩트 업로드, 시크릿·게시 없음.",
+    "example_title": "검증된 예시 (Bun 1.3.5, Windows x64)",
+    "example_command": "bun build --compile --target=bun-windows-x64 ./hello.ts --outfile myapp\n# [174ms] bundle 1 modules\n# [359ms] compile myapp.exe\n./myapp.exe",
+    "example_output": "Hello from ToolkitLife verify",
+    "limits": "이 생성기는 명령 문자열만 조립합니다. 코드를 컴파일하거나 입력을 실행하거나 프로젝트 파일을 받지 않습니다. 입력 경로는 로컬에서 검증되며(따옴표, 셸 메타 문자, 제어 문자는 거부됨) 브라우저를 벗어나지 않습니다. GitHub Actions 템플릿은 빌드와 아티팩트 업로드만 수행하므로, 자신의 저장소에서 실행하기 전에 내용을 검토하세요."
+  },
+  "buttons": {
+    "copy": "명령 복사",
+    "copied": "복사됨!",
+    "download_sh": ".sh 내려받기",
+    "download_ps1": ".ps1 내려받기",
+    "download_txt": ".txt 내려받기",
+    "ci_show": "YAML 보기",
+    "ci_hide": "YAML 숨기기",
+    "ci_download": "YAML 내려받기"
+  },
+  "errors": {
+    "entry_empty": "엔트리 파일 경로를 입력하세요(예: ./index.ts).",
+    "entry_forbidden": "엔트리 경로에 따옴표, $, ;, &, |, 리디렉션, 제어 문자처럼 셸에서 안전하지 않은 문자가 포함되어 있습니다. 제거하세요.",
+    "entry_leading_dash": "엔트리 경로는 대시(-)로 시작할 수 없습니다.",
+    "outfile_empty": "출력 이름을 입력하세요(예: myapp).",
+    "outfile_forbidden": "출력 이름에 셸에서 안전하지 않은 문자가 포함되어 있습니다. 영문자, 숫자, 점, 대시, 밑줄만 사용하세요.",
+    "outfile_slash": "출력 이름은 경로 구분자 없이 파일 이름이어야 합니다.",
+    "outfile_leading_dash": "출력 이름은 대시(-)로 시작할 수 없습니다.",
+    "no_targets": "대상 플랫폼을 하나 이상 선택하세요."
+  }
+},
+    "google-takeout-checker": {
+  "metadata": {
+    "title": "Google Takeout ZIP & Metadata Checker – 마이그레이션 전 확인 | ToolkitLife",
+    "description": "Google Photos Takeout ZIP 파일의 누락된 분할 패키지, 누락된 JSON 사이드카, 잠재적인 파일 충돌을 점검합니다. 사진을 업로드하거나 수정하지 않고 로컬에서 실행됩니다."
+  },
+  "title": "Google Takeout ZIP & Metadata Checker",
+  "description": "한 번의 내보내기 배치에 해당하는 Takeout ZIP 파일을 모두 선택하면 브라우저에서 전체를 스캔합니다: 아카이브 번호 매기기, JSON 사이드카 포함 여부, 의심 중복, 앨범 복사본, 경로 충돌까지 — CSV 또는 JSON으로 내보낼 수 있는 이해하기 쉬운 보고서로 결과를 제공합니다. 아무것도 업로드되지 않으며 사진도 압축 해제되지 않습니다.",
+  "category": "유틸리티",
+  "keywords": ["google takeout 메타데이터 검사", "google takeout zip 검사", "google photos immich 이전", "google takeout 사진 메타데이터", "google photos 이전 검사", "google takeout json 파일 누락", "google takeout 중복 사진", "google photos nas 이전"],
+  "guide": {
+    "howTo": {
+      "title": "Google Takeout ZIP 파일 확인 방법",
+      "items": [
+        "한 번의 Takeout 내보내기 배치에 해당하는 ZIP 파일을 모두 내려받아 이곳에 함께 선택(또는 드래그)하세요 — 함께 선택해야 패키지 간 대조가 가능합니다.",
+        "아카이브 스캔 버튼을 클릭하세요. 도구는 각 ZIP의 중앙 디렉터리와 작은 JSON 사이드카만 읽으며, 미디어 파일은 압축 해제되거나 업로드되지 않습니다.",
+        "요약 카드를 확인하세요: 미디어와 사이드카 수, JSON 없는 미디어, 고아 JSON, 모호한 매칭, 의심 중복, 앨범 복사본, 경로 충돌.",
+        "항목을 필터링하고 살펴본 뒤 보고서를 CSV 또는 JSON으로 내보내세요. Immich, NAS 또는 로컬 라이브러리로 이전하기 전 체크리스트로 활용하세요 — 무언가를 삭제하는 근거로 사용하지 마세요."
+      ]
+    },
+    "intro": {
+      "title": "마이그레이션 전에 Takeout 아카이브를 점검하세요",
+      "paragraphs": [
+        "Google Photos Takeout 내보내기는 여러 개의 독립적인 ZIP 패키지로 전달되며, 추가 메타데이터(제목, photoTakenTime, 앨범 소속)는 미디어 옆의 작은 JSON 사이드카 파일에 담기는 경우가 많습니다. Immich, NAS 또는 로컬 라이브러리로 옮기기 전에 어떤 사진에 사이드카가 없는지, 어떤 JSON이 짝을 잃었는지, 어디에서 이름이 충돌하는지 알아두면 도움이 됩니다.",
+        "이 검사기는 ZIP 중앙 디렉터리와 JSON 사이드카 항목만 읽습니다(엄격한 크기 한도 내에서). 사이드카를 미디어와 먼저 경로 기준으로 매칭하고 JSON 제목을 검증하며, \" (1)\" 같은 색인 접미사나 -edited 변형 파일은 조용히 짝지어지지 않고 검토 대상으로 표시됩니다. Google의 공식 문서에도 원본 메타데이터가 미디어 파일 자체에 남아 있을 수 있다고 나와 있습니다 — 이 보고서는 선택한 아카이브에 대해서만 설명합니다."
+      ]
+    },
+    "sections": [
+      {
+        "title": "보고서가 알려주는 것과 알려주지 않는 것",
+        "paragraphs": [
+          "알 수 있는 것: 스캔된 아카이브와 번호 공백(선택한 범위 내에서만 — 마지막 패키지가 누락된 경우 추론할 수 없음), 각 아카이브에 포함된 미디어 및 사이드카 항목 수, 정확한 매칭과 정규화된 매칭, 후보 목록이 있는 모호한 매칭, 이름·크기·CRC32가 같은 반복 항목(의심 중복), 앨범 복사본, 크기 또는 CRC32가 다른 동일 경로 충돌.",
+          "알 수 없는 것: 두 사진이 실제로 동일한지 여부(V1은 미디어 내용을 읽지 않으므로 확정된 중복은 항상 0이며 해시 검증도 수행하지 않음), 사진 자체가 손상되지 않았는지 여부, 전체 Google Photos 라이브러리가 완전한지 여부 — 선택한 ZIP만 검사되었으며, 선택하지 않은 아카이브 내부의 파일은 범위 밖입니다."
+        ]
+      },
+      {
+        "title": "보고서의 날짜",
+        "paragraphs": [
+          "사이드카에 photoTakenTime이 있으면 보고서는 이를 촬영 날짜로 표시하고, creationTime은 별도 필드로 표시합니다. 둘 다 UTC(ISO 8601)로 표시됩니다. 파일 수정 시간은 촬영 날짜 대신 사용되지 않습니다."
+        ]
+      }
+    ]
+  },
+  "faqs": [
+    {"q": "이 도구가 내 사진이나 JSON 파일을 업로드하나요?", "a": "아니요. 스캔은 브라우저에서(Web Worker로) 실행됩니다. 도구는 선택한 각 아카이브의 ZIP 중앙 디렉터리와 작은 JSON 사이드카 항목만 읽으며, 미디어 바이트는 압축 해제되지 않고 어떤 데이터도 기기를 떠나지 않습니다."},
+    {"q": "Takeout 내보내기에 JSON 파일이 왜 이렇게 많나요?", "a": "Google은 추가 메타데이터 — 제목, photoTakenTime, 앨범 소속 — 를 미디어 옆의 작은 .json 파일로 내보냅니다(최근 내보내기는 .supplemental-metadata.json을 사용). Immich 가져오기 같은 이전 도구는 이 파일로 원본 촬영 날짜를 복원하므로, 사이드카가 없으면 날짜가 사라질 수 있습니다."},
+    {"q": "여기서 \"의심 중복\"은 무엇을 의미하나요?", "a": "선택한 아카이브 전체에서 파일 이름, 크기, CRC32가 모두 같은 미디어 항목이 둘 이상인 경우입니다. V1은 미디어 내용을 읽지 않으므로 시그니처가 같다고 해서 픽셀까지 같다고 확신할 수 없습니다 — 그래서 보고서는 확정된 중복을 주장하지 않습니다."},
+    {"q": "photoTakenTime과 creationTime의 차이는 무엇인가요?", "a": "photoTakenTime은 사진이 촬영된 시각이고, creationTime은 Google 기록에서 항목이 생성된 시각입니다. 두 값은 다를 수 있습니다. 이 보고서는 두 값을 별개의 UTC 값으로 표시하며 서로 대체하지 않습니다."},
+    {"q": "보고서가 매칭이 모호하다고 표시합니다 — 어떻게 해야 하나요?", "a": "모호한 항목에는 후보 사이드카나 미디어가 나열됩니다(예: \" (1)\" 색인 접미사나 -edited 변형이 겹치는 경우). 아카이브를 열어 JSON 제목 필드와 미디어 이름을 직접 비교하고 스스로 판단하세요 — 이 도구는 의도적으로 대신 추측하지 않습니다."},
+    {"q": "이 도구가 메타데이터를 수정해 주나요?", "a": "아니요. V1은 점검과 보고만 수행합니다. 파일을 수정하거나, EXIF 데이터를 쓰거나, 사진을 미리 보거나, Immich로 가져오지 않습니다. Takeout 아카이브는 원래 상태로 유지하세요."}
+  ],
+  "relatedTools": [
+    {"name": "ZIP 뷰어", "href": "/tools/zip-viewer"},
+    {"name": "EXIF 뷰어", "href": "/tools/exif-viewer"},
+    {"name": "이미지 파일 크기 조정", "href": "/tools/image-file-size"}
+  ],
+  "labels": {
+    "dropAria": "Takeout ZIP 파일 선택 또는 드롭",
+    "dropHint": "한 번의 Takeout 내보내기 배치에 해당하는 ZIP 파일을 모두 선택하세요",
+    "privacyNote": "브라우저에서 로컬로 실행됩니다. 업로드 없음, 수정 없음 — 미디어는 압축 해제되지 않습니다.",
+    "selectedFiles": "{count}개 아카이브, 총 {size}",
+    "removeFile": "제거",
+    "includePaths": "보고서에 원본 경로 포함(기본값: 개인정보 노출 최소화)",
+    "scanning": "아카이브 스캔 중 {done}/{total}…",
+    "scopeNote": "이 보고서는 선택한 ZIP 파일만 다룹니다. 전체 Google Photos 라이브러리에 대한 판단이 아니며, 아카이브 내부의 미디어 내용은 검증되지 않았습니다.",
+    "noDeletionAdvice": "이 보고서만을 근거로 Google Photos에서 파일을 삭제하지 마세요.",
+    "partialWarning": "스캔이 완료되지 않았습니다 — 이는 부분 결과이며 이상 없음을 의미하지 않습니다.",
+    "missingArchives": "선택한 패키지 사이에서 누락된 아카이브 번호: {list}. 해당 패키지의 파일은 검사되지 않았습니다. (마지막 패키지가 누락된 경우 추론할 수 없습니다.)",
+    "filterAria": "카테고리별로 항목 필터링",
+    "filterAll": "모든 카테고리",
+    "candidates": "후보",
+    "photoTakenTime": "photoTakenTime",
+    "creationTime": "creationTime",
+    "noItems": "이 카테고리에 항목이 없습니다.",
+    "prevPage": "이전",
+    "nextPage": "다음",
+    "mobileHint": "팁: 매우 큰 Takeout 내보내기는 데스크톱 브라우저에서 확인하는 것이 좋습니다. 휴대폰에서는 한 번에 한두 개의 아카이브만 스캔하세요.",
+    "csvNote": "CSV 내보내기는 스프레드시트 수식 문자를 이스케이프 처리하며 이미지 데이터는 절대 포함하지 않습니다."
+  },
+  "buttons": {
+    "choose": "ZIP 파일 선택",
+    "loadDemo": "데모 아카이브 불러오기",
+    "downloadDemo": "데모 ZIP 내려받기",
+    "scan": "아카이브 스캔",
+    "cancel": "취소",
+    "downloadJson": "JSON 보고서 내려받기",
+    "downloadCsv": "CSV 보고서 내려받기"
+  },
+  "summary": {
+    "media": "미디어 항목",
+    "jsonSidecars": "JSON 사이드카",
+    "matched": "매칭된 쌍",
+    "mediaWithoutJson": "JSON 없는 미디어",
+    "orphanJson": "고아 JSON",
+    "ambiguous": "모호한 매칭",
+    "invalidJson": "잘못된 JSON",
+    "suspectedDuplicates": "의심 중복",
+    "albumCopies": "앨범 복사본",
+    "pathConflicts": "경로 충돌",
+    "titleMismatch": "제목 불일치",
+    "duplicateEntries": "중복 항목",
+    "confirmedDuplicates": "확정 중복(V1에서는 평가하지 않음)"
+  },
+  "categories": {
+    "media_without_json": "JSON 없는 미디어",
+    "orphan_json": "고아 JSON",
+    "invalid_json": "잘못된 JSON",
+    "json_without_dates": "날짜 없는 JSON",
+    "ambiguous_match": "모호한 매칭",
+    "title_mismatch": "제목 불일치",
+    "suspected_duplicate": "의심 중복",
+    "album_copy": "앨범 복사본",
+    "same_name_different_content": "이름은 같고 내용이 다름",
+    "path_conflict": "경로 충돌",
+    "duplicate_entry": "중복 항목",
+    "unsafe_path": "안전하지 않은 경로",
+    "encrypted_entry": "암호화된 항목",
+    "unsupported_entry": "지원되지 않는 항목"
+  },
+  "errors": {
+    "no_zip_selected": ".zip 파일이 선택되지 않았습니다. 한 번의 Takeout 내보내기 배치에 해당하는 ZIP 아카이브를 선택하세요.",
+    "too_many_archives": "선택한 아카이브가 너무 많습니다. 배치를 나누어 그룹별로 스캔하세요.",
+    "aborted": "스캔이 취소되었습니다. 부분 결과는 버려졌습니다 — 보고서를 받으려면 다시 실행하세요.",
+    "not_zip": "선택한 파일 중 ZIP 아카이브가 아닌 파일이 있습니다.",
+    "too_small": "선택한 파일 중 ZIP 아카이브로 보기에는 너무 작은 파일이 있습니다.",
+    "no_eocd": "한 파일에 ZIP 중앙 디렉터리 끝(EOCD) 레코드가 없습니다 — 파일이 잘렸거나 ZIP이 아닐 가능성이 높습니다.",
+    "multi_disk": "이 아카이브는 지원되지 않는 멀티 디스크(분할) 세트의 일부로 표시됩니다. 원본 ZIP 파일을 다시 내려받으세요.",
+    "corrupt_central_directory": "ZIP 중앙 디렉터리가 손상되었습니다 — 아카이브가 손상되었거나 잘렸습니다.",
+    "truncated_central_directory": "ZIP 중앙 디렉터리가 잘렸습니다 — 이 아카이브를 다시 내려받으세요.",
+    "zip64_unsupported_structure": "이 ZIP64 구조는 검사기에서 지원되지 않습니다.",
+    "unknown_error": "스캔이 예기치 않게 실패했습니다. 아카이브 수를 줄이거나 데스크톱 브라우저에서 시도하세요."
+  }
+}
   },
   "blogLayout": {
     "breadcrumbHome": "홈",
