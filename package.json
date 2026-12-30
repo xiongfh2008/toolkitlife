@@ -14,7 +14,8 @@
     "test:address": "node scripts/test-address-integration.mjs",
     "test:3mf": "node scripts/test-3mf.mjs",
     "test:bun": "node scripts/test-bun-compile.mjs",
-    "test:takeout": "node scripts/test-takeout.mjs"
+    "test:takeout": "node scripts/test-takeout.mjs",
+    "test:bank-statement": "node scripts/test-bank-statement.mjs"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",
@@ -65,6 +66,7 @@
     "@types/three": "^0.185.4",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "pdfjs-dist": "^4.10.38",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

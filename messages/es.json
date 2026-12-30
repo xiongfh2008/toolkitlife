@@ -2472,6 +2472,13 @@
   "icon": "📦"
 },
       "bun-compile-generator": {"name": "Bun Compile Command Generator", "description": "Genera comandos bun build --compile para Windows, macOS y Linux, con notas de compilación cruzada y AOT.", "category": "Developer", "icon": "🐹"}
+    ,
+      "bank-statement-converter": {
+        "name": "Convertidor de extractos bancarios",
+        "description": "Convierte extractos bancarios PDF basados en texto en una tabla editable y descarga CSV o XLSX nativo — todo en tu navegador.",
+        "category": "Finanzas",
+        "icon": "🏦"
+      }
     },
     "scenes": {
       "all": "Todas",
@@ -40652,6 +40659,255 @@
     "unknown_error": "El escaneo falló inesperadamente. Prueba con menos archivos o con un navegador de escritorio."
   }
 }
+  ,
+    "bank-statement-converter": {
+      "metadata": {
+        "title": "Convertidor de extractos bancarios — PDF a CSV y Excel (XLSX) gratis y privado",
+        "description": "Convierte extractos bancarios PDF basados en texto a CSV o Excel (XLSX) en tu navegador. Sin subir archivos, sin cuenta y sin muro de pago por páginas. Revisa filas, cuadra el saldo y exporta de forma segura."
+      },
+      "title": "Convertidor de extractos bancarios",
+      "description": "Extrae transacciones de extractos bancarios PDF basados en texto a una tabla editable, comprueba el saldo acumulado y descarga CSV o Excel (XLSX). Todo se procesa localmente en tu navegador: tu extracto nunca se sube.",
+      "category": "Finanzas",
+      "keywords": [
+        "convertidor de extractos bancarios",
+        "extracto bancario a excel",
+        "extracto bancario a csv",
+        "convertir extracto bancario pdf",
+        "pdf a excel extracto bancario",
+        "analizador de extractos bancarios"
+      ],
+      "relatedTools": [
+        {
+          "name": "Convertidor de PDF a Word",
+          "href": "/tools/pdf-to-word"
+        },
+        {
+          "name": "Combinar PDF",
+          "href": "/tools/merge-pdf"
+        },
+        {
+          "name": "Validador de IBAN",
+          "href": "/tools/iban-validator"
+        }
+      ],
+      "related": [
+        {
+          "name": "Convertidor de PDF a Word"
+        },
+        {
+          "name": "Combinar PDF"
+        },
+        {
+          "name": "Validador de IBAN"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "Convierte un extracto bancario PDF en una hoja editable",
+          "paragraphs": [
+            "Los extractos bancarios suelen llegar en PDF, pero los datos de las transacciones son difíciles de reutilizar en un programa de contabilidad o en una hoja de cálculo. Esta herramienta lee la capa de texto del PDF, reconstruye las filas a partir de la posición real del texto y te ofrece una tabla editable que puedes exportar a CSV o Excel (XLSX).",
+            "A diferencia de los conversores que suben archivos, el documento nunca sale de tu dispositivo: el análisis del PDF, la comprobación de saldos y la exportación se ejecutan en el navegador. Es práctico para extractos con datos financieros personales."
+          ]
+        },
+        "howTo": {
+          "title": "Cómo convertir un extracto bancario PDF",
+          "items": [
+            "Arrastra un extracto bancario PDF basado en texto al recuadro superior o pulsa «Probar ejemplo» para verlo con un extracto sintético. Si el PDF está protegido con contraseña, introdúcela localmente cuando se pida.",
+            "Espera mientras se leen las páginas en tu navegador. La herramienta detecta la fila de encabezados, reconstruye cada transacción desde las coordenadas del texto y descarta encabezados y pies de página repetidos.",
+            "Revisa la tabla editable. Corrige fechas, descripciones o importes si hace falta, elimina las filas que no sean transacciones y haz clic en cualquier fila para ver su origen en la página del PDF.",
+            "Comprueba el panel de saldo (saldo inicial + ingresos − gastos frente al saldo final) y descarga CSV o Excel (XLSX). Las fechas e importes se exportan como celdas tipadas reales y las celdas de texto del CSV se protegen contra inyección de fórmulas."
+          ]
+        },
+        "sections": [
+          {
+            "title": "Qué se analiza",
+            "paragraphs": [
+              "Funciona con PDF que tienen una capa de texto real, como los que se descargan de la banca en línea. Detecta columnas como Date (fecha), Description (descripción), Debit (cargo), Credit (abono), Amount (importe) y Balance (saldo), y admite diseños habituales: columnas separadas de cargo y abono o una sola columna de importe con otra de saldo.",
+              "Las descripciones que continúan en otra línea o en la página anterior se unen en una sola transacción. Los encabezados, pies y números de página repetidos se omiten. Las filas cuya fecha o importe no se pudo analizar se conservan con una advertencia para que puedas corregirlas en lugar de perderlas."
+            ]
+          },
+          {
+            "title": "Comprobación de saldo y advertencias",
+            "paragraphs": [
+              "Cuando el extracto muestra saldo inicial y final, la herramienta recalcula final = inicial + ingresos − gastos e indica la diferencia. Si solo hay una columna de importe, se usa la cadena de saldos para deducir si cada fila es entrada o salida de dinero.",
+              "Las fechas ambiguas (por ejemplo, 03/04/2024, que puede ser 3 de abril o 4 de marzo), los importes ausentes y los saltos en la cadena de saldos se marcan con advertencias. Tus ediciones se aplican de inmediato a la comprobación y a la exportación."
+            ]
+          },
+          {
+            "title": "Limitaciones que debes conocer",
+            "paragraphs": [
+              "No es OCR: los escaneos y los PDF que solo contienen imágenes no tienen capa de texto y no se pueden convertir; la herramienta te avisará cuando ocurra. Esta versión admite hasta 200 páginas y 40 MB por archivo, y no aplica muro de pago ni límite de páginas de pago.",
+              "Las heurísticas pueden fallar en diseños poco habituales. Compara siempre los totales con el extracto original antes de usar los datos para impuestos o contabilidad. Esta herramienta es independiente y no está afiliada a ningún banco, Excel, QuickBooks ni Xero."
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "¿Se sube mi extracto bancario a un servidor?",
+          "answer": "No. El PDF se lee íntegramente en tu navegador con un extractor de texto del lado del cliente. Solo se descarga de un CDN la librería de PDF; los datos del extracto, el texto extraído, las contraseñas y las transacciones nunca salen de tu dispositivo. Al cerrar la pestaña se borra todo."
+        },
+        {
+          "question": "¿Puedo convertir un extracto escaneado o una foto?",
+          "answer": "En esta versión no. Los documentos escaneados y las fotos solo contienen imágenes sin capa de texto, y este conversor no usa OCR. Si tu PDF no tiene texto seleccionable, verás un mensaje claro indicando que no es compatible."
+        },
+        {
+          "question": "¿Funciona con extractos PDF protegidos con contraseña?",
+          "answer": "Sí. Si el PDF está cifrado, la página te pedirá la contraseña y el archivo se descifra localmente en tu navegador. La contraseña no se guarda ni se envía a ningún sitio. Si te equivocas, la herramienta te pedirá intentarlo de nuevo."
+        },
+        {
+          "question": "¿Qué formatos puedo exportar y los números son reales en Excel?",
+          "answer": "Puedes descargar CSV UTF-8 (con BOM) o XLSX nativo generado en tu navegador. En Excel las fechas son celdas de fecha reales, los importes y saldos son celdas numéricas que puedes sumar, y la fila de encabezados está inmovilizada con filtro. Las celdas de texto del CSV llevan un prefijo para que las hojas de cálculo no las ejecuten como fórmulas, mientras que los importes negativos siguen siendo números negativos."
+        },
+        {
+          "question": "¿Es gratis este convertidor? ¿Qué límites tiene?",
+          "answer": "Es gratis, sin registro y sin muro de pago por páginas. Para que el navegador siga respondiendo, cada archivo se limita a 40 MB y 200 páginas. No hay cuota de número de archivos ni marcas de agua en las exportaciones."
+        },
+        {
+          "question": "¿Está afiliada esta herramienta a Excel, QuickBooks, Xero o algún banco?",
+          "answer": "No. Es una utilidad independiente sin afiliación con ningún banco, Excel, QuickBooks ni Xero. Solo escribe archivos CSV y XLSX estándar —no se conecta a ningún servicio de contabilidad— y conviene revisar el resultado antes de importarlo en cualquier parte."
+        }
+      ],
+      "labels": {
+        "dropTitle": "Suelta aquí tu extracto bancario PDF",
+        "dropHint": "Haz clic o arrastra un extracto bancario PDF basado en texto",
+        "privacyLocal": "Procesado localmente en tu navegador — el archivo nunca se sube",
+        "sampleNote": "¿No tienes un extracto a mano? «Probar ejemplo» carga un extracto sintético generado en tu navegador.",
+        "supportedTitle": "Ten en cuenta",
+        "supportedText": "PDF basados en texto de la banca en línea (texto seleccionable).",
+        "supportedScanned": "No se admiten escaneos ni PDF solo con imágenes — esta versión no incluye OCR.",
+        "supportedSize": "Hasta 40 MB y 200 páginas por archivo, gratis y sin muro de pago por páginas.",
+        "passwordTitle": "Este PDF está protegido con contraseña",
+        "passwordHint": "Introduce la contraseña del PDF. Solo se usa para descifrar el archivo localmente y nunca se guarda ni se envía.",
+        "passwordPlaceholder": "Contraseña del PDF",
+        "passwordPrivacy": "El descifrado ocurre en tu navegador. La contraseña se descarta al cerrar o cambiar el archivo.",
+        "parsingTitle": "Leyendo tu extracto…",
+        "filenameLabel": "Archivo",
+        "parsingPage": "Página {page} de {total}",
+        "warningsTitle": "Advertencias",
+        "noWarnings": "Sin advertencias",
+        "clickRowHint": "Haz clic en una fila para resaltar su zona en la página del PDF. Haz clic de nuevo para cerrar.",
+        "previewTitle": "Vista del origen",
+        "previewPage": "página {page}",
+        "closePreview": "Cerrar",
+        "rendering": "Dibujando la página…",
+        "mobileHint": "En pantallas pequeñas, desplaza la tabla hacia los lados para editar importes o eliminar filas.",
+        "noRows": "No quedan filas. Usa «Deshacer cambios» para restaurar la tabla analizada."
+      },
+      "buttons": {
+        "chooseFile": "Elegir PDF",
+        "trySample": "Probar ejemplo",
+        "removeFile": "Quitar archivo",
+        "submitPassword": "Desbloquear PDF",
+        "cancel": "Cancelar",
+        "exportCsv": "Descargar CSV",
+        "exportXlsx": "Descargar Excel (XLSX)",
+        "resetEdits": "Deshacer cambios",
+        "changeFile": "Otro archivo",
+        "deleteRow": "Eliminar"
+      },
+      "errors": {
+        "not_pdf": "Ese archivo no parece un PDF. Elige un extracto bancario en PDF.",
+        "too_large": "Este PDF supera los 40 MB. Elige un archivo más pequeño.",
+        "empty_pdf": "Este PDF está vacío o no tiene páginas que leer.",
+        "scanned_no_text": "No se encontró texto seleccionable en estas páginas. Parece un escaneo o un PDF basado en imágenes, que requiere OCR — no compatible en esta versión.",
+        "no_transactions": "El PDF tiene texto, pero no se encontraron filas de transacciones con fechas e importes. Puede que el diseño no esté admitido.",
+        "wrong_password": "La contraseña no es correcta. Revísala e inténtalo de nuevo.",
+        "corrupt_pdf": "No se pudo abrir este PDF. Puede que esté dañado.",
+        "too_many_pages": "Este PDF tiene más de 200 páginas, por encima del límite por archivo.",
+        "aborted": "Se canceló el procesamiento.",
+        "load_failed": "No se pudo cargar el lector de PDF. Comprueba tu conexión e inténtalo de nuevo.",
+        "unknown_error": "Algo salió mal al leer este archivo. Prueba con otro PDF."
+      },
+      "table": {
+        "date": "Fecha",
+        "description": "Descripción",
+        "amount": "Importe",
+        "balance": "Saldo",
+        "page": "Página",
+        "warnings": "Advertencias",
+        "actions": "Acciones",
+        "datePlaceholder": "AAAA-MM-DD",
+        "altDate": "o {date}",
+        "descriptionPlaceholder": "Descripción",
+        "amountPlaceholder": "0.00",
+        "amountHint": "Usa el signo menos para salidas, p. ej. -25.00, y sin signo para entradas.",
+        "invalidAmount": "Importe no válido — no aplicado",
+        "pagePrefix": "p.",
+        "deleteAria": "Eliminar esta fila"
+      },
+      "warnings": {
+        "ambiguous_date": "Fecha ambigua",
+        "year_inferred": "Año deducido",
+        "date_parse_failed": "Sin fecha",
+        "amount_ambiguous": "Importe ambiguo",
+        "direction_ambiguous": "Dirección dudosa",
+        "missing_amount": "Sin importe",
+        "columns_inferred": "Columnas deducidas",
+        "balance_chain_mismatch": "Salto de saldo"
+      },
+      "warningHints": {
+        "ambiguous_date": "Esta fecha puede leerse en dos órdenes (día/mes o mes/día). Confírmala con el extracto.",
+        "year_inferred": "El extracto no muestra el año de esta fecha. Se dedujo del período del extracto o de otras filas.",
+        "date_parse_failed": "No se encontró una fecha válida antes de la descripción. Introduce la fecha (AAAA-MM-DD) para corregirla.",
+        "amount_ambiguous": "El importe aparece en más de una columna. Comprueba qué valor es el importe de la transacción.",
+        "direction_ambiguous": "No queda claro si es entrada o salida de dinero. Escribe el importe con signo menos para las salidas y fijar la dirección.",
+        "missing_amount": "No se encontró importe para esta fila. Introdúcelo con signo menos si es una salida, o elimina la fila.",
+        "columns_inferred": "El PDF no tenía encabezados de columna reconocibles, así que las columnas se asignaron por posición y número de columnas de importe.",
+        "balance_chain_mismatch": "El saldo no coincide con el saldo anterior más este importe. Revisa el importe o si falta alguna fila."
+      },
+      "balance": {
+        "title": "Comprobación de saldo",
+        "statusOk": "Cuadra",
+        "statusMismatch": "No cuadra",
+        "statusIncomplete": "Incompleto",
+        "statusUnavailable": "No disponible",
+        "opening": "Saldo inicial",
+        "credits": "Entradas",
+        "debits": "Salidas",
+        "expected": "Saldo final esperado",
+        "closing": "Saldo final",
+        "difference": "Diferencia",
+        "unchecked": "Filas sin importe",
+        "chainMismatches": "Saltos de saldo",
+        "derivedOpening": "El saldo inicial se dedujo del saldo y el importe de la primera fila.",
+        "closingFromRow": "El saldo final se tomó de la última fila de transacción porque el extracto no lo mostraba aparte.",
+        "okNote": "El saldo inicial más las entradas menos las salidas coincide con el saldo final del extracto.",
+        "mismatchNote": "Los totales no coinciden con el saldo final. Revisa las filas marcadas o corrige importes antes de exportar.",
+        "incompleteNote": "Algunas filas no tienen importe o dirección, así que la comprobación no puede completarse. Corrige esas filas para terminarla.",
+        "unavailableNote": "El extracto no muestra suficiente información de saldo para comprobarlo. Aun así puedes revisar y exportar las filas."
+      },
+      "summary": {
+        "rows": "Filas",
+        "pages": "Páginas",
+        "edited": "Editadas",
+        "deleted": "Eliminadas"
+      },
+      "privacy": {
+        "title": "Informe de privacidad — qué se procesó localmente",
+        "note": "Estos contadores son los únicos datos que esta herramienta podría enviar a analítica. No incluyen nombre de archivo, número de cuenta, descripciones, importes ni fechas.",
+        "yes": "Sí",
+        "no": "No",
+        "fields": {
+          "pages": "Páginas leídas",
+          "rows": "Transacciones",
+          "creditRows": "Filas de entradas",
+          "debitRows": "Filas de salidas",
+          "unknownDirectionRows": "Filas sin dirección",
+          "warningTotal": "Total de advertencias",
+          "warningCodes": "Tipos de advertencia",
+          "balance": "Comprobación de saldo",
+          "headerFound": "Encabezado detectado",
+          "columnsInferred": "Columnas deducidas",
+          "editedRows": "Filas editadas",
+          "passwordUsed": "Contraseña usada"
+        }
+      },
+      "notes": {
+        "independent": "Herramienta independiente — no está afiliada a ningún banco, Excel, QuickBooks ni Xero, y no se conecta a tu banco ni a software de contabilidad.",
+        "verify": "El análisis es automático y puede contener errores. Compara siempre los totales con el extracto original antes de usar los datos para impuestos o contabilidad."
+      }
+    }
   },
   "blogLayout": {
     "breadcrumbHome": "Inicio",
