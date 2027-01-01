@@ -1820,6 +1820,11 @@ Description: Fetch and download the favicon of any website instantly by entering
 URL: https://toolkitlife.com/en/tools/wifi-qrcode
 Description: Generate a QR code that shares your WiFi password. Scan to connect instantly.
 
+### PNG to SVG Converter
+
+URL: https://toolkitlife.com/en/tools/png-to-svg
+Description: Vectorize PNG, JPG or WebP images into real, editable SVG shapes — locally in your browser.
+
 ## Audio Tools
 
 ### Audio Cutter

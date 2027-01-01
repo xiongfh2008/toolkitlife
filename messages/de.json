@@ -2483,6 +2483,13 @@
         "category": "Finance",
         "icon": "🏦"
       }
+    ,
+      "png-to-svg": {
+        "name": "PNG to SVG Converter",
+        "description": "Vectorize PNG, JPG or WebP images into real, editable SVG shapes — locally in your browser.",
+        "category": "Image",
+        "icon": "✏️"
+      }
     },
     "scenes": {
       "all": "All",
@@ -40857,6 +40864,158 @@
       "notes": {
         "independent": "Independent tool — not affiliated with any bank, Excel, QuickBooks or Xero. It does not connect to your bank or accounting software.",
         "verify": "Parsing is automatic and may contain mistakes. Always compare totals with the original statement before using the data for taxes or bookkeeping."
+      }
+    }
+  ,
+    "png-to-svg": {
+      "metadata": {
+        "title": "PNG to SVG Converter — Image Vectorizer, Free & Private",
+        "description": "Convert PNG, JPG or WebP into a real, editable vector SVG in your browser. No upload, no account, no watermark. Recolor shapes, group them by color and download the SVG."
+      },
+      "title": "PNG to SVG Converter",
+      "description": "Vectorize a PNG, JPG or WebP into a real, editable SVG — actual paths you can recolor and open in Figma, Illustrator or Inkscape. Everything runs locally in your browser; your image is never uploaded.",
+      "category": "Image",
+      "keywords": [
+        "png to svg",
+        "image vectorizer",
+        "image to svg converter",
+        "jpg to svg",
+        "convert png to svg",
+        "vectorize image",
+        "raster to vector",
+        "svg tracer"
+      ],
+      "relatedTools": [
+        {
+          "name": "SVG to Image",
+          "href": "/tools/svg-to-image"
+        },
+        {
+          "name": "SVG Preview & Editor",
+          "href": "/tools/svg-preview"
+        },
+        {
+          "name": "Image to Base64",
+          "href": "/tools/image-to-base64"
+        }
+      ],
+      "related": [
+        {
+          "name": "SVG to Image"
+        },
+        {
+          "name": "SVG Preview & Editor"
+        },
+        {
+          "name": "Image to Base64"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "Real vector shapes, not a picture inside an SVG",
+          "paragraphs": [
+            "Many online converters simply wrap your bitmap in an <image> tag — the file is still made of pixels and looks blurry when scaled. This tool actually traces your picture: it quantizes the colors, follows the edges of every color region and rebuilds them as smooth <path> shapes grouped by color.",
+            "The result is a genuine vector graphic you can open in Figma, Illustrator or Inkscape and edit freely: change any color, delete shapes, restyle outlines. Tracing, recoloring and export all happen locally in your browser — your image is never uploaded anywhere."
+          ]
+        },
+        "howTo": {
+          "title": "How to convert an image to SVG",
+          "items": [
+            "Drop a PNG, JPG or WebP into the box above, or click Try sample to trace a sample logo generated in your browser.",
+            "Pick a preset: Logo & icons for flat graphics, Photo for pictures with many colors, or Line art for black-and-white drawings. Adjust the color count, smoothing and detail to taste.",
+            "Compare the original and the traced SVG side by side. Use the palette panel to recolor any shape — the SVG updates instantly.",
+            "Download the SVG for design tools, or render it back to a PNG at 512, 1024 or 2048 px for crisp exports at any size."
+          ]
+        },
+        "sections": [
+          {
+            "title": "How the tracing works",
+            "paragraphs": [
+              "The image is first scaled to the chosen detail resolution (512–2048 px on the long side) and its colors are quantized into a palette. For every palette color, connected regions are extracted and their outlines are fitted with line and quadratic curve segments, keeping corners sharp for logos and allowing smoother curves for photos.",
+              "Each color becomes a named <g> group that stacks in the original paint order, so overlapping shapes keep their layering. Fully transparent areas are detected and skipped, which removes the background of transparent PNGs automatically instead of tracing a big invisible rectangle."
+            ]
+          },
+          {
+            "title": "Tips and limits",
+            "paragraphs": [
+              "Logos, icons, lettering and flat illustrations trace beautifully. Photos with gradients need many more shapes, so the SVG gets larger — raise the color count and smoothing for those, and consider whether a photo really needs to be a vector.",
+              "Tracing is an approximation, not a magic redraw: very small images and thin anti-aliased edges may come out slightly wobbly. Increase the detail setting for finer results. The traced SVG is best reviewed at the size you plan to use it."
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Is this a real vector SVG, or just a picture inside one?",
+          "answer": "Real vector shapes. Every color region is rebuilt as SVG <path> geometry grouped by color — there is no embedded <image> element. You can open the file in Figma, Illustrator, Inkscape or any code editor and edit shapes, colors and groups directly."
+        },
+        {
+          "question": "Which images work best?",
+          "answer": "Logos, icons, lettering, diagrams and flat illustrations give the cleanest results. Photos can be traced too, but they need many more shapes, so the file grows quickly. Use the Photo preset with more colors and smoothing enabled for those."
+        },
+        {
+          "question": "Is my image uploaded to a server?",
+          "answer": "No. Decoding, tracing, recoloring and export all run locally in your browser. Nothing is sent to any server, there is no account and no watermark. Turn off your Wi-Fi and it still works."
+        },
+        {
+          "question": "Can I recolor the shapes before downloading?",
+          "answer": "Yes. The palette panel lists every color with its shape count. Change any swatch and the SVG preview updates instantly; the original color stays shown so you can always restore it. Transparent backgrounds are listed too — they are removed from the output automatically."
+        },
+        {
+          "question": "Can I export PNG or JPG from the traced SVG?",
+          "answer": "You can render the traced SVG back to a PNG at 512, 1024 or 2048 px wide, right in the browser. Because it is a vector, the render stays sharp at any of those sizes — useful for favicons, print proofs or app icons."
+        }
+      ],
+      "labels": {
+        "dropTitle": "Drop your image here",
+        "dropHint": "Click or drag a PNG, JPG or WebP",
+        "privacyLocal": "Processed locally in your browser — the image is never uploaded",
+        "sampleNote": "No image handy? Try sample traces a sample logo generated in your browser.",
+        "supportedTitle": "Good to know",
+        "supportedText": "Supports PNG, JPG, WebP, GIF and BMP images.",
+        "bestFor": "Best results with logos, icons and flat illustrations; photos need many more shapes.",
+        "tracing": "Tracing your image…",
+        "presetLabel": "Preset",
+        "presetLogo": "Logo & icons",
+        "presetPhoto": "Photo",
+        "presetLineart": "Line art",
+        "colorsLabel": "Colors",
+        "smoothingLabel": "Smooth edges",
+        "detailLabel": "Detail",
+        "newImage": "New image",
+        "previewOriginal": "Original",
+        "previewVector": "Traced SVG"
+      },
+      "buttons": {
+        "chooseFile": "Choose image",
+        "trySample": "Try sample",
+        "downloadSvg": "Download SVG",
+        "downloadPng": "Download PNG",
+        "resetColors": "Reset colors"
+      },
+      "errors": {
+        "unsupported_type": "That file is not a supported image. Please choose a PNG, JPG, WebP, GIF or BMP.",
+        "too_large": "This image is larger than 30 MB. Please choose a smaller file.",
+        "decode_failed": "This image could not be decoded. It may be corrupted or in an unsupported format.",
+        "empty_image": "This image has no pixels to trace.",
+        "trace_failed": "Tracing failed for this image. Try a different detail setting or another image."
+      },
+      "results": {
+        "colors": "Colors",
+        "paths": "Paths",
+        "dimensions": "Size",
+        "fileSize": "SVG size",
+        "transparentRemoved": "Transparent background removed",
+        "time": "Trace time"
+      },
+      "palette": {
+        "title": "Palette",
+        "hint": "Change a color to recolor every shape in that group. Transparent areas are skipped in the output.",
+        "transparent": "Transparent (removed)"
+      },
+      "notes": {
+        "editHint": "The downloaded SVG contains grouped <path> shapes you can edit in Figma, Illustrator, Inkscape or any text editor.",
+        "verify": "Tracing approximates your image. Check the preview at the size you plan to use before relying on the output."
       }
     }
   },
