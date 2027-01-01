@@ -1151,6 +1151,11 @@ Description: Check any SWIFT/BIC code and look up the bank, city and country beh
 URL: https://toolkitlife.com/en/tools/iban-validator
 Description: Validate an International Bank Account Number for 90+ countries.
 
+### Bank Statement Converter
+
+URL: https://toolkitlife.com/en/tools/bank-statement-converter
+Description: Convert text-based PDF bank statements into editable tables and download CSV or native XLSX — locally in your browser.
+
 ## Health Tools
 
 ### BMI Calculator

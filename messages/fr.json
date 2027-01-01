@@ -2476,6 +2476,13 @@
         "category": "Developer",
         "icon": "🐹"
       }
+    ,
+      "bank-statement-converter": {
+        "name": "Bank Statement Converter",
+        "description": "Convert text-based PDF bank statements into editable tables and download CSV or native XLSX — locally in your browser.",
+        "category": "Finance",
+        "icon": "🏦"
+      }
     },
     "scenes": {
       "all": "All",
@@ -40603,6 +40610,255 @@
     "unknown_error": "The scan failed unexpectedly. Try fewer archives or a desktop browser."
   }
 }
+  ,
+    "bank-statement-converter": {
+      "metadata": {
+        "title": "Bank Statement Converter — PDF to CSV & Excel (XLSX) Free, Private",
+        "description": "Convert text-based PDF bank statements to CSV or Excel (XLSX) right in your browser. No upload, no account, no page limit. Review parsed rows, balance check and formula-safe export."
+      },
+      "title": "Bank Statement Converter",
+      "description": "Extract transactions from text-based PDF bank statements into an editable table, verify the running balance, and download CSV or Excel (XLSX). Everything runs locally in your browser — your statement is never uploaded.",
+      "category": "Finance",
+      "keywords": [
+        "bank statement converter",
+        "bank statement to excel",
+        "bank statement to csv",
+        "pdf bank statement converter",
+        "convert bank statement pdf",
+        "bank statement parser"
+      ],
+      "relatedTools": [
+        {
+          "name": "PDF to Word Converter",
+          "href": "/tools/pdf-to-word"
+        },
+        {
+          "name": "Merge PDF Online",
+          "href": "/tools/merge-pdf"
+        },
+        {
+          "name": "IBAN Validator",
+          "href": "/tools/iban-validator"
+        }
+      ],
+      "related": [
+        {
+          "name": "PDF to Word Converter"
+        },
+        {
+          "name": "Merge PDF Online"
+        },
+        {
+          "name": "IBAN Validator"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "Turn a PDF bank statement into a spreadsheet you can edit",
+          "paragraphs": [
+            "Bank statements usually arrive as PDFs, but the transaction data inside is hard to reuse in accounting software or a spreadsheet. This converter reads the text layer of a PDF bank statement, rebuilds the rows from the actual text positions, and gives you an editable table you can export as CSV or Excel (XLSX).",
+            "Unlike upload-based converters, the file never leaves your device: PDF parsing, balance checking and export all run in your browser. That makes it practical for statements that contain personal financial data."
+          ]
+        },
+        "howTo": {
+          "title": "How to convert a bank statement PDF",
+          "items": [
+            "Drop a text-based PDF bank statement into the box above, or click Try sample to see how it works with a synthetic statement. If the PDF is password-protected, enter the password locally when asked.",
+            "Wait while the pages are read in your browser. The tool detects the header row, rebuilds each transaction from text coordinates, and filters out repeated page headers and footers.",
+            "Review the editable table. Correct dates, descriptions or amounts if needed, delete rows that are not transactions, and click any row to see where it came from on the original PDF page.",
+            "Check the balance panel (opening balance + credits − debits vs closing balance), then download CSV or Excel (XLSX). Dates and amounts are exported as real typed cells, and CSV text cells are protected against formula injection."
+          ]
+        },
+        "sections": [
+          {
+            "title": "What gets parsed",
+            "paragraphs": [
+              "The tool supports PDFs that contain a real text layer — the kind downloaded from online banking. It looks for columns labelled Date, Description, Debit, Credit, Amount and Balance, and handles common statement layouts such as separate debit/credit columns or a single signed Amount column with a running Balance column.",
+              "Lines that wrap onto a second row or continue from a previous page are merged into one transaction. Repeated page headers, footers and page numbers are skipped. Rows whose date or amount could not be parsed are still kept, flagged with a warning so you can fix them instead of silently losing them."
+            ]
+          },
+          {
+            "title": "Balance check and warnings",
+            "paragraphs": [
+              "When the statement shows an opening and closing balance, the tool recomputes closing = opening + credits − debits and reports the difference. If the statement only has a single Amount column, the running balance chain is used to infer whether each row is money in or money out.",
+              "Ambiguous dates (like 03/04/2024, which could be 3 April or 4 March), missing amounts and broken balance chains are marked with warnings. Your edits are re-applied immediately to the balance check and export."
+            ]
+          },
+          {
+            "title": "Limitations you should know",
+            "paragraphs": [
+              "This is not OCR: scanned images and photo-only PDFs contain no text layer and cannot be converted — the tool will tell you when that happens. Multi-page statements are supported up to 200 pages and 40 MB in this version, and no page limit or paywall is applied for free use.",
+              "Parsing heuristics can still misread unusual layouts. Always compare the exported totals against the statement before you rely on the data for taxes or bookkeeping. This tool is independent and is not affiliated with any bank, Excel, QuickBooks or Xero."
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Is my bank statement uploaded to a server?",
+          "answer": "No. The PDF is read entirely in your browser using a client-side PDF text extractor. Only the PDF library itself is fetched from a CDN; the statement bytes, extracted text, passwords and transactions never leave your device. Closing the tab clears everything."
+        },
+        {
+          "question": "Can I convert a scanned bank statement or a photo of one?",
+          "answer": "Not in this version. Scanned documents and photos contain only images without a text layer, and this converter does not use OCR. If your PDF has no selectable text, the tool shows a clear message explaining that it is not supported."
+        },
+        {
+          "question": "Does it work with password-protected PDF statements?",
+          "answer": "Yes. If a PDF is encrypted, you will be asked for the password in the page and the file is decrypted locally in your browser. The password is not stored or sent anywhere. If you enter a wrong password, the tool asks you to try again."
+        },
+        {
+          "question": "Which formats can I export, and are the numbers real numbers in Excel?",
+          "answer": "You can download UTF-8 CSV (with BOM) or native XLSX generated in your browser. In the Excel file, dates are real date cells, amounts and balances are numeric cells you can sum, and the header row is frozen with a filter. Text cells in CSV are prefixed so spreadsheet apps cannot execute them as formulas, while negative amounts stay negative numbers."
+        },
+        {
+          "question": "Is this bank statement converter free? What are the limits?",
+          "answer": "It is free with no sign-up and no page paywall. To keep the browser responsive, a single file is limited to 40 MB and 200 pages. There is no file count quota, and no watermark is added to exports."
+        },
+        {
+          "question": "Is this tool affiliated with Excel, QuickBooks, Xero or any bank?",
+          "answer": "No. It is an independent utility with no affiliation with any bank, Excel, QuickBooks or Xero. It only writes plain CSV and standard XLSX files — it does not connect to any accounting service — and you should review the output before importing it anywhere."
+        }
+      ],
+      "labels": {
+        "dropTitle": "Drop your bank statement PDF here",
+        "dropHint": "Click or drag a text-based PDF bank statement",
+        "privacyLocal": "Processed locally in your browser — the file is never uploaded",
+        "sampleNote": "No statement handy? Try sample loads a synthetic statement generated in your browser.",
+        "supportedTitle": "Good to know",
+        "supportedText": "Text-based PDFs from online banking (selectable text).",
+        "supportedScanned": "Scanned images and photo-only PDFs are not supported — OCR is not included in this version.",
+        "supportedSize": "Up to 40 MB and 200 pages per file, free with no page paywall.",
+        "passwordTitle": "This PDF is password-protected",
+        "passwordHint": "Enter the PDF password. It is used only to decrypt the file locally and is never stored or sent.",
+        "passwordPlaceholder": "PDF password",
+        "passwordPrivacy": "Decryption happens in your browser. The password is discarded when you close or change the file.",
+        "parsingTitle": "Reading your statement…",
+        "filenameLabel": "File",
+        "parsingPage": "Page {page} of {total}",
+        "warningsTitle": "Warnings",
+        "noWarnings": "No warnings",
+        "clickRowHint": "Click a row to highlight its source area on the PDF page. Click again to close.",
+        "previewTitle": "Source preview",
+        "previewPage": "page {page}",
+        "closePreview": "Close",
+        "rendering": "Rendering page…",
+        "mobileHint": "On a small screen, scroll the table sideways to edit amounts and delete rows.",
+        "noRows": "No rows left. Use Reset edits to restore the parsed table."
+      },
+      "buttons": {
+        "chooseFile": "Choose PDF",
+        "trySample": "Try sample",
+        "removeFile": "Remove file",
+        "submitPassword": "Unlock PDF",
+        "cancel": "Cancel",
+        "exportCsv": "Download CSV",
+        "exportXlsx": "Download Excel (XLSX)",
+        "resetEdits": "Reset edits",
+        "changeFile": "New file",
+        "deleteRow": "Delete"
+      },
+      "errors": {
+        "not_pdf": "That file does not look like a PDF. Please choose a PDF bank statement.",
+        "too_large": "This PDF is larger than 40 MB. Please choose a smaller file.",
+        "empty_pdf": "This PDF is empty or contains no pages to read.",
+        "scanned_no_text": "No selectable text was found on these pages. It looks like a scanned image or a photo-based PDF, which requires OCR — not supported in this version.",
+        "no_transactions": "The PDF has text, but no transaction rows with dates and amounts could be found. The layout may be unsupported.",
+        "wrong_password": "That password did not work. Check it and try again.",
+        "corrupt_pdf": "This PDF could not be opened. It may be damaged.",
+        "too_many_pages": "This PDF has more than 200 pages, which is above the limit per file.",
+        "aborted": "Processing was cancelled.",
+        "load_failed": "The PDF reader could not be loaded. Check your connection and try again.",
+        "unknown_error": "Something went wrong while reading this file. Try another PDF."
+      },
+      "table": {
+        "date": "Date",
+        "description": "Description",
+        "amount": "Amount",
+        "balance": "Balance",
+        "page": "Page",
+        "warnings": "Warnings",
+        "actions": "Actions",
+        "datePlaceholder": "YYYY-MM-DD",
+        "altDate": "or {date}",
+        "descriptionPlaceholder": "Description",
+        "amountPlaceholder": "0.00",
+        "amountHint": "Use a minus sign for money out, e.g. -25.00, and no sign for money in.",
+        "invalidAmount": "Invalid amount — not applied",
+        "pagePrefix": "p.",
+        "deleteAria": "Delete this row"
+      },
+      "warnings": {
+        "ambiguous_date": "Ambiguous date",
+        "year_inferred": "Year inferred",
+        "date_parse_failed": "No date",
+        "amount_ambiguous": "Ambiguous amount",
+        "direction_ambiguous": "Direction unclear",
+        "missing_amount": "No amount",
+        "columns_inferred": "Columns guessed",
+        "balance_chain_mismatch": "Balance jump"
+      },
+      "warningHints": {
+        "ambiguous_date": "This date could be read in two orders, such as day/month or month/day. Confirm it against the statement.",
+        "year_inferred": "The statement did not show a year for this date. It was inferred from the statement period or other rows.",
+        "date_parse_failed": "No valid date was found before the description. Enter the date (YYYY-MM-DD) to fix it.",
+        "amount_ambiguous": "The amount appeared in more than one column. Check which value is the transaction amount.",
+        "direction_ambiguous": "It is unclear whether money went in or out. Enter the amount with a minus sign for money out to set the direction.",
+        "missing_amount": "No amount was found for this row. Enter it with a minus sign for money out, or delete the row.",
+        "columns_inferred": "The PDF had no recognisable column headers, so columns were assigned by position and number of amount columns.",
+        "balance_chain_mismatch": "The running balance does not match the previous row plus this amount. Check the amount, or whether a row is missing."
+      },
+      "balance": {
+        "title": "Balance check",
+        "statusOk": "Balanced",
+        "statusMismatch": "Mismatch",
+        "statusIncomplete": "Incomplete",
+        "statusUnavailable": "Unavailable",
+        "opening": "Opening balance",
+        "credits": "Money in",
+        "debits": "Money out",
+        "expected": "Expected closing",
+        "closing": "Closing balance",
+        "difference": "Difference",
+        "unchecked": "Rows without an amount",
+        "chainMismatches": "Balance jumps",
+        "derivedOpening": "The opening balance was inferred from the first row's balance and amount.",
+        "closingFromRow": "The closing balance was taken from the last transaction row because the statement did not show one separately.",
+        "okNote": "Opening balance plus money in minus money out matches the closing balance in the statement.",
+        "mismatchNote": "The totals do not match the closing balance. Review flagged rows or fix amounts before exporting.",
+        "incompleteNote": "Some rows have no amount or direction, so the check cannot be completed. Fix those rows to finish it.",
+        "unavailableNote": "The statement does not show enough balance information for a check. You can still review and export the rows."
+      },
+      "summary": {
+        "rows": "Rows",
+        "pages": "Pages",
+        "edited": "Edited",
+        "deleted": "Deleted"
+      },
+      "privacy": {
+        "title": "Privacy report — what was processed locally",
+        "note": "These counters are the only data this tool could send to analytics. They contain no file name, account number, description, amount or date.",
+        "yes": "Yes",
+        "no": "No",
+        "fields": {
+          "pages": "Pages read",
+          "rows": "Transactions",
+          "creditRows": "Money in rows",
+          "debitRows": "Money out rows",
+          "unknownDirectionRows": "Unknown direction rows",
+          "warningTotal": "Total warnings",
+          "warningCodes": "Warning types",
+          "balance": "Balance check",
+          "headerFound": "Column header found",
+          "columnsInferred": "Columns guessed",
+          "editedRows": "Rows edited",
+          "passwordUsed": "Password used"
+        }
+      },
+      "notes": {
+        "independent": "Independent tool — not affiliated with any bank, Excel, QuickBooks or Xero. It does not connect to your bank or accounting software.",
+        "verify": "Parsing is automatic and may contain mistakes. Always compare totals with the original statement before using the data for taxes or bookkeeping."
+      }
+    }
   },
   "blogLayout": {
     "breadcrumbHome": "Home",

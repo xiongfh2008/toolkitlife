@@ -36,7 +36,8 @@ export const UNCURATED_CATEGORY: Record<string, CategoryKey> = {
   "ico-converter": "image",
   "3mf-to-stl": "utility",
   "bun-compile-generator": "developer",
-  "google-takeout-checker": "utility"
+  "google-takeout-checker": "utility",
+  "bank-statement-converter": "calculator"
 };
 
 export function categoryForTool(slug: string): CategoryKey | undefined {
