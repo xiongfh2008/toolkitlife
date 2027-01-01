@@ -325,6 +325,7 @@ export const SCENE_OF_SLUG: Record<string, string> = {
   "svg-path": "image",
   "svg-preview": "image",
   "svg-to-image": "image",
+  "png-to-svg": "image",
   "svg-wave-generator": "image",
   "swift-bic-checker": "calculator",
   "tax-calculator": "calculator",

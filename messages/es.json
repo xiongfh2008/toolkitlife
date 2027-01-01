@@ -2472,6 +2472,13 @@
   "icon": "📦"
 },
       "bun-compile-generator": {"name": "Bun Compile Command Generator", "description": "Genera comandos bun build --compile para Windows, macOS y Linux, con notas de compilación cruzada y AOT.", "category": "Developer", "icon": "🐹"}
+    ,
+      "png-to-svg": {
+        "name": "Convertidor de PNG a SVG",
+        "description": "Vectoriza imágenes PNG, JPG o WebP en formas SVG reales y editables — en tu navegador.",
+        "category": "Imágenes",
+        "icon": "✏️"
+      }
     },
     "scenes": {
       "all": "Todas",
@@ -40652,6 +40659,157 @@
     "unknown_error": "El escaneo falló inesperadamente. Prueba con menos archivos o con un navegador de escritorio."
   }
 }
+  ,
+    "png-to-svg": {
+      "metadata": {
+        "title": "Convertidor de PNG a SVG — Vectorizador de imágenes, gratis y privado",
+        "description": "Convierte PNG, JPG o WebP en un SVG vectorial real y editable en tu navegador. Sin subidas, sin cuentas y sin marcas de agua. Recolorea formas, agrúpalas por color y descarga el SVG."
+      },
+      "title": "Convertidor de PNG a SVG",
+      "description": "Vectoriza un PNG, JPG o WebP en un SVG real y editable — rutas de verdad que puedes recolorear y abrir en Figma, Illustrator o Inkscape. Todo se procesa localmente en tu navegador; tu imagen nunca se sube.",
+      "category": "Imágenes",
+      "keywords": [
+        "png a svg",
+        "vectorizador de imágenes",
+        "imagen a svg",
+        "jpg a svg",
+        "convertir png a svg",
+        "mapa de bits a vector",
+        "trazar svg"
+      ],
+      "relatedTools": [
+        {
+          "name": "SVG a imagen",
+          "href": "/tools/svg-to-image"
+        },
+        {
+          "name": "Vista previa de SVG",
+          "href": "/tools/svg-preview"
+        },
+        {
+          "name": "Imagen a Base64",
+          "href": "/tools/image-to-base64"
+        }
+      ],
+      "related": [
+        {
+          "name": "SVG a imagen"
+        },
+        {
+          "name": "Vista previa de SVG"
+        },
+        {
+          "name": "Imagen a Base64"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "Formas vectoriales reales, no una imagen dentro de un SVG",
+          "paragraphs": [
+            "Muchos convertidores en línea simplemente envuelven tu mapa de bits en una etiqueta <image> — el archivo sigue siendo de píxeles y se ve borroso al ampliarlo. Esta herramienta traza de verdad: cuantiza los colores, recorre los bordes de cada región de color y los reconstruye como formas <path> suaves agrupadas por color.",
+            "El resultado es un gráfico vectorial genuino que puedes abrir en Figma, Illustrator o Inkscape y editar con libertad: cambiar cualquier color, eliminar formas, retocar contornos. El trazado, el recoloreado y la exportación ocurren localmente en tu navegador; tu imagen nunca se sube a ningún sitio."
+          ]
+        },
+        "howTo": {
+          "title": "Cómo convertir una imagen a SVG",
+          "items": [
+            "Suelta un PNG, JPG o WebP en el recuadro superior, o pulsa «Probar ejemplo» para trazar un logotipo de muestra generado en tu navegador.",
+            "Elige un preajuste: «Logos e iconos» para gráficos planos, «Foto» para imágenes con muchos colores o «Dibujo lineal» para imágenes en blanco y negro. Ajusta el número de colores, el suavizado y el detalle a tu gusto.",
+            "Compara el original y el SVG trazado lado a lado. Usa el panel de paleta para recolorear cualquier forma — el SVG se actualiza al instante.",
+            "Descarga el SVG para herramientas de diseño, o renderízalo de nuevo a PNG a 512, 1024 o 2048 px para exportaciones nítidas en cualquier tamaño."
+          ]
+        },
+        "sections": [
+          {
+            "title": "Cómo funciona el trazado",
+            "paragraphs": [
+              "Primero la imagen se escala a la resolución de detalle elegida (512–2048 px por el lado largo) y sus colores se cuantizan en una paleta. Para cada color de la paleta se extraen las regiones conectadas y sus contornos se ajustan con segmentos de línea y curvas cuadráticas: las esquinas se mantienen nítidas en logos y se permiten curvas más suaves en fotos.",
+              "Cada color se convierte en un grupo <g> con nombre que se apila en el orden de pintado original, así que las formas superpuestas conservan su capa. Las zonas totalmente transparentes se detectan y se omiten, eliminando automáticamente el fondo de los PNG transparentes en lugar de trazar un rectángulo invisible."
+            ]
+          },
+          {
+            "title": "Consejos y límites",
+            "paragraphs": [
+              "Logos, iconos, letras, diagramas e ilustraciones planas se trazan de maravilla. Las fotos con degradados necesitan muchas más formas y el SVG crece — sube el número de colores y activa el suavizado, y considera si una foto necesita de verdad ser un vector.",
+              "El trazado es una aproximación, no un redibujado mágico: las imágenes muy pequeñas y los bordes finos con suavizado pueden salir ligeramente ondulados. Aumenta el ajuste de detalle para resultados más finos y revisa la vista previa en el tamaño que vayas a usar."
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "¿Es un SVG vectorial real o solo una imagen dentro de uno?",
+          "answer": "Formas vectoriales reales. Cada región de color se reconstruye como geometría SVG <path> agrupada por color — no hay ningún elemento <image> incrustado. Puedes abrir el archivo en Figma, Illustrator, Inkscape o cualquier editor de código y editar formas, colores y grupos directamente."
+        },
+        {
+          "question": "¿Qué imágenes funcionan mejor?",
+          "answer": "Logos, iconos, letras, diagramas e ilustraciones planas dan los resultados más limpios. Las fotos también se pueden trazar, pero necesitan muchas más formas y el archivo crece rápidamente. Para ellas usa el preajuste Foto con más colores y el suavizado activado."
+        },
+        {
+          "question": "¿Se sube mi imagen a un servidor?",
+          "answer": "No. La decodificación, el trazado, el recoloreado y la exportación se ejecutan localmente en tu navegador. No se envía nada a ningún servidor, no hay cuenta ni marca de agua. Apaga el Wi-Fi y seguirá funcionando."
+        },
+        {
+          "question": "¿Puedo recolorear las formas antes de descargar?",
+          "answer": "Sí. El panel de paleta muestra cada color con su número de formas. Cambia cualquier muestra y la vista previa del SVG se actualiza al instante; el color original permanece visible para que puedas restaurarlo. Los fondos transparentes también se listan — se eliminan de la salida automáticamente."
+        },
+        {
+          "question": "¿Puedo exportar PNG o JPG desde el SVG trazado?",
+          "answer": "Puedes renderizar el SVG trazado de nuevo a PNG a 512, 1024 o 2048 px de ancho, todo en el navegador. Al ser un vector, el renderizado se mantiene nítido en cualquiera de esos tamaños — útil para favicons, pruebas de impresión o iconos de app."
+        }
+      ],
+      "labels": {
+        "dropTitle": "Suelta aquí tu imagen",
+        "dropHint": "Haz clic o arrastra un PNG, JPG o WebP",
+        "privacyLocal": "Procesado localmente en tu navegador — la imagen nunca se sube",
+        "sampleNote": "¿No tienes una imagen a mano? «Probar ejemplo» traza un logotipo de muestra generado en tu navegador.",
+        "supportedTitle": "Ten en cuenta",
+        "supportedText": "Admite imágenes PNG, JPG, WebP, GIF y BMP.",
+        "bestFor": "Mejores resultados con logos, iconos e ilustraciones planas; las fotos necesitan muchas más formas.",
+        "tracing": "Trazando tu imagen…",
+        "presetLabel": "Preajuste",
+        "presetLogo": "Logos e iconos",
+        "presetPhoto": "Foto",
+        "presetLineart": "Dibujo lineal",
+        "colorsLabel": "Colores",
+        "smoothingLabel": "Suavizar bordes",
+        "detailLabel": "Detalle",
+        "newImage": "Otra imagen",
+        "previewOriginal": "Original",
+        "previewVector": "SVG trazado"
+      },
+      "buttons": {
+        "chooseFile": "Elegir imagen",
+        "trySample": "Probar ejemplo",
+        "downloadSvg": "Descargar SVG",
+        "downloadPng": "Descargar PNG",
+        "resetColors": "Restablecer colores"
+      },
+      "errors": {
+        "unsupported_type": "Ese archivo no es una imagen compatible. Elige un PNG, JPG, WebP, GIF o BMP.",
+        "too_large": "Esta imagen supera los 30 MB. Elige un archivo más pequeño.",
+        "decode_failed": "No se pudo decodificar esta imagen. Puede estar dañada o en un formato no compatible.",
+        "empty_image": "Esta imagen no tiene píxeles que trazar.",
+        "trace_failed": "El trazado falló para esta imagen. Prueba otro ajuste de detalle u otra imagen."
+      },
+      "results": {
+        "colors": "Colores",
+        "paths": "Rutas",
+        "dimensions": "Tamaño",
+        "fileSize": "Tamaño del SVG",
+        "transparentRemoved": "Fondo transparente eliminado",
+        "time": "Tiempo de trazado"
+      },
+      "palette": {
+        "title": "Paleta",
+        "hint": "Cambia un color para recolorear todas las formas de ese grupo. Las zonas transparentes no aparecen en la salida.",
+        "transparent": "Transparente (eliminado)"
+      },
+      "notes": {
+        "editHint": "El SVG descargado contiene formas <path> agrupadas que puedes editar en Figma, Illustrator, Inkscape o cualquier editor de texto.",
+        "verify": "El trazado aproxima tu imagen. Revisa la vista previa en el tamaño que vayas a usar antes de fiarte del resultado."
+      }
+    }
   },
   "blogLayout": {
     "breadcrumbHome": "Inicio",

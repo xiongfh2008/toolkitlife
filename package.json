@@ -14,7 +14,8 @@
     "test:address": "node scripts/test-address-integration.mjs",
     "test:3mf": "node scripts/test-3mf.mjs",
     "test:bun": "node scripts/test-bun-compile.mjs",
-    "test:takeout": "node scripts/test-takeout.mjs"
+    "test:takeout": "node scripts/test-takeout.mjs",
+    "test:png-to-svg": "node scripts/test-svg-vectorizer.mjs"
   },
   "dependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",
@@ -37,6 +38,7 @@
     "heic2any": "^0.0.4",
     "html-to-image": "^1.11.13",
     "ibantools": "^4.5.4",
+    "imagetracerjs": "^1.2.6",
     "js-web-screen-shot": "^2.0.2",
     "jsqr": "^1.4.0",
     "jszip": "^3.10.1",

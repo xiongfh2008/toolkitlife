@@ -2476,6 +2476,13 @@
   "category": "开发者",
   "icon": "🐹"
 }
+    ,
+      "png-to-svg": {
+        "name": "PNG 转 SVG 转换器",
+        "description": "将 PNG、JPG 或 WebP 图像矢量化为真正可编辑的 SVG 形状 — 全程在浏览器本地完成。",
+        "category": "图像",
+        "icon": "✏️"
+      }
     },
     "scenes": {
       "all": "全部",
@@ -40687,6 +40694,157 @@
     "unknown_error": "扫描意外失败。请尝试减少归档数量，或改用桌面浏览器。"
   }
 }
+  ,
+    "png-to-svg": {
+      "metadata": {
+        "title": "PNG 转 SVG 转换器 — 图像矢量化，免费且私密",
+        "description": "在浏览器中将 PNG、JPG 或 WebP 转换为真正可编辑的矢量 SVG。不上传、不注册、无水印。可重新着色、按颜色分组并下载 SVG。"
+      },
+      "title": "PNG 转 SVG 转换器",
+      "description": "将 PNG、JPG 或 WebP 矢量化为真正可编辑的 SVG — 可以重新着色、可在 Figma、Illustrator 或 Inkscape 中打开编辑的真实路径。所有处理都在浏览器本地完成，图片不会被上传。",
+      "category": "图像",
+      "keywords": [
+        "png 转 svg",
+        "图像矢量化",
+        "图片转 svg",
+        "jpg 转 svg",
+        "png 转 svg 转换器",
+        "位图转矢量",
+        "svg 描摹"
+      ],
+      "relatedTools": [
+        {
+          "name": "SVG 转图片",
+          "href": "/tools/svg-to-image"
+        },
+        {
+          "name": "SVG 预览编辑",
+          "href": "/tools/svg-preview"
+        },
+        {
+          "name": "图片转 Base64",
+          "href": "/tools/image-to-base64"
+        }
+      ],
+      "related": [
+        {
+          "name": "SVG 转图片"
+        },
+        {
+          "name": "SVG 预览编辑"
+        },
+        {
+          "name": "图片转 Base64"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "真正的矢量形状，而不是嵌在 SVG 里的图片",
+          "paragraphs": [
+            "很多在线转换器只是把位图包进 <image> 标签 — 文件仍然是像素，放大就模糊。本工具是真正的描摹：先量化颜色，再沿着每个颜色区域的边缘重建为平滑的 <path> 形状，并按颜色分组。",
+            "导出的是真正的矢量图形，可以在 Figma、Illustrator 或 Inkscape 中自由编辑：改颜色、删形状、调轮廓。描摹、重着色和导出全部在浏览器本地完成 — 图片不会上传到任何地方。"
+          ]
+        },
+        "howTo": {
+          "title": "如何把图片转换为 SVG",
+          "items": [
+            "将 PNG、JPG 或 WebP 拖入上方区域，或点击“试用示例”描摹一张在浏览器中生成的示例 Logo。",
+            "选择预设：Logo 和图标适合扁平图形，照片适合色彩丰富的图片，线稿适合黑白 drawings。可再调整颜色数、平滑和细节。",
+            "对比原图与描摹出的 SVG。使用调色板面板重新着色任意形状 — SVG 会立即更新。",
+            "下载 SVG 用于设计工具，或以 512、1024、2048 像素渲染回 PNG，在任何尺寸下都保持清晰。"
+          ]
+        },
+        "sections": [
+          {
+            "title": "描摹的工作原理",
+            "paragraphs": [
+              "图像先缩放到所选的细节分辨率（长边 512–2048 像素），颜色被量化为调色板。对每种颜色，提取连通区域并用直线与二次曲线拟合轮廓：Logo 保持尖角，照片允许更平滑的曲线。",
+              "每种颜色生成一个命名的 <g> 分组，按原始绘制顺序堆叠，重叠形状保持图层关系。完全透明的区域会被检测并跳过，透明 PNG 的背景会被自动移除，而不是描摹出一个看不见的大矩形。"
+            ]
+          },
+          {
+            "title": "技巧与限制",
+            "paragraphs": [
+              "Logo、图标、文字和扁平插画描摹效果最好。带渐变的照片需要更多形状，文件也会更大 — 这类图片可调高颜色数并开启平滑，同时考虑照片是否真的需要矢量化。",
+              "描摹是近似而非重绘：很小的图片和细的抗锯齿边缘可能略微波浪。可调高细节设置获得更精细的结果，并按实际使用尺寸检查预览效果。"
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "这是真正的矢量 SVG，还是嵌在里面的图片？",
+          "answer": "真正的矢量形状。每个颜色区域都被重建为按颜色分组的 SVG <path> 几何 — 不包含嵌入的 <image> 元素。可以用 Figma、Illustrator、Inkscape 或任何代码编辑器直接编辑形状、颜色和分组。"
+        },
+        {
+          "question": "哪些图片效果最好？",
+          "answer": "Logo、图标、文字、图表和扁平插画效果最干净。照片也可以描摹，但需要多得多的形状，文件会迅速变大。这类图片建议用照片预设并调高颜色数、开启平滑。"
+        },
+        {
+          "question": "我的图片会被上传到服务器吗？",
+          "answer": "不会。解码、描摹、重着色和导出全部在浏览器本地运行。不会向任何服务器发送数据，没有账号，也没有水印。断网也能正常使用。"
+        },
+        {
+          "question": "下载前可以重新着色吗？",
+          "answer": "可以。调色板面板列出每种颜色及其形状数量。修改任意色块，SVG 预览立即更新；同时显示原始颜色，随时可恢复。透明背景也会列出 — 输出时会被自动移除。"
+        },
+        {
+          "question": "可以从描摹后的 SVG 导出 PNG 或 JPG 吗？",
+          "answer": "可以在浏览器中把描摹出的 SVG 渲染回 512、1024 或 2048 像素宽的 PNG。由于是矢量，在这些尺寸下都保持清晰 — 适合网站图标、打印校样或应用图标。"
+        }
+      ],
+      "labels": {
+        "dropTitle": "将图片拖到这里",
+        "dropHint": "点击或拖入 PNG、JPG 或 WebP",
+        "privacyLocal": "在浏览器本地处理 — 图片不会被上传",
+        "sampleNote": "手边没有图片？点击“试用示例”描摹一张浏览器生成的示例 Logo。",
+        "supportedTitle": "使用须知",
+        "supportedText": "支持 PNG、JPG、WebP、GIF 和 BMP 图片。",
+        "bestFor": "Logo、图标和扁平插画效果最好；照片需要多得多的形状。",
+        "tracing": "正在描摹图片…",
+        "presetLabel": "预设",
+        "presetLogo": "Logo 和图标",
+        "presetPhoto": "照片",
+        "presetLineart": "线稿",
+        "colorsLabel": "颜色数",
+        "smoothingLabel": "平滑边缘",
+        "detailLabel": "细节",
+        "newImage": "换一张图片",
+        "previewOriginal": "原图",
+        "previewVector": "描摹结果 SVG"
+      },
+      "buttons": {
+        "chooseFile": "选择图片",
+        "trySample": "试用示例",
+        "downloadSvg": "下载 SVG",
+        "downloadPng": "下载 PNG",
+        "resetColors": "恢复颜色"
+      },
+      "errors": {
+        "unsupported_type": "该文件不是支持的图片格式。请选择 PNG、JPG、WebP、GIF 或 BMP。",
+        "too_large": "该图片超过 30 MB，请选择更小的文件。",
+        "decode_failed": "无法解码该图片，文件可能损坏或格式不受支持。",
+        "empty_image": "该图片没有可描摹的像素。",
+        "trace_failed": "描摹该图片失败。请尝试其他细节设置或换一张图片。"
+      },
+      "results": {
+        "colors": "颜色",
+        "paths": "路径",
+        "dimensions": "尺寸",
+        "fileSize": "SVG 大小",
+        "transparentRemoved": "已移除透明背景",
+        "time": "描摹耗时"
+      },
+      "palette": {
+        "title": "调色板",
+        "hint": "修改颜色即可重新着色该分组的所有形状。透明区域不会出现在输出中。",
+        "transparent": "透明（已移除）"
+      },
+      "notes": {
+        "editHint": "下载的 SVG 包含分组 <path> 形状，可在 Figma、Illustrator、Inkscape 或任何文本编辑器中编辑。",
+        "verify": "描摹是对原图的近似。请按计划使用的尺寸检查预览后再使用输出结果。"
+      }
+    }
   },
   "blogLayout": {
     "breadcrumbHome": "首页",
