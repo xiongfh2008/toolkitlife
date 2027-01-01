@@ -2477,6 +2477,13 @@
   "icon": "🐹"
 }
     ,
+      "bank-statement-converter": {
+        "name": "银行流水转换器",
+        "description": "将文本型 PDF 银行流水转换为可编辑表格，并导出 CSV 或原生 XLSX — 全程在浏览器本地完成。",
+        "category": "金融",
+        "icon": "🏦"
+      }
+    ,
       "png-to-svg": {
         "name": "PNG 转 SVG 转换器",
         "description": "将 PNG、JPG 或 WebP 图像矢量化为真正可编辑的 SVG 形状 — 全程在浏览器本地完成。",
@@ -40694,6 +40701,255 @@
     "unknown_error": "扫描意外失败。请尝试减少归档数量，或改用桌面浏览器。"
   }
 }
+  ,
+    "bank-statement-converter": {
+      "metadata": {
+        "title": "银行流水转换器 — PDF 转 CSV 与 Excel（XLSX）免费、私密",
+        "description": "在浏览器本地将文本型 PDF 银行流水转换为 CSV 或 Excel（XLSX）。不上传、不注册、无页数付费墙。可校对解析结果与余额，并安全导出。"
+      },
+      "title": "银行流水转换器",
+      "description": "从文本型 PDF 银行流水中提取交易记录为可编辑表格，核对余额，并下载 CSV 或 Excel（XLSX）。所有处理都在你的浏览器本地完成，流水文件不会被上传。",
+      "category": "金融",
+      "keywords": [
+        "银行流水转换器",
+        "银行流水转 excel",
+        "银行流水转 csv",
+        "pdf 银行流水转换",
+        "银行流水解析",
+        "对账单转换"
+      ],
+      "relatedTools": [
+        {
+          "name": "PDF 转 Word 转换器",
+          "href": "/tools/pdf-to-word"
+        },
+        {
+          "name": "PDF 合并",
+          "href": "/tools/merge-pdf"
+        },
+        {
+          "name": "IBAN 验证器",
+          "href": "/tools/iban-validator"
+        }
+      ],
+      "related": [
+        {
+          "name": "PDF 转 Word 转换器"
+        },
+        {
+          "name": "PDF 合并"
+        },
+        {
+          "name": "IBAN 验证器"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "把 PDF 银行流水变成可编辑的表格",
+          "paragraphs": [
+            "银行流水通常以 PDF 形式提供，但里面的交易数据很难直接用于记账软件或电子表格。本工具读取 PDF 流水的文本层，根据文字的实际坐标重建每一行，生成可编辑表格，并可导出为 CSV 或 Excel（XLSX）。",
+            "与上传式转换工具不同，文件不会离开你的设备：PDF 解析、余额核对和导出全部在浏览器中完成，适合处理包含个人财务信息的流水。"
+          ]
+        },
+        "howTo": {
+          "title": "如何转换 PDF 银行流水",
+          "items": [
+            "将文本型 PDF 银行流水拖入上方区域，或点击“试用示例”体验在浏览器中生成的合成流水。若 PDF 有密码，按提示在本地输入即可。",
+            "等待浏览器逐页读取。工具会识别表头行，按文字坐标重建每笔交易，并过滤重复的页眉和页脚。",
+            "校对可编辑表格。如有需要可修改日期、摘要或金额，删除非交易行；点击任意一行可查看它在原 PDF 页面对应的位置。",
+            "查看余额面板（期初余额 + 收入 − 支出 对比期末余额），然后下载 CSV 或 Excel（XLSX）。日期和金额会以真实类型的单元格导出，CSV 文本单元格带公式注入防护。"
+          ]
+        },
+        "sections": [
+          {
+            "title": "可以解析哪些内容",
+            "paragraphs": [
+              "本工具支持带真实文本层的 PDF（从网上银行下载的流水通常如此）。它会识别 Date（日期）、Description（摘要）、Debit（支出）、Credit（收入）、Amount（金额）、Balance（余额）等列，支持借贷分列、单一金额列加余额列等常见排版。",
+              "折行或跨页延续的描述会合并为一笔交易；重复的页眉、页脚和页码会被跳过。无法解析日期或金额的行仍会保留并标记警告，避免静默丢行。"
+            ]
+          },
+          {
+            "title": "余额核对与警告",
+            "paragraphs": [
+              "当流水同时给出期初和期末余额时，工具会重新计算 期末 = 期初 + 收入 − 支出 并显示差额。若流水只有单一金额列，则会依据余额链推断每行是收入还是支出。",
+              "有歧义的日期（例如 03/04/2024 可能是 4 月 3 日或 3 月 4 日）、缺失金额、余额链断裂都会给出警告。你的修改会立即重新计入余额核对与导出结果。"
+            ]
+          },
+          {
+            "title": "需要了解的局限",
+            "paragraphs": [
+              "本工具不包含 OCR：扫描件和纯图片 PDF 没有文本层，无法转换，工具会明确提示。当前版本单文件支持最多 200 页、40 MB，免费使用，没有页数付费墙。",
+              "解析规则仍可能误读特殊排版。在将数据用于报税或记账前，请务必对照原始流水核对合计数。本工具为独立工具，与任何银行、Excel、QuickBooks 或 Xero 均无关联。"
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "我的银行流水会被上传到服务器吗？",
+          "answer": "不会。PDF 完全在你的浏览器中使用客户端 PDF 文本提取器读取，只从 CDN 获取 PDF 解析库本身；流水字节、提取的文本、密码和交易记录都不会离开你的设备。关闭标签页后数据即被清除。"
+        },
+        {
+          "question": "可以转换扫描版银行流水或拍照的流水吗？",
+          "answer": "本版本不支持。扫描件和照片只有图像、没有文本层，而本工具不使用 OCR。如果 PDF 中没有可选择的文字，工具会给出明确提示说明不支持。"
+        },
+        {
+          "question": "支持带密码的 PDF 流水吗？",
+          "answer": "支持。如果 PDF 已加密，页面会请求输入密码，并在你的浏览器本地解密。密码不会被保存或发送到任何地方；输入错误时可重新尝试。"
+        },
+        {
+          "question": "可以导出哪些格式？Excel 里的数字是真正的数值吗？",
+          "answer": "可下载 UTF-8 CSV（带 BOM）或由浏览器生成的原生 XLSX。Excel 文件中日期是真正的日期单元格，金额和余额是可求和的数值单元格，表头冻结并带筛选。CSV 中的文本单元格会加前缀，防止表格软件将其当作公式执行，而负数金额仍保持为负数。"
+        },
+        {
+          "question": "这个银行流水转换器免费吗？有什么限制？",
+          "answer": "免费使用，无需注册，也没有页数付费墙。为保证浏览器流畅，单个文件限制为 40 MB、200 页。没有文件数量配额，导出也不加水印。"
+        },
+        {
+          "question": "本工具与 Excel、QuickBooks、Xero 或任何银行有关联吗？",
+          "answer": "没有。它是独立工具，与任何银行、Excel、QuickBooks 或 Xero 均无关联，只生成普通 CSV 和标准 XLSX 文件，不连接任何记账服务；导入前请自行审核结果。"
+        }
+      ],
+      "labels": {
+        "dropTitle": "将银行流水 PDF 拖到这里",
+        "dropHint": "点击或拖入文本型 PDF 银行流水",
+        "privacyLocal": "在浏览器本地处理 — 文件不会被上传",
+        "sampleNote": "手边没有流水？点击“试用示例”会在浏览器中生成一份合成流水。",
+        "supportedTitle": "使用须知",
+        "supportedText": "支持网上银行下载的文本型 PDF（文字可选中）。",
+        "supportedScanned": "不支持扫描图片或纯图片 PDF — 本版本不含 OCR。",
+        "supportedSize": "单文件最大 40 MB、200 页，免费且无页数付费墙。",
+        "passwordTitle": "该 PDF 受密码保护",
+        "passwordHint": "请输入 PDF 密码。它仅用于在本地解密文件，不会被保存或发送。",
+        "passwordPlaceholder": "PDF 密码",
+        "passwordPrivacy": "解密在你的浏览器中完成。关闭或更换文件后密码即被丢弃。",
+        "parsingTitle": "正在读取流水…",
+        "filenameLabel": "文件",
+        "parsingPage": "第 {page} / {total} 页",
+        "warningsTitle": "警告",
+        "noWarnings": "无警告",
+        "clickRowHint": "点击一行可高亮它在 PDF 页面上的来源区域，再次点击可关闭。",
+        "previewTitle": "来源预览",
+        "previewPage": "第 {page} 页",
+        "closePreview": "关闭",
+        "rendering": "正在渲染页面…",
+        "mobileHint": "小屏幕上可横向滚动表格来修改金额或删除行。",
+        "noRows": "已没有数据行。点击“撤销修改”可恢复解析出的表格。"
+      },
+      "buttons": {
+        "chooseFile": "选择 PDF",
+        "trySample": "试用示例",
+        "removeFile": "移除文件",
+        "submitPassword": "解锁 PDF",
+        "cancel": "取消",
+        "exportCsv": "下载 CSV",
+        "exportXlsx": "下载 Excel (XLSX)",
+        "resetEdits": "撤销修改",
+        "changeFile": "更换文件",
+        "deleteRow": "删除"
+      },
+      "errors": {
+        "not_pdf": "这个文件看起来不是 PDF。请选择 PDF 银行流水。",
+        "too_large": "该 PDF 超过 40 MB，请选择更小的文件。",
+        "empty_pdf": "该 PDF 为空或没有可读取的页面。",
+        "scanned_no_text": "这些页面中没有检测到可选择的文字，可能是扫描图片或纯图片 PDF，需要 OCR — 本版本不支持。",
+        "no_transactions": "PDF 中有文字，但没有找到带日期和金额的交易行，可能是暂不支持的排版。",
+        "wrong_password": "密码不正确，请检查后重试。",
+        "corrupt_pdf": "无法打开该 PDF，文件可能已损坏。",
+        "too_many_pages": "该 PDF 超过 200 页，超出单文件限制。",
+        "aborted": "已取消处理。",
+        "load_failed": "无法加载 PDF 解析器。请检查网络连接后重试。",
+        "unknown_error": "读取该文件时出错，请换一个 PDF 试试。"
+      },
+      "table": {
+        "date": "日期",
+        "description": "摘要",
+        "amount": "金额",
+        "balance": "余额",
+        "page": "页码",
+        "warnings": "警告",
+        "actions": "操作",
+        "datePlaceholder": "YYYY-MM-DD",
+        "altDate": "或 {date}",
+        "descriptionPlaceholder": "摘要",
+        "amountPlaceholder": "0.00",
+        "amountHint": "支出请带负号，例如 -25.00；收入不带符号。",
+        "invalidAmount": "金额无效 — 未应用",
+        "pagePrefix": "第",
+        "deleteAria": "删除这一行"
+      },
+      "warnings": {
+        "ambiguous_date": "日期有歧义",
+        "year_inferred": "年份为推断",
+        "date_parse_failed": "缺少日期",
+        "amount_ambiguous": "金额不明确",
+        "direction_ambiguous": "收支方向不明",
+        "missing_amount": "缺少金额",
+        "columns_inferred": "列为推测",
+        "balance_chain_mismatch": "余额不连续"
+      },
+      "warningHints": {
+        "ambiguous_date": "该日期可能有两种读法（日/月或月/日），请对照原始流水确认。",
+        "year_inferred": "流水中该日期没有年份，已根据流水周期或其他行推断。",
+        "date_parse_failed": "摘要前没有找到有效日期。请输入日期（YYYY-MM-DD）修正。",
+        "amount_ambiguous": "金额似乎出现在多列中，请确认哪一列才是交易金额。",
+        "direction_ambiguous": "无法判断是收入还是支出。请在金额前加减号表示支出以确定方向。",
+        "missing_amount": "这行没有找到金额。请输入金额（支出加负号），或删除该行。",
+        "columns_inferred": "PDF 中没有可识别的列头，列是按位置和金额列数量推断的。",
+        "balance_chain_mismatch": "当前余额与 上一行余额 + 本行金额 不一致，请检查金额或是否缺少一行。"
+      },
+      "balance": {
+        "title": "余额核对",
+        "statusOk": "已平衡",
+        "statusMismatch": "不一致",
+        "statusIncomplete": "不完整",
+        "statusUnavailable": "无法核对",
+        "opening": "期初余额",
+        "credits": "收入",
+        "debits": "支出",
+        "expected": "推算期末",
+        "closing": "期末余额",
+        "difference": "差额",
+        "unchecked": "未识别金额的行",
+        "chainMismatches": "余额不连续处",
+        "derivedOpening": "期初余额由第一行的余额与金额推算得出。",
+        "closingFromRow": "流水未单独给出期末余额，已采用最后一条交易行的余额。",
+        "okNote": "期初余额 + 收入 − 支出 与流水中的期末余额一致。",
+        "mismatchNote": "合计与期末余额不一致。导出前请检查带警告的行或修正金额。",
+        "incompleteNote": "部分行缺少金额或收支方向，无法完成核对。修正这些行即可完成核对。",
+        "unavailableNote": "流水中没有足够的余额信息可供核对，仍可校对并导出交易行。"
+      },
+      "summary": {
+        "rows": "行数",
+        "pages": "页数",
+        "edited": "已修改",
+        "deleted": "已删除"
+      },
+      "privacy": {
+        "title": "隐私报告 — 本地处理了什么",
+        "note": "这些计数是本工具唯一可能发送给统计分析的数据，不包含文件名、账号、摘要、金额或日期。",
+        "yes": "是",
+        "no": "否",
+        "fields": {
+          "pages": "读取页数",
+          "rows": "交易数",
+          "creditRows": "收入行数",
+          "debitRows": "支出行数",
+          "unknownDirectionRows": "方向不明行数",
+          "warningTotal": "警告总数",
+          "warningCodes": "警告类型",
+          "balance": "余额核对",
+          "headerFound": "识别到列头",
+          "columnsInferred": "列为推测",
+          "editedRows": "已修改行数",
+          "passwordUsed": "使用了密码"
+        }
+      },
+      "notes": {
+        "independent": "独立工具 — 与任何银行、Excel、QuickBooks 或 Xero 均无关联，也不会连接你的银行或记账软件。",
+        "verify": "解析为自动处理，可能存在错误。用于报税或记账前，请务必对照原始流水核对合计数。"
+      }
+    }
   ,
     "png-to-svg": {
       "metadata": {

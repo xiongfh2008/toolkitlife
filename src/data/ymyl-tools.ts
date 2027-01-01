@@ -71,6 +71,7 @@ export const YMYL_TOOLS: Record<string, YmylKind> = {
   "aba-routing-number-validator": "financial",
   "swift-bic-checker": "financial",
   "iban-validator": "financial",
+  "bank-statement-converter": "financial",
   "bmi-calculator": "health",
   "calorie-calculator": "health",
   "calorie-burn-calculator": "health",

@@ -2472,6 +2472,13 @@
 },
       "bun-compile-generator": {"name": "Bun Compile Command Generator", "description": "Windows·macOS·Linux용 bun build --compile 명령을 생성하며 크로스 컴파일과 AOT 안내를 제공합니다.", "category": "Developer", "icon": "🐹"}
     ,
+      "bank-statement-converter": {
+        "name": "은행 명세서 변환기",
+        "description": "텍스트 기반 PDF 은행 명세서를 편집 가능한 표로 변환하고 CSV 또는 기본 XLSX로 다운로드 — 모두 브라우저에서 처리.",
+        "category": "금융",
+        "icon": "🏦"
+      }
+    ,
       "png-to-svg": {
         "name": "PNG → SVG 변환기",
         "description": "PNG, JPG, WebP 이미지를 진짜 편집 가능한 SVG 도형으로 벡터화 — 모두 브라우저에서 처리.",
@@ -40898,6 +40905,255 @@
     "unknown_error": "스캔이 예기치 않게 실패했습니다. 아카이브 수를 줄이거나 데스크톱 브라우저에서 시도하세요."
   }
 }
+  ,
+    "bank-statement-converter": {
+      "metadata": {
+        "title": "은행 명세서 변환기 — PDF를 CSV·Excel(XLSX)로 무료, 비공개",
+        "description": "텍스트 기반 PDF 은행 명세서를 브라우저에서 CSV 또는 Excel(XLSX)로 변환하세요. 업로드 없음, 가입 없음, 페이지 유료 장벽 없음. 행 검토와 잔액 확인, 안전한 내보내기를 지원합니다."
+      },
+      "title": "은행 명세서 변환기",
+      "description": "텍스트 기반 PDF 은행 명세서에서 거래 내역을 추출해 편집 가능한 표로 만들고, 잔액을 확인한 뒤 CSV 또는 Excel(XLSX)로 다운로드하세요. 모든 처리는 브라우저에서 이루어지며 명세서 파일은 업로드되지 않습니다.",
+      "category": "금융",
+      "keywords": [
+        "은행 명세서 변환",
+        "은행 명세서 엑셀",
+        "은행 명세서 csv",
+        "pdf 은행 명세서 변환",
+        "은행 거래내역 변환",
+        "명세서 파서"
+      ],
+      "relatedTools": [
+        {
+          "name": "PDF to Word 변환기",
+          "href": "/tools/pdf-to-word"
+        },
+        {
+          "name": "PDF 병합",
+          "href": "/tools/merge-pdf"
+        },
+        {
+          "name": "IBAN 검증",
+          "href": "/tools/iban-validator"
+        }
+      ],
+      "related": [
+        {
+          "name": "PDF to Word 변환기"
+        },
+        {
+          "name": "PDF 병합"
+        },
+        {
+          "name": "IBAN 검증"
+        }
+      ],
+      "guide": {
+        "intro": {
+          "title": "PDF 은행 명세서를 편집 가능한 표로",
+          "paragraphs": [
+            "은행 명세서는 보통 PDF로 제공되지만 그 안의 거래 데이터는 회계 소프트웨어나 스프레드시트에서 바로 쓰기 어렵습니다. 이 도구는 PDF 명세서의 텍스트 레이어를 읽고 글자의 실제 위치를 기준으로 행을 재구성해 편집 가능한 표로 보여 주며 CSV 또는 Excel(XLSX)로 내보냅니다.",
+            "업로드 방식 변환기와 달리 파일이 기기를 떠나지 않습니다. PDF 파싱, 잔액 확인, 내보내기가 모두 브라우저에서 실행되므로 개인 금융 정보가 담긴 명세서에도 안심하고 사용할 수 있습니다."
+          ]
+        },
+        "howTo": {
+          "title": "PDF 은행 명세서 변환 방법",
+          "items": [
+            "텍스트 기반 PDF 은행 명세서를 위 상자에 끌어다 놓거나 '샘플 사용해 보기'를 클릭하세요. 샘플은 브라우저에서 생성되는 합성 명세서입니다. 암호화된 PDF는 로컬에서 비밀번호를 입력합니다.",
+            "브라우저가 페이지를 읽을 때까지 기다립니다. 헤더 행을 인식하고 글자 좌표로 각 거래를 재구성하며 반복되는 페이지 머리글과 바닥글은 제외합니다.",
+            "편집 가능한 표를 검토합니다. 필요하면 날짜·설명·금액을 수정하고 거래가 아닌 행은 삭제합니다. 행을 클릭하면 원본 PDF 페이지에서 해당 영역이 강조 표시됩니다.",
+            "잔액 패널(기초 잔액 + 입금 − 출금 대 종료 잔액)을 확인한 뒤 CSV 또는 Excel(XLSX)을 다운로드합니다. 날짜와 금액은 실제 데이터 유형의 셀로 내보내지며, CSV의 텍스트 셀에는 수식 주입 방지 처리가 적용됩니다."
+          ]
+        },
+        "sections": [
+          {
+            "title": "무엇을 파싱하나요",
+            "paragraphs": [
+              "실제 텍스트 레이어가 있는 PDF(인터넷 뱅킹에서 내려받은 명세서)를 지원합니다. Date(날짜), Description(설명), Debit(출금), Credit(입금), Amount(금액), Balance(잔액) 등의 열을 인식하며, 출금·입금이 분리된 열이나 단일 Amount 열과 Balance 열 같은 일반적인 배치를 처리합니다.",
+              "줄바꿈되거나 이전 페이지에서 이어지는 설명은 하나의 거래로 합칩니다. 반복되는 페이지 머리글, 바닥글, 페이지 번호는 건너뜁니다. 날짜나 금액을 파싱하지 못한 행도 삭제하지 않고 경고 표시와 함께 유지합니다."
+            ]
+          },
+          {
+            "title": "잔액 확인과 경고",
+            "paragraphs": [
+              "명세서에 기초 잔액과 종료 잔액이 있으면 종료 = 기초 + 입금 − 출금을 다시 계산해 차이를 보여 줍니다. Amount 열이 하나뿐이면 잔액 연결을 이용해 각 행이 입금인지 출금인지 추론합니다.",
+              "모호한 날짜(03/04/2024가 4월 3일인지 3월 4일인지 등), 금액 누락, 잔액 연결 불일치에는 경고가 붙습니다. 수정한 내용은 잔액 확인과 내보내기에 즉시 반영됩니다."
+            ]
+          },
+          {
+            "title": "알아 둘 제한 사항",
+            "paragraphs": [
+              "OCR은 포함되지 않았습니다. 스캔 이미지나 사진만 있는 PDF에는 텍스트 레이어가 없어 변환할 수 없으며, 그 경우 명확한 안내를 보여 줍니다. 이 버전은 파일당 최대 200페이지, 40MB를 지원하고 무료 사용에 페이지 유료 장벽이 없습니다.",
+              "파싱 규칙은 특이한 배치를 잘못 읽을 수 있습니다. 세금 신고나 회계에 사용하기 전에 합계를 원본 명세서와 반드시 대조하세요. 이 도구는 독립 도구이며 어떤 은행, Excel, QuickBooks, Xero와도 관련이 없습니다."
+            ]
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "은행 명세서가 서버로 업로드되나요?",
+          "answer": "아니요. PDF는 클라이언트 측 PDF 텍스트 추출기를 사용해 브라우저에서만 읽습니다. CDN에서 불러오는 것은 PDF 라이브러리 자체뿐이며, 명세서 데이터, 추출된 텍스트, 비밀번호, 거래 내역은 기기를 떠나지 않습니다. 탭을 닫으면 모두 지워집니다."
+        },
+        {
+          "question": "스캔한 은행 명세서나 사진도 변환할 수 있나요?",
+          "answer": "이 버전에서는 지원하지 않습니다. 스캔 문서와 사진에는 이미지만 있고 텍스트 레이어가 없으며, 이 변환기는 OCR을 사용하지 않습니다. 선택 가능한 텍스트가 없는 PDF라면 지원되지 않는다는 메시지가 표시됩니다."
+        },
+        {
+          "question": "비밀번호로 보호된 PDF 명세서도 되나요?",
+          "answer": "네. PDF가 암호화되어 있으면 페이지에서 비밀번호를 요청하고 브라우저에서 로컬로 복호화합니다. 비밀번호는 저장되거나 전송되지 않으며, 잘못 입력하면 다시 시도하도록 안내합니다."
+        },
+        {
+          "question": "어떤 형식으로 내보낼 수 있고 Excel에서 숫자가 실제 숫자인가요?",
+          "answer": "UTF-8 CSV(BOM 포함)와 브라우저에서 생성하는 기본 XLSX를 다운로드할 수 있습니다. Excel 파일에서 날짜는 실제 날짜 셀이고 금액과 잔액은 합계를 낼 수 있는 숫자 셀이며, 머리글 행은 고정되고 필터가 설정됩니다. CSV의 텍스트 셀에는 스프레드시트가 수식으로 실행하지 않도록 접두어가 붙고, 음수 금액은 음수 숫자로 유지됩니다."
+        },
+        {
+          "question": "무료인가요? 제한이 있나요?",
+          "answer": "무료이며 가입도 페이지 유료 장벽도 없습니다. 브라우저 응답성을 유지하기 위해 파일당 40MB, 200페이지로 제한합니다. 파일 개수 제한은 없고 내보내기에 워터마크도 넣지 않습니다."
+        },
+        {
+          "question": "Excel, QuickBooks, Xero 또는 은행과 관련이 있나요?",
+          "answer": "아니요. 어떤 은행, Excel, QuickBooks, Xero와도 관련이 없는 독립 도구입니다. 일반 CSV와 표준 XLSX 파일만 생성하며 어떤 회계 서비스에도 연결하지 않으니, 가져오기 전에 결과를 검토하세요."
+        }
+      ],
+      "labels": {
+        "dropTitle": "은행 명세서 PDF를 여기에 놓으세요",
+        "dropHint": "텍스트 기반 PDF 은행 명세서를 클릭하거나 끌어다 놓기",
+        "privacyLocal": "브라우저에서 로컬 처리 — 파일이 업로드되지 않습니다",
+        "sampleNote": "명세서가 없다면 '샘플 사용해 보기'로 브라우저에서 생성한 합성 명세서를 확인하세요.",
+        "supportedTitle": "알아 두세요",
+        "supportedText": "인터넷 뱅킹의 텍스트 기반 PDF(텍스트 선택 가능).",
+        "supportedScanned": "스캔 이미지와 사진만 있는 PDF는 지원하지 않습니다 — 이 버전에는 OCR이 없습니다.",
+        "supportedSize": "파일당 최대 40MB·200페이지, 무료이며 페이지 유료 장벽 없음.",
+        "passwordTitle": "이 PDF는 비밀번호로 보호되어 있습니다",
+        "passwordHint": "PDF 비밀번호를 입력하세요. 로컬에서 파일을 복호화하는 데만 사용되며 저장 또는 전송되지 않습니다.",
+        "passwordPlaceholder": "PDF 비밀번호",
+        "passwordPrivacy": "복호화는 브라우저에서 이루어집니다. 파일을 닫거나 바꾸면 비밀번호는 버려집니다.",
+        "parsingTitle": "명세서를 읽는 중…",
+        "filenameLabel": "파일",
+        "parsingPage": "{total}페이지 중 {page}페이지",
+        "warningsTitle": "경고",
+        "noWarnings": "경고 없음",
+        "clickRowHint": "행을 클릭하면 PDF 페이지에서 원본 영역이 강조됩니다. 다시 클릭하면 닫힙니다.",
+        "previewTitle": "원본 미리보기",
+        "previewPage": "{page}페이지",
+        "closePreview": "닫기",
+        "rendering": "페이지를 렌더링하는 중…",
+        "mobileHint": "작은 화면에서는 표를 옆으로 스크롤해 금액을 수정하거나 행을 삭제하세요.",
+        "noRows": "남은 행이 없습니다. '편집 되돌리기'로 파싱된 표를 복원하세요."
+      },
+      "buttons": {
+        "chooseFile": "PDF 선택",
+        "trySample": "샘플 사용해 보기",
+        "removeFile": "파일 제거",
+        "submitPassword": "PDF 열기",
+        "cancel": "취소",
+        "exportCsv": "CSV 다운로드",
+        "exportXlsx": "Excel(XLSX) 다운로드",
+        "resetEdits": "편집 되돌리기",
+        "changeFile": "다른 파일",
+        "deleteRow": "삭제"
+      },
+      "errors": {
+        "not_pdf": "PDF 파일이 아닌 것 같습니다. PDF 은행 명세서를 선택하세요.",
+        "too_large": "이 PDF는 40MB보다 큽니다. 더 작은 파일을 선택하세요.",
+        "empty_pdf": "이 PDF는 비어 있거나 읽을 페이지가 없습니다.",
+        "scanned_no_text": "선택 가능한 텍스트를 찾을 수 없습니다. 스캔 이미지나 사진 기반 PDF일 수 있으며 OCR이 필요합니다 — 이 버전에서는 지원하지 않습니다.",
+        "no_transactions": "텍스트는 있지만 날짜와 금액이 있는 거래 행을 찾지 못했습니다. 지원하지 않는 배치일 수 있습니다.",
+        "wrong_password": "비밀번호가 올바르지 않습니다. 확인 후 다시 시도하세요.",
+        "corrupt_pdf": "이 PDF를 열 수 없습니다. 파일이 손상되었을 수 있습니다.",
+        "too_many_pages": "이 PDF는 200페이지를 넘어 파일당 제한을 초과합니다.",
+        "aborted": "처리가 취소되었습니다.",
+        "load_failed": "PDF 리더를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+        "unknown_error": "파일을 읽는 중 문제가 발생했습니다. 다른 PDF로 시도해 보세요."
+      },
+      "table": {
+        "date": "날짜",
+        "description": "설명",
+        "amount": "금액",
+        "balance": "잔액",
+        "page": "페이지",
+        "warnings": "경고",
+        "actions": "작업",
+        "datePlaceholder": "YYYY-MM-DD",
+        "altDate": "또는 {date}",
+        "descriptionPlaceholder": "설명",
+        "amountPlaceholder": "0.00",
+        "amountHint": "출금은 빼기 기호를 붙이고(예: -25.00), 입금은 기호 없이 입력하세요.",
+        "invalidAmount": "잘못된 금액 — 적용되지 않음",
+        "pagePrefix": "p.",
+        "deleteAria": "이 행 삭제"
+      },
+      "warnings": {
+        "ambiguous_date": "모호한 날짜",
+        "year_inferred": "연도 추정",
+        "date_parse_failed": "날짜 없음",
+        "amount_ambiguous": "금액 모호",
+        "direction_ambiguous": "방향 불명",
+        "missing_amount": "금액 없음",
+        "columns_inferred": "열 추정",
+        "balance_chain_mismatch": "잔액 불일치"
+      },
+      "warningHints": {
+        "ambiguous_date": "일/월 또는 월/일로 둘 다 읽힐 수 있는 날짜입니다. 원본 명세서로 확인하세요.",
+        "year_inferred": "이 날짜에 연도가 표시되지 않아 명세서 기간이나 다른 행에서 추정했습니다.",
+        "date_parse_failed": "설명 앞에서 유효한 날짜를 찾지 못했습니다. 날짜(YYYY-MM-DD)를 입력해 수정하세요.",
+        "amount_ambiguous": "금액이 여러 열에 나타났습니다. 어느 값이 거래 금액인지 확인하세요.",
+        "direction_ambiguous": "입금인지 출금인지 분명하지 않습니다. 출금은 금액에 빼기 기호를 붙여 방향을 지정하세요.",
+        "missing_amount": "이 행의 금액을 찾지 못했습니다. 출금은 빼기 기호와 함께 입력하거나 행을 삭제하세요.",
+        "columns_inferred": "PDF에 인식할 수 있는 열 머리글이 없어 위치와 금액 열 개수로 열을 지정했습니다.",
+        "balance_chain_mismatch": "잔액이 '이전 행 잔액 + 이 행 금액'과 일치하지 않습니다. 금액이나 누락된 행이 있는지 확인하세요."
+      },
+      "balance": {
+        "title": "잔액 확인",
+        "statusOk": "일치",
+        "statusMismatch": "불일치",
+        "statusIncomplete": "불완전",
+        "statusUnavailable": "확인 불가",
+        "opening": "기초 잔액",
+        "credits": "입금",
+        "debits": "출금",
+        "expected": "예상 종료",
+        "closing": "종료 잔액",
+        "difference": "차이",
+        "unchecked": "금액 없는 행",
+        "chainMismatches": "잔액 불일치",
+        "derivedOpening": "기초 잔액은 첫 행의 잔액과 금액에서 추정했습니다.",
+        "closingFromRow": "명세서에 종료 잔액이 따로 없어 마지막 거래 행의 잔액을 사용했습니다.",
+        "okNote": "기초 잔액 + 입금 − 출금이 명세서의 종료 잔액과 일치합니다.",
+        "mismatchNote": "합계가 종료 잔액과 일치하지 않습니다. 내보내기 전에 경고가 있는 행이나 금액을 확인하세요.",
+        "incompleteNote": "금액이나 방향이 없는 행이 있어 확인을 완료할 수 없습니다. 해당 행을 수정하세요.",
+        "unavailableNote": "명세서에 잔액 확인에 필요한 정보가 없습니다. 행 검토와 내보내기는 계속 가능합니다."
+      },
+      "summary": {
+        "rows": "행",
+        "pages": "페이지",
+        "edited": "수정됨",
+        "deleted": "삭제됨"
+      },
+      "privacy": {
+        "title": "개인정보 보고서 — 로컬에서 처리된 내용",
+        "note": "이 카운터가 이 도구가 분석으로 보낼 수 있는 유일한 데이터입니다. 파일 이름, 계좌 번호, 설명, 금액, 날짜는 포함되지 않습니다.",
+        "yes": "예",
+        "no": "아니요",
+        "fields": {
+          "pages": "읽은 페이지",
+          "rows": "거래 수",
+          "creditRows": "입금 행",
+          "debitRows": "출금 행",
+          "unknownDirectionRows": "방향 불명 행",
+          "warningTotal": "전체 경고",
+          "warningCodes": "경고 유형",
+          "balance": "잔액 확인",
+          "headerFound": "열 머리글 발견",
+          "columnsInferred": "열 추정",
+          "editedRows": "수정한 행",
+          "passwordUsed": "비밀번호 사용"
+        }
+      },
+      "notes": {
+        "independent": "독립 도구 — 어떤 은행, Excel, QuickBooks, Xero와도 관련이 없으며 은행이나 회계 소프트웨어에 연결하지 않습니다.",
+        "verify": "파싱은 자동이므로 오류가 있을 수 있습니다. 세금 신고나 회계에 사용하기 전에 합계를 원본 명세서와 반드시 대조하세요."
+      }
+    }
   ,
     "png-to-svg": {
       "metadata": {
